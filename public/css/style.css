@@ -1,0 +1,9 @@
+.padre{
+    display: flex;
+    align-items: center;
+}
+.centrado{
+    text-align: center;
+    justify-content:center;
+    
+}
