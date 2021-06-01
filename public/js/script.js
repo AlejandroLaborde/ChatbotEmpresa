@@ -25,5 +25,6 @@ function updateQR(){
         console.log(err)
     })
 }
-setInterval(updateQR,2000);
+
+// setInterval(updateQR,2000);
 
