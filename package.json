@@ -4,16 +4,12 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node server.js",
-    "postinstall": "ng build --output-path angularapp --aot --prod"
+    "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
-    "@angular/cli": "~11.2.8",
-    "@angular/compiler-cli": "~11.2.9",
     "chalk": "^4.1.0",
     "ejs": "^3.1.6",
     "excel4node": "^1.7.2",
@@ -26,12 +22,7 @@
     "path": "^0.12.7",
     "qrcode": "^1.4.4",
     "qrcode-terminal": "^0.12.0",
-    "typescript": "~4.1.5",
     "whatsapp-web.js": "^1.12.5",
     "xlsx": "^0.16.9"
-  },
-  "engines": {
-    "node": "v14.16.0",
-    "npm": "6.14.11"
   }
 }
