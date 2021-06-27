@@ -144,9 +144,7 @@ const withSession = () => {
     const spinner = ora(`Cargando ${chalk.yellow('Validando session con Whatsapp...')}`);
     sessionData = require(SESSION_FILE_PATH);
     spinner.start();
-    client = new Client({
-        session: sessionData
-    });
+    client = new Client({ puppeteer: { headless: true, args: ['--no-sandbox'] }, session: sessionData });
     client.on('ready', () => {
         console.log('Client is ready!');
         spinner.stop();
@@ -175,7 +173,7 @@ const withSession = () => {
 const withOutSession = () => {
     console.log('No tenemos session guardada');
     otraSession=false;
-    client = new Client();
+    client = new Client({ puppeteer: { headless: true, args: ['--no-sandbox'] }, session: sessionData });
     client.on('qr', qr => {
         qrcode.generate(qr, { small: true });
         qrclient = qr;
