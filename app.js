@@ -67,7 +67,7 @@ const sendMedia = (number, fileName) => {
 const sendMessage = (number = null, text = null) => {
     number = number.replace('@c.us', '');
     number = `${number}@c.us`
-    const message = text || `Hola soy un BOT recuerda https://www.youtube.com/leifermendez`;
+    const message = text;
     client.sendMessage(number, message);
     readChat(number, message)
     console.log(`${chalk.red('⚡⚡⚡ Enviando mensajes....')}`);
@@ -80,18 +80,18 @@ const listenMessage = () => {
     client.on('message', async msg => {
         const { from, to, body } = msg; 
         //34691015468@c.us
-        console.log(msg.hasMedia);
+        console.log("ENTRO ACA")
+        console.log(msg.hasMedia); // Valida si el archivo es un archivo
         if (msg.hasMedia) {
             const media = await msg.downloadMedia();
             saveMedia(media);
             // do something with the media data here
+        }else{
+            console.log("from", from)
+            await greetCustomer(from);
+            await replyAsk(from, body);
         }
 
-        await greetCustomer(from);
-
-        console.log(body);
-
-        await replyAsk(from, body);
 
         // await readChat(from, body)
         // console.log(`${chalk.red('⚡⚡⚡ Enviando mensajes....')}`);
@@ -114,18 +114,25 @@ const listenMessage = () => {
  * Response a pregunta
  */
 
-const replyAsk = (from, answer) => new Promise((resolve, reject) => {
-    console.log(`---------->`, answer);
  
-    if (flow.STEP_5.includes(answer.toLowerCase() )) {
-        console.log('STEP1', answer);
-        sendMessage(from, messages.STEP_1.join(''))
-        return
-    }else{
-        sendMessage(from, messages.ERROR.join(''))
+//🟥🟧🟨🟩🟦🟪🟫⬛⬜
+const replyAsk = (from, answer) => new Promise((resolve, reject) => {
+    
+    if (flow.STEP_1.includes(answer.toLowerCase() )) {
+        const message = messages.BIENVENIDA.join('')
+        console.log(`---------->`, answer, ' -> ', message );
+        sendMessage(from, message ) 
         return
     }
-
+    
+    
+    
+    if (flow.STEP_0.includes(answer.toLowerCase() )) {
+        const message = messages.MENU.join('')
+        console.log(`---------->`, answer, ' -> ', message );
+        sendMessage(from, message ) 
+        return
+    }
 })
 
 /**
@@ -299,24 +306,13 @@ const greetCustomer = (from) => new Promise((resolve, reject) => {
 
     const pathExcel = `./chats/${from}@c.us.xlsx`;
     if (!fs.existsSync(pathExcel)) {
-        const firstMessage = [
-            '👋 Ey! que pasa bro',
-            'Recuerda subscribirte a mi canal de YT',
-            'https://www.youtube.com/leifermendez',
-            'de regalo te  dejo algunos de mis cursos',
-            '🔴 Aprende ANGULAR desde cero 2021 ⮕ https://bit.ly/367tJ32',
-            '✅ Aprende NODE desde cero 2021 ⮕ https://bit.ly/3od1Bl6',
-            '🔵 (Socket.io) NODE (Tutorial) ⮕ https://bit.ly/3pg1Q02',
-            '------',
-            '------',
-            'Veo que es la primera vez que nos escribes ¿Quieres que te envie un MEME?',
-            'Responde Quieromeme'
-        ].join(' ')
-
+    
+        const firstMessage =  messages.BIENVENIDA.join(' ');
         sendMessage(from, firstMessage)
-        sendMedia(from, 'curso-1-1.png')
-        sendMedia(from, 'curso-2.png')
-        sendMedia(from, 'curso-3.png')
+
+        // sendMedia(from, 'curso-1-1.png')
+        // sendMedia(from, 'curso-2.png')
+        // sendMedia(from, 'curso-3.png')
     }
     resolve(true)
 })

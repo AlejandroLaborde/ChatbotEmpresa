@@ -1,5 +1,37 @@
 {
     "STEP_1": [
+        "1"
+    ],
+    "STEP_2": [
+        "2"
+    ],
+    "STEP_3": [
+        "3"
+    ],
+    "STEP_4": [
+        "4"
+    ],
+    "STEP_5": [
+        "5",
+        "catalogo",
+        "productos"
+    ],
+    "STEP_6": [
+        "6"
+    ],
+    "STEP_7": [
+        "7"
+    ],
+    "STEP_8": [
+        "8"
+    ],
+    "STEP_9": [
+        "9"
+    ],
+    "STEP_0": [
+        "0"
+    ],
+    "STEP_1X": [
         "hola",
         "ola",
         "ole",
@@ -13,28 +45,28 @@
         "quisiera saber si venden",
         "necesito saber"
     ],
-    "STEP_2": [
+    "STEP_2X": [
         "catalogo",
         "productos",
         "categoría"
     ],
-    "STEP_3": [
+    "STEP_3X": [
         "asesor",
         "asesores",
         "Vendedor",
         "cobrador"
     ],
-    "STEP_4": [
+    "STEP_4X": [
         "muchas gracias",
         "ok",
         "gracias",
         "vale gracias"
     ],
-    "STEP_5": [
+    "STEP_5X": [
         "hacer pedido",
         "hola mundo"
     ],
-    "STEP_5_5": [
+    "STEP_5_5X": [
         "si",
         "correcto"
     ]

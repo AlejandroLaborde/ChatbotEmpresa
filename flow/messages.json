@@ -1,9 +1,47 @@
 {
-    "STEP_1": [
-        "🅷🅾🅻🅰 ¡Bienvenid@ a mi chat de WhatsApp! 📱💻💰 \n",
-        " *Te saluda Chat Compostame* � el asistente virtual 💻 de Compostame🖐️😃",
-        " 👇 ",
-        " ‼️ En qué puedo servirte? ‼️"
+    "BIENVENIDA": [
+        "Hola!! Nuestros envases son 100% biodegradables, luego del uso se pueden compostar, se hacen tierra en 180 días. \n",
+        "Producimos nuestros envases en Argentina y son aptos para el contacto con alimentos. \n",
+        "Al ser impermeables en su interior sirven para emplatar comida o como packaging para todo tipo de productos. \n"
+    ],
+    "CATALOGO":[
+        "Te adjunto el catálogo de precios. Cualquier consulta no dudes en preguntarme! :)"   
+    ],
+    "ENVIOS":[
+        " Nos manejamos con entregas semanales dependiendo de la zona donde te encuentres.",
+        "- CABA los dias miércoles y viernes ",
+        "- Zona Norte  los dias jueves ",
+        "- Zona Oeste y Sur los dias viernes",
+        " Consultanos el monto según tu zona. ",
+        " Tomamos pedidos hasta las 18 hs del día anterior a la entrega (lunes y miércoles)",
+        " Tambien realizamos envíos a todo el país!!",
+        " Despachamos con ANDREANI una vez por semana y demoran 5 días hábiles en llegar a tu domicilio."
+    ],
+    "METODO_PAGO":[
+        "Nuestro medio de pago es por transferencia bancaria.",
+        "Decime qué productos te interesa y tu ubicación para decirte el monto total y el costo del envío.",
+        "Una vez recibido el comprobante de pago armamos tu pedido y lo enviamos el día miércoles, jueves o viernes según tu zona. ",
+        "Los pago en efectivo son únicamente retirando el pedido por nuestra oficina en Núñez ya que las mensajerías con las que trabajamos no se ocupan de cobros. ",
+        "Para retirar tu pedido por nuestra oficina será requerido tu N· de pedido: ",
+        "Podés pasar Miércoles de 11 a 17hs y Viernes de 10 a 14 hs por RUIZ HUIDOBRO 1691 6-B Núñez, CABA"
+    ],
+    "MINIMO":[
+        "Los envases flexibles se venden de a 100 unidades y los rígidos de a 50"
+    ],
+    "PERSONALIZAR":[
+        "Para personalizar los flexibles sugerimos el uso de sellos, etiquetas de papel autoadhesivas (es compostable), impresora chorro de tinta (no láser) y serigrafía con tinta al agua.",
+        "Para personalizar con tu logo desde fábrica el volumen mínimo es 20.000 unidades.",
+        "Envíanos un mail a diseno@compostame.com para poder cotizarte."
+    ],
+    "MENU":[
+        "♻ Por favor, ingrese el numero de la opción que desee: \n \n",
+        "1) Más sobre Compostame \n",
+        "2) Información sobre nuestros productos \n",
+        "3) Envíos y Horarios \n",
+        "4) Medios de pago \n",
+        "5) Catálogo \n",
+        "6) Hacer pedido \n \n",
+        "0) Para terminar \n"
     ],
     "ERROR": [
         "Ups lo siento no puedo comprenderte"
