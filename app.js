@@ -115,7 +115,7 @@ const listenMessage = () => {
  */
 
  
-//🟥🟧🟨🟩🟦🟪🟫⬛
+//🟥🟧🟨🟩🟦🟪🟫⬛🟥🟧🟨🟩🟦🟪🟫⬛
 const replyAsk = (from, answer) => new Promise((resolve, reject) => {
     
     if (flow.STEP_1.includes(answer.toLowerCase() )) {
