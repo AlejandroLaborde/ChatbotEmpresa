@@ -28,7 +28,7 @@ let otraSession = false;
 /**
  * Seattings
  */
-app.set('appName', 'Chatbox Compostame');
+app.set('appName', 'Chatbot Compostame');
 app.set('view engine', 'ejs');
 app.set('views', __dirname + '/views');
 app.use(express.static(__dirname + "/public"));
@@ -125,8 +125,7 @@ const replyAsk = (from, answer) => new Promise((resolve, reject) => {
         return
     }
     
-    
-    
+
     if (flow.STEP_0.includes(answer.toLowerCase() )) {
         const message = messages.MENU.join('')
         console.log(`---------->`, answer, ' -> ', message );
@@ -173,7 +172,7 @@ const withSession = () => {
 const withOutSession = () => {
     console.log('No tenemos session guardada');
     otraSession=false;
-    client = new Client({ puppeteer: { headless: true, args: ['--no-sandbox'] }, session: sessionData });
+    client = new Client({ puppeteer: { headless: true, args: ['--no-sandbox'] }});
     client.on('qr', qr => {
         qrcode.generate(qr, { small: true });
         qrclient = qr;
@@ -349,7 +348,25 @@ app.get('/running',(req,res)=>{
 app.get('/reconectar',(req,res)=>{
     otraSession = false;
     clientReady = false;
-    withSession()
+    
+    withSession();
+}) 
+
+app.get('/desconectar',(req,res)=>{
+    if (fs.existsSync(SESSION_FILE_PATH)){
+        fs.unlinkSync(SESSION_FILE_PATH);
+        withOutSession()
+    }else{
+        withOutSession()
+    }
+    console.log("entro aca")
+    otraSession = false;
+    clientReady = false;
+    qr.toDataURL(qrclient, (err, src) => {
+        if (err) res.send("Error occured");
+        res.render(__dirname + '/views/index', { titulo: app.get('appName'), qrclient: qrclient , clientReady:clientReady, src:src })
+    });
+
 }) 
 
 
