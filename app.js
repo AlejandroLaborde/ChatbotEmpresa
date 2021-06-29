@@ -28,7 +28,7 @@ let otraSession = false;
 /**
  * Seattings
  */
-app.set('appName', 'Chatbox Compostame');
+app.set('appName', 'Chatbot Compostame');
 app.set('view engine', 'ejs');
 app.set('views', __dirname + '/views');
 app.use(express.static(__dirname + "/public"));
@@ -115,25 +115,86 @@ const listenMessage = () => {
  */
 
  
-//🟥🟧🟨🟩🟦🟪🟫⬛
+//🟥🟧🟨🟩🟦🟪🟫⬛🟥🟧🟨🟩🟦🟪🟫⬛
 const replyAsk = (from, answer) => new Promise((resolve, reject) => {
     
     if (flow.STEP_1.includes(answer.toLowerCase() )) {
-        const message = messages.BIENVENIDA.join('')
+        const message = messages.INFORMACION.join('')
         console.log(`---------->`, answer, ' -> ', message );
         sendMessage(from, message ) 
+        sendMessage(from, messages.VOLVER_MENU.join('') );
         return
     }
-    
-    
-    
+    if (flow.STEP_2.includes(answer.toLowerCase() )) {
+        const message = messages.INFO_PRODUCTOS.join('');
+        console.log(`---------->`, answer, ' -> ', message );
+        sendMessage(from, message ) 
+        sendMessage(from, messages.VOLVER_MENU.join('') );
+        return
+    }
+
+    if (flow.STEP_3.includes(answer.toLowerCase() )) {
+        const message = messages.ENVIOS.join('')
+        console.log(`---------->`, answer, ' -> ', message );
+        sendMessage(from, message ) 
+        sendMessage(from, messages.VOLVER_MENU.join('') );
+        return
+    }
+
+    if (flow.STEP_4.includes(answer.toLowerCase() )) {
+        const message = messages.METODO_PAGO.join('')
+        console.log(`---------->`, answer, ' -> ', message );
+        sendMessage(from, message ) 
+        sendMessage(from, messages.VOLVER_MENU.join('') );
+        return
+    }
+
+    if (flow.STEP_5.includes(answer.toLowerCase() )) {
+        const message = messages.CATALOGO.join('')
+        console.log(`---------->`, answer, ' -> ', message );
+        sendMessage(from, message ) 
+        sendMessage(from, messages.VOLVER_MENU.join('') );
+        return
+    }
+
+    if (flow.STEP_6.includes(answer.toLowerCase() )) {
+        const message = messages.PEDIDO.join('')
+        console.log(`---------->`, answer, ' -> ', message );
+        sendMessage(from, message ) 
+        
+        return
+    }
+
+    if (flow.STEP_7.includes(answer.toLowerCase() )) {
+        const message = messages.WEB.join('')
+        console.log(`---------->`, answer, ' -> ', message );
+        sendMessage(from, message ) 
+        sendMessage(from, messages.VOLVER_MENU.join('') );
+        return
+    }
+    if (flow.STEP_8.includes(answer.toLowerCase() )) {
+        const message = messages.PERSONALIZAR.join('')
+        console.log(`---------->`, answer, ' -> ', message );
+        sendMessage(from, message ) 
+        sendMessage(from, messages.VOLVER_MENU.join('') );
+        return
+    }
     if (flow.STEP_0.includes(answer.toLowerCase() )) {
         const message = messages.MENU.join('')
         console.log(`---------->`, answer, ' -> ', message );
         sendMessage(from, message ) 
         return
     }
+    if (flow.STEP_0.includes(answer.toLowerCase() )) {
+        const message = messages.MENU.join('')
+        console.log(`---------->`, answer, ' -> ', message );
+        sendMessage(from, message ) 
+        return
+    }
+
 })
+
+
 
 /**
  * Revisamos si tenemos credenciales guardadas para inciar sessio
@@ -144,9 +205,7 @@ const withSession = () => {
     const spinner = ora(`Cargando ${chalk.yellow('Validando session con Whatsapp...')}`);
     sessionData = require(SESSION_FILE_PATH);
     spinner.start();
-    client = new Client({
-        session: sessionData
-    });
+    client = new Client({ puppeteer: { headless: true, args: ['--no-sandbox'] }, session: sessionData });
     client.on('ready', () => {
         console.log('Client is ready!');
         spinner.stop();
@@ -175,7 +234,7 @@ const withSession = () => {
 const withOutSession = () => {
     console.log('No tenemos session guardada');
     otraSession=false;
-    client = new Client();
+    client = new Client({ puppeteer: { headless: true, args: ['--no-sandbox'] }});
     client.on('qr', qr => {
         qrcode.generate(qr, { small: true });
         qrclient = qr;
@@ -308,9 +367,9 @@ const greetCustomer = (from) => new Promise((resolve, reject) => {
     if (!fs.existsSync(pathExcel)) {
     
         const firstMessage =  messages.BIENVENIDA.join(' ');
-        sendMessage(from, firstMessage)
-
-        // sendMedia(from, 'curso-1-1.png')
+        sendMedia(from, 'hola-compostame.png');
+        sendMessage(from, firstMessage);
+        sendMessage(from, messages.MENU.join(' '));
         // sendMedia(from, 'curso-2.png')
         // sendMedia(from, 'curso-3.png')
     }
@@ -351,7 +410,25 @@ app.get('/running',(req,res)=>{
 app.get('/reconectar',(req,res)=>{
     otraSession = false;
     clientReady = false;
-    withSession()
+    
+    withSession();
+}) 
+
+app.get('/desconectar',(req,res)=>{
+    if (fs.existsSync(SESSION_FILE_PATH)){
+        fs.unlinkSync(SESSION_FILE_PATH);
+        withOutSession()
+    }else{
+        withOutSession()
+    }
+    console.log("entro aca")
+    otraSession = false;
+    clientReady = false;
+    qr.toDataURL(qrclient, (err, src) => {
+        if (err) res.send("Error occured");
+        res.render(__dirname + '/views/index', { titulo: app.get('appName'), qrclient: qrclient , clientReady:clientReady, src:src })
+    });
+
 }) 
 
 

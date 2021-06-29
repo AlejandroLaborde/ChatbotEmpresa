@@ -1,11 +1,17 @@
 {
+    "SALUDO": [
+        "Muchas gracias por comunicarte con nosotros!!"
+    ],
     "BIENVENIDA": [
-        "Hola!! Nuestros envases son 100% biodegradables, luego del uso se pueden compostar, se hacen tierra en 180 días. \n",
+        "En Compostame, nuestros envases son 100% biodegradables 🌱, luego del uso se pueden compostar, se hacen tierra en 180 días❗❗ \n",
         "Producimos nuestros envases en Argentina y son aptos para el contacto con alimentos. \n",
         "Al ser impermeables en su interior sirven para emplatar comida o como packaging para todo tipo de productos. \n"
     ],
+    "INFORMACION": [
+        "INFORMACION DE LA EMPRESA"
+    ],
     "CATALOGO":[
-        "Te adjunto el catálogo de precios. Cualquier consulta no dudes en preguntarme! :)"   
+        "Te adjunto el catálogo de precios. Cualquier consulta no dudes en preguntarme! "   
     ],
     "ENVIOS":[
         " Nos manejamos con entregas semanales dependiendo de la zona donde te encuentres.",
@@ -33,6 +39,19 @@
         "Para personalizar con tu logo desde fábrica el volumen mínimo es 20.000 unidades.",
         "Envíanos un mail a diseno@compostame.com para poder cotizarte."
     ],
+    "VOLVER_MENU":[
+        "Si deseas volver al menu, envia la opcion '0'"
+    ],
+    "INFO_PRODUCTOS":[
+        " Ofrecemos muestras para que hagan sus pruebas con su producto ya que el material no cuenta con barrera a gases y aromas ni al vapor de agua (humedad).",
+        " Las bolsas se cierran con calor, con termoselladora o métodos caseros como plancha o planchita de pelo que funcionan muy bien.",
+        " No ofrecemos los envases lisos.",
+        " En la leyenda del envase figura para que cualquiera que esté en contacto con los envases sepa que se pueden compostar y cómo, además de los beneficios del compost, toda información que compartimos en la web y redes."
+    ],
+    "WEB":[
+        "Te invitamos a que visites nuestra pagina web y sigamos en contacto!\n",
+        "https://compostame.com/"
+    ],
     "MENU":[
         "♻ Por favor, ingrese el numero de la opción que desee: \n \n",
         "1) Más sobre Compostame \n",
@@ -40,8 +59,15 @@
         "3) Envíos y Horarios \n",
         "4) Medios de pago \n",
         "5) Catálogo \n",
-        "6) Hacer pedido \n \n",
-        "0) Para terminar \n"
+        "6) Hacer pedido \n",
+        "7) visitar nuestra web \n",
+        "8) Personalizar productos\n \n",
+        "0) Ver menu \n"
+    ],
+    "PEDIDO":[
+        "Te invitamos a ingresar al siguiente link para hacer el pedido: \n",
+        "https://app.wapidelo.com/compostame \n",
+        "Una vez completo el pedido, volveras a WhatsApp"
     ],
     "ERROR": [
         "Ups lo siento no puedo comprenderte"

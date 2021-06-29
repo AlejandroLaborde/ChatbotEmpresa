@@ -18,7 +18,7 @@
 <body>
     <div class="container mt-5">
         <div class=" row mt-5">
-            <h3>
+            <h3 style="display: flex;justify-content: center;">
                 <%= titulo %>
             </h3>
             <div class="col-md-6 mt-5 text-center">
@@ -28,13 +28,14 @@
                 <% if(clientReady){ %>
                     <div class="col-md-6 mt-5 text-center" style="align-self: center;">
                     <h4 class="rojo">Whatsapp esta abierto en otra sesión</h4>
-                    <h4>Pulsar "CLICK AQUI" para volver a ejecutar el chatbox</h4>       
+                    <h4>Pulsar "CLICK AQUI" para volver a ejecutar el chatbot</h4>       
                     <a href="/reconectar" class="btn btn-success btn-lg active" role="button" aria-pressed="true">CLICK AQUI</a>
 
             </div>
             <% } else{ %>
                 <div class="col-md-6 mt-5" style=" display: flex ;justify-content: center;   align-items: center;">
-                    <img width="60%" id="waqrcode" src=<%=src%> alt="">
+                    <img width="60%" id="waqrcode" src="https://lh3.googleusercontent.com/proxy/micdMz6e3Yi6PVjYBL4O7BTrnKc94WnrdmubzmnO-mQL6pBzq09NHJ9dooDg2V1L-wxw811dwBC1MY2wB5dzgQMv1pz_NpzR4r9dpJw">
+                    <!-- <img width="60%" id="waqrcode" src=<%=src%> alt=""> -->
                 </div>
             <% } %> 
 
@@ -42,7 +43,7 @@
 
         </div>
     </div>
-
+ 
     <!-- JavaScript Bundle with Popper -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-gtEjrD/SeCtmISkJkNUaaKMoLD0//ElJ19smozuHV6z3Iehds+3Ulb9Bn9Plx0x4"

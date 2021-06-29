@@ -14,7 +14,7 @@ function updateQR(){
                     window.location.href = "/inicio";
                 }
             }
-            if(codigo.src !=null){
+            if(codigo !=null && codigo.src !=null){
                 document.getElementById("waqrcode").src = codigo.src
             }
             
