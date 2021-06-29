@@ -161,7 +161,7 @@ const replyAsk = (from, answer) => new Promise((resolve, reject) => {
         const message = messages.PEDIDO.join('')
         console.log(`---------->`, answer, ' -> ', message );
         sendMessage(from, message ) 
-        sendMessage(from, messages.VOLVER_MENU.join('') );
+        
         return
     }
 
@@ -185,13 +185,16 @@ const replyAsk = (from, answer) => new Promise((resolve, reject) => {
         sendMessage(from, message ) 
         return
     }
-
-   
-
-
-
+    if (flow.STEP_0.includes(answer.toLowerCase() )) {
+        const message = messages.MENU.join('')
+        console.log(`---------->`, answer, ' -> ', message );
+        sendMessage(from, message ) 
+        return
+    }
 
 })
+
+
 
 /**
  * Revisamos si tenemos credenciales guardadas para inciar sessio
@@ -366,7 +369,7 @@ const greetCustomer = (from) => new Promise((resolve, reject) => {
         const firstMessage =  messages.BIENVENIDA.join(' ');
         sendMedia(from, 'hola-compostame.png');
         sendMessage(from, firstMessage);
-        sendMessage(from, messages.MENU);
+        sendMessage(from, messages.MENU.join(' '));
         // sendMedia(from, 'curso-2.png')
         // sendMedia(from, 'curso-3.png')
     }
