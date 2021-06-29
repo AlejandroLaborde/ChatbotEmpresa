@@ -1,23 +1,34 @@
 {
     "STEP_1": [
-        "1"
+        "1",
+        "info",
+        "informacion"
     ],
     "STEP_2": [
-        "2"
+        "2",
+        "productos"
     ],
     "STEP_3": [
-        "3"
+        "3",
+        "envios",
+        "horarios"
     ],
     "STEP_4": [
-        "4"
+        "4",
+        "medio de pago",
+        "pago",
+        "transferencia",
+        "transferencia bancaria",
+        "efectivo"
     ],
     "STEP_5": [
         "5",
-        "catalogo",
-        "productos"
+        "catalogo"
     ],
     "STEP_6": [
-        "6"
+        "6",
+        "pedido",
+        "comprar"
     ],
     "STEP_7": [
         "7"
@@ -31,7 +42,7 @@
     "STEP_0": [
         "0"
     ],
-    "STEP_1X": [
+    "STEP_SALUDO": [
         "hola",
         "ola",
         "ole",
@@ -44,30 +55,5 @@
         "venden a crédito",
         "quisiera saber si venden",
         "necesito saber"
-    ],
-    "STEP_2X": [
-        "catalogo",
-        "productos",
-        "categoría"
-    ],
-    "STEP_3X": [
-        "asesor",
-        "asesores",
-        "Vendedor",
-        "cobrador"
-    ],
-    "STEP_4X": [
-        "muchas gracias",
-        "ok",
-        "gracias",
-        "vale gracias"
-    ],
-    "STEP_5X": [
-        "hacer pedido",
-        "hola mundo"
-    ],
-    "STEP_5_5X": [
-        "si",
-        "correcto"
     ]
 }

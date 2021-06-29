@@ -119,19 +119,78 @@ const listenMessage = () => {
 const replyAsk = (from, answer) => new Promise((resolve, reject) => {
     
     if (flow.STEP_1.includes(answer.toLowerCase() )) {
-        const message = messages.BIENVENIDA.join('')
+        const message = messages.INFORMACION.join('')
         console.log(`---------->`, answer, ' -> ', message );
         sendMessage(from, message ) 
+        sendMessage(from, messages.VOLVER_MENU.join('') );
         return
     }
-    
+    if (flow.STEP_2.includes(answer.toLowerCase() )) {
+        const message = messages.INFO_PRODUCTOS.join('');
+        console.log(`---------->`, answer, ' -> ', message );
+        sendMessage(from, message ) 
+        sendMessage(from, messages.VOLVER_MENU.join('') );
+        return
+    }
 
+    if (flow.STEP_3.includes(answer.toLowerCase() )) {
+        const message = messages.ENVIOS.join('')
+        console.log(`---------->`, answer, ' -> ', message );
+        sendMessage(from, message ) 
+        sendMessage(from, messages.VOLVER_MENU.join('') );
+        return
+    }
+
+    if (flow.STEP_4.includes(answer.toLowerCase() )) {
+        const message = messages.METODO_PAGO.join('')
+        console.log(`---------->`, answer, ' -> ', message );
+        sendMessage(from, message ) 
+        sendMessage(from, messages.VOLVER_MENU.join('') );
+        return
+    }
+
+    if (flow.STEP_5.includes(answer.toLowerCase() )) {
+        const message = messages.CATALOGO.join('')
+        console.log(`---------->`, answer, ' -> ', message );
+        sendMessage(from, message ) 
+        sendMessage(from, messages.VOLVER_MENU.join('') );
+        return
+    }
+
+    if (flow.STEP_6.includes(answer.toLowerCase() )) {
+        const message = messages.PEDIDO.join('')
+        console.log(`---------->`, answer, ' -> ', message );
+        sendMessage(from, message ) 
+        sendMessage(from, messages.VOLVER_MENU.join('') );
+        return
+    }
+
+    if (flow.STEP_7.includes(answer.toLowerCase() )) {
+        const message = messages.WEB.join('')
+        console.log(`---------->`, answer, ' -> ', message );
+        sendMessage(from, message ) 
+        sendMessage(from, messages.VOLVER_MENU.join('') );
+        return
+    }
+    if (flow.STEP_8.includes(answer.toLowerCase() )) {
+        const message = messages.PERSONALIZAR.join('')
+        console.log(`---------->`, answer, ' -> ', message );
+        sendMessage(from, message ) 
+        sendMessage(from, messages.VOLVER_MENU.join('') );
+        return
+    }
     if (flow.STEP_0.includes(answer.toLowerCase() )) {
         const message = messages.MENU.join('')
         console.log(`---------->`, answer, ' -> ', message );
         sendMessage(from, message ) 
         return
     }
+
+   
+
+
+
+
 })
 
 /**
@@ -305,9 +364,9 @@ const greetCustomer = (from) => new Promise((resolve, reject) => {
     if (!fs.existsSync(pathExcel)) {
     
         const firstMessage =  messages.BIENVENIDA.join(' ');
-        sendMessage(from, firstMessage)
-
-        // sendMedia(from, 'curso-1-1.png')
+        sendMedia(from, 'hola-compostame.png');
+        sendMessage(from, firstMessage);
+        sendMessage(from, messages.MENU);
         // sendMedia(from, 'curso-2.png')
         // sendMedia(from, 'curso-3.png')
     }
