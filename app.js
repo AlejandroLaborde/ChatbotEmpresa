@@ -12,7 +12,8 @@ const qrcode = require('qrcode-terminal');
 const qr = require('qrcode');
 const { Client, MessageMedia } = require('whatsapp-web.js');
 const flow = require('./flow/steps.json')
-const messages = require('./flow/messages.json')
+const messages = require('./flow/messages.json');
+const { measureMemory } = require('vm');
 const app = express();
 app.use(express.urlencoded({ extended: true }))
 const SESSION_FILE_PATH = './session.json';
@@ -79,17 +80,23 @@ const sendMessage = (number = null, text = null) => {
 const listenMessage = () => {
     client.on('message', async msg => {
         const { from, to, body } = msg; 
-        //34691015468@c.us
-        console.log("ENTRO ACA")
+
         console.log(msg.hasMedia); // Valida si el archivo es un archivo
         if (msg.hasMedia) {
             const media = await msg.downloadMedia();
             saveMedia(media);
-            // do something with the media data here
         }else{
-            console.log("from", from)
-            await greetCustomer(from);
-            await replyAsk(from, body);
+            console.log("from", from);
+            //revisa si existe el excel del cliente para usarlo en posteriores validaciones
+            
+            if(from.toString().length < 27 ){ // para validar que sea una persona y que no sea un grupo
+                pathExcel = `./chats/${from}.xlsx`;
+                clientExist= fs.existsSync(pathExcel);
+                await greetCustomer(from);
+                await replyAsk(from, body,clientExist);
+            }else{
+                console.log( "El mensaje que se recibio es proveniente de un grupo" )
+            }
         }
 
 
@@ -110,87 +117,77 @@ const listenMessage = () => {
     })
 }
 
+
 /**
  * Response a pregunta
  */
 
  
 //🟥🟧🟨🟩🟦🟪🟫⬛🟥🟧🟨🟩🟦🟪🟫⬛
-const replyAsk = (from, answer) => new Promise((resolve, reject) => {
+const replyAsk = (from, answer,clientExist) => new Promise((resolve, reject) => {
     
-    if (flow.STEP_1.includes(answer.toLowerCase() )) {
-        const message = messages.INFORMACION.join('')
-        console.log(`---------->`, answer, ' -> ', message );
-        sendMessage(from, message ) 
-        sendMessage(from, messages.VOLVER_MENU.join('') );
-        return
+    message ="";
+    volverMenu= messages.VOLVER_MENU.join('');
+    flagMenu=true;
+
+    if(clientExist){
+        //1)Saludo
+        if (flow.STEP_SALUDO.includes(answer.toLowerCase() )) {
+            message = messages.SALUDO.join('');
+        }//1)Mas sobre Compostame.
+        else if(flow.STEP_1.includes(answer.toLowerCase() )) {
+            message = messages.INFORMACION.join('');
+        }//2)Informacion sobre nuestros productos
+        else if(flow.STEP_2.includes(answer.toLowerCase() )) {
+            message = messages.INFO_PRODUCTOS.join('');
+        }//3)Envios y Horarios
+        else if(flow.STEP_3.includes(answer.toLowerCase() )) {
+            message = messages.ENVIOS.join('');
+        }//4)Medios de pago
+        else if(flow.STEP_4.includes(answer.toLowerCase() )) {
+            message = messages.METODO_PAGO.join('');
+        }//5)Catalogo
+        else if(flow.STEP_5.includes(answer.toLowerCase() )) {
+            message = messages.CATALOGO.join('');
+            sendMedia(from, "catalogo.pdf" );
+        }//6)Personalizar productos
+        else if(flow.STEP_6.includes(answer.toLowerCase() )) {
+            message = messages.PERSONALIZAR.join('');
+        }//7)Visitar nuestra web
+        else if(flow.STEP_7.includes(answer.toLowerCase() )) {
+            message = messages.WEB.join('');
+        }//8)Hacer pedido
+        else if(flow.STEP_8.includes(answer.toLowerCase() )) {
+            message = messages.PEDIDO.join('');
+        }//9)Hacer pedido
+        else if(flow.STEP_9.includes(answer.toLowerCase() )) {
+            message = messages.MAYORISTA.join('');
+        }//0)Volver al menu
+        else if(flow.STEP_0.includes(answer.toLowerCase() )) {
+            message = messages.MENU.join('');
+            flagMenu=false;
+        }else if( answer.includes('Nuevo pedido (Compostame)') && answer.includes('(Mensaje para el Cliente)') ){
+            message = messages.COMPRA.join('');
+        }
+        else{
+            message = messages.ERROR.join('');
+        }
     }
-    if (flow.STEP_2.includes(answer.toLowerCase() )) {
-        const message = messages.INFO_PRODUCTOS.join('');
+    //Mensaje seleccionado
+    if(message!=""){
         console.log(`---------->`, answer, ' -> ', message );
-        sendMessage(from, message ) 
-        sendMessage(from, messages.VOLVER_MENU.join('') );
-        return
+        sendMessage(from, message );
     }
 
-    if (flow.STEP_3.includes(answer.toLowerCase() )) {
-        const message = messages.ENVIOS.join('')
-        console.log(`---------->`, answer, ' -> ', message );
-        sendMessage(from, message ) 
-        sendMessage(from, messages.VOLVER_MENU.join('') );
-        return
-    }
-
-    if (flow.STEP_4.includes(answer.toLowerCase() )) {
-        const message = messages.METODO_PAGO.join('')
-        console.log(`---------->`, answer, ' -> ', message );
-        sendMessage(from, message ) 
-        sendMessage(from, messages.VOLVER_MENU.join('') );
-        return
-    }
-
-    if (flow.STEP_5.includes(answer.toLowerCase() )) {
-        const message = messages.CATALOGO.join('')
-        console.log(`---------->`, answer, ' -> ', message );
-        sendMessage(from, message ) 
-        sendMessage(from, messages.VOLVER_MENU.join('') );
-        return
-    }
-
-    if (flow.STEP_6.includes(answer.toLowerCase() )) {
-        const message = messages.PEDIDO.join('')
-        console.log(`---------->`, answer, ' -> ', message );
-        sendMessage(from, message ) 
+    //Mensaje de "Volver al menu"
+    if(clientExist && flagMenu){
+        setTimeout(() => {
+            console.log(`---------->`, answer, ' -> ', volverMenu );
+            sendMessage(from, volverMenu);
+        }, 1000);
         
-        return
     }
-
-    if (flow.STEP_7.includes(answer.toLowerCase() )) {
-        const message = messages.WEB.join('')
-        console.log(`---------->`, answer, ' -> ', message );
-        sendMessage(from, message ) 
-        sendMessage(from, messages.VOLVER_MENU.join('') );
-        return
-    }
-    if (flow.STEP_8.includes(answer.toLowerCase() )) {
-        const message = messages.PERSONALIZAR.join('')
-        console.log(`---------->`, answer, ' -> ', message );
-        sendMessage(from, message ) 
-        sendMessage(from, messages.VOLVER_MENU.join('') );
-        return
-    }
-    if (flow.STEP_0.includes(answer.toLowerCase() )) {
-        const message = messages.MENU.join('')
-        console.log(`---------->`, answer, ' -> ', message );
-        sendMessage(from, message ) 
-        return
-    }
-    if (flow.STEP_0.includes(answer.toLowerCase() )) {
-        const message = messages.MENU.join('')
-        console.log(`---------->`, answer, ' -> ', message );
-        sendMessage(from, message ) 
-        return
-    }
+    return
 
 })
 
@@ -272,7 +269,7 @@ const withOutSession = () => {
 
 const connectionReady = () => {
     listenMessage();
-    //readExcel();
+    readExcel();
     listenChanges();
 }
 
@@ -295,6 +292,7 @@ const readExcel = async () => {
 
         // Si ha pasado mas de 60 minuitos podemos enviar nuevamente
         if (diffMinutes > 60) {
+            
             sendMessage(numberCustomer)
             columnDate.getCell(2).value = moment().format('X')
             columnDate.commit();
@@ -367,7 +365,7 @@ const greetCustomer = (from) => new Promise((resolve, reject) => {
     if (!fs.existsSync(pathExcel)) {
     
         const firstMessage =  messages.BIENVENIDA.join(' ');
-        sendMedia(from, 'hola-compostame.png');
+        //sendMedia(from, 'hola-compostame.png');
         sendMessage(from, firstMessage);
         sendMessage(from, messages.MENU.join(' '));
         // sendMedia(from, 'curso-2.png')
@@ -406,6 +404,7 @@ app.get('/running',(req,res)=>{
         res.render(__dirname + '/views/running', { titulo: app.get('appName'), qrclient: qrclient , clientReady:clientReady, src:src })
     });
 })
+
 
 app.get('/reconectar',(req,res)=>{
     otraSession = false;
