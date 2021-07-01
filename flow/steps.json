@@ -23,7 +23,8 @@
     ],
     "STEP_5": [
         "5",
-        "catalogo"
+        "catalogo",
+        "el catalogo"
     ],
     "STEP_6": [
         "6",
@@ -31,10 +32,18 @@
         "comprar"
     ],
     "STEP_7": [
-        "7"
+        "7",
+        "visitar nuestra web",
+        "web",
+        "pagina web",
+        "pagina de compostame"
     ],
     "STEP_8": [
-        "8"
+        "8",
+        "hacer pedido",
+        "pedido",
+        "orden",
+        "comprar"
     ],
     "STEP_9": [
         "9"

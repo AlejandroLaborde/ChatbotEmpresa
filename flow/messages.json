@@ -8,45 +8,45 @@
         "Al ser impermeables en su interior sirven para emplatar comida o como packaging para todo tipo de productos. \n"
     ],
     "INFORMACION": [
-        "INFORMACION DE LA EMPRESA"
+        "Reenplazar con mas informacion sobre la empresa!"
     ],
     "CATALOGO":[
         "Te adjunto el catálogo de precios. Cualquier consulta no dudes en preguntarme! "   
     ],
     "ENVIOS":[
-        " Nos manejamos con entregas semanales dependiendo de la zona donde te encuentres.",
-        "- CABA los dias miércoles y viernes ",
-        "- Zona Norte  los dias jueves ",
-        "- Zona Oeste y Sur los dias viernes",
-        " Consultanos el monto según tu zona. ",
-        " Tomamos pedidos hasta las 18 hs del día anterior a la entrega (lunes y miércoles)",
-        " Tambien realizamos envíos a todo el país!!",
-        " Despachamos con ANDREANI una vez por semana y demoran 5 días hábiles en llegar a tu domicilio."
+        " Nos manejamos con entregas semanales dependiendo de la zona donde te encuentres. \n",
+        "- CABA los dias miércoles y viernes \n",
+        "- Zona Norte  los dias jueves \n",
+        "- Zona Oeste y Sur los dias viernes \n",
+        " Consultanos el monto según tu zona. \n",
+        " Tomamos pedidos hasta las 18 hs del día anterior a la entrega (lunes y miércoles) \n",
+        " Tambien realizamos envíos a todo el país!! \n",
+        " Despachamos con ANDREANI una vez por semana y demoran 5 días hábiles en llegar a tu domicilio. \n"
     ],
     "METODO_PAGO":[
-        "Nuestro medio de pago es por transferencia bancaria.",
-        "Decime qué productos te interesa y tu ubicación para decirte el monto total y el costo del envío.",
-        "Una vez recibido el comprobante de pago armamos tu pedido y lo enviamos el día miércoles, jueves o viernes según tu zona. ",
-        "Los pago en efectivo son únicamente retirando el pedido por nuestra oficina en Núñez ya que las mensajerías con las que trabajamos no se ocupan de cobros. ",
-        "Para retirar tu pedido por nuestra oficina será requerido tu N· de pedido: ",
-        "Podés pasar Miércoles de 11 a 17hs y Viernes de 10 a 14 hs por RUIZ HUIDOBRO 1691 6-B Núñez, CABA"
+        "Nuestro medio de pago es por transferencia bancaria.\n",
+        "Decime qué productos te interesa y tu ubicación para decirte el monto total y el costo del envío.\n",
+        "Una vez recibido el comprobante de pago armamos tu pedido y lo enviamos el día miércoles, jueves o viernes según tu zona. \n",
+        "Los pago en efectivo son únicamente retirando el pedido por nuestra oficina en Núñez ya que las mensajerías con las que trabajamos no se ocupan de cobros. \n",
+        "Para retirar tu pedido por nuestra oficina será requerido tu N· de pedido: \n",
+        "Podés pasar Miércoles de 11 a 17hs y Viernes de 10 a 14 hs por RUIZ HUIDOBRO 1691 6-B Núñez, CABA. \n"
     ],
     "MINIMO":[
-        "Los envases flexibles se venden de a 100 unidades y los rígidos de a 50"
+        "Los envases flexibles se venden de a 100 unidades y los rígidos de a 50."
     ],
     "PERSONALIZAR":[
-        "Para personalizar los flexibles sugerimos el uso de sellos, etiquetas de papel autoadhesivas (es compostable), impresora chorro de tinta (no láser) y serigrafía con tinta al agua.",
-        "Para personalizar con tu logo desde fábrica el volumen mínimo es 20.000 unidades.",
-        "Envíanos un mail a diseno@compostame.com para poder cotizarte."
+        "Para personalizar los flexibles sugerimos el uso de sellos, etiquetas de papel autoadhesivas (es compostable), impresora chorro de tinta (no láser) y serigrafía con tinta al agua.\n",
+        "Para personalizar con tu logo desde fábrica el volumen mínimo es 20.000 unidades.\n",
+        "Envíanos un mail a diseno@compostame.com para poder cotizarte.\n"
     ],
     "VOLVER_MENU":[
         "Si deseas volver al menu, envia la opcion '0'"
     ],
     "INFO_PRODUCTOS":[
-        " Ofrecemos muestras para que hagan sus pruebas con su producto ya que el material no cuenta con barrera a gases y aromas ni al vapor de agua (humedad).",
-        " Las bolsas se cierran con calor, con termoselladora o métodos caseros como plancha o planchita de pelo que funcionan muy bien.",
-        " No ofrecemos los envases lisos.",
-        " En la leyenda del envase figura para que cualquiera que esté en contacto con los envases sepa que se pueden compostar y cómo, además de los beneficios del compost, toda información que compartimos en la web y redes."
+        " Ofrecemos muestras para que hagan sus pruebas con su producto ya que el material no cuenta con barrera a gases y aromas ni al vapor de agua (humedad).\n",
+        " Las bolsas se cierran con calor, con termoselladora o métodos caseros como plancha o planchita de pelo que funcionan muy bien.\n",
+        " No ofrecemos los envases lisos.\n",
+        " En la leyenda del envase figura para que cualquiera que esté en contacto con los envases sepa que se pueden compostar y cómo, además de los beneficios del compost, toda información que compartimos en la web y redes.\n"
     ],
     "WEB":[
         "Te invitamos a que visites nuestra pagina web y sigamos en contacto!\n",
@@ -59,10 +59,18 @@
         "3) Envíos y Horarios \n",
         "4) Medios de pago \n",
         "5) Catálogo \n",
-        "6) Hacer pedido \n",
-        "7) visitar nuestra web \n",
-        "8) Personalizar productos\n \n",
+        "6) Personalizar productos \n",
+        "7) Visitar nuestra web \n",
+        "8) Hacer pedido\n \n",
+        "9) Soy mayorista/distribuido \n",
         "0) Ver menu \n"
+    ],
+    "MAYORISTA":[
+        "Si sos mayorista o distribuidor y te interesa ser distribuidor de nuestros envases por favor mandar un mail a agentesdecambio@compostame.com \n",
+        "Muchas Gracias!"
+    ],
+    "COMPRA":[
+        "Muchas Gracias por tu compra!"
     ],
     "PEDIDO":[
         "Te invitamos a ingresar al siguiente link para hacer el pedido: \n",
@@ -70,6 +78,7 @@
         "Una vez completo el pedido, volveras a WhatsApp"
     ],
     "ERROR": [
-        "Ups lo siento no puedo comprenderte"
+        "Ups lo siento no puedo comprenderte\n",
+        "Intente nuevamente."
     ]
 }
