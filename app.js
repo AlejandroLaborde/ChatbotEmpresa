@@ -117,6 +117,7 @@ const listenMessage = () => {
     })
 }
 
+
 /**
  * Response a pregunta
  */
@@ -161,7 +162,9 @@ const replyAsk = (from, answer,clientExist) => new Promise((resolve, reject) => 
         else if(flow.STEP_0.includes(answer.toLowerCase() )) {
             message = messages.MENU.join('');
             flagMenu=false;
-        }//error
+        }else if( answer.includes('Nuevo pedido (Compostame)') && answer.includes('(Mensaje para el Cliente)') ){
+            message = messages.COMPRA.join('');
+        }
         else{
             message = messages.ERROR.join('');
         }
