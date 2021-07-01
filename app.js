@@ -89,7 +89,7 @@ const listenMessage = () => {
             console.log("from", from);
             //revisa si existe el excel del cliente para usarlo en posteriores validaciones
             
-            if(from.toString().length < 25 ){ // para validar que sea una persona y que no sea un grupo
+            if(from.toString().length < 27 ){ // para validar que sea una persona y que no sea un grupo
                 pathExcel = `./chats/${from}.xlsx`;
                 clientExist= fs.existsSync(pathExcel);
                 await greetCustomer(from);
@@ -149,6 +149,7 @@ const replyAsk = (from, answer,clientExist) => new Promise((resolve, reject) => 
         }//5)Catalogo
         else if(flow.STEP_5.includes(answer.toLowerCase() )) {
             message = messages.CATALOGO.join('');
+            sendMedia(from, "catalogo.pdf" );
         }//6)Personalizar productos
         else if(flow.STEP_6.includes(answer.toLowerCase() )) {
             message = messages.PERSONALIZAR.join('');
@@ -403,6 +404,7 @@ app.get('/running',(req,res)=>{
         res.render(__dirname + '/views/running', { titulo: app.get('appName'), qrclient: qrclient , clientReady:clientReady, src:src })
     });
 })
+
 
 app.get('/reconectar',(req,res)=>{
     otraSession = false;
