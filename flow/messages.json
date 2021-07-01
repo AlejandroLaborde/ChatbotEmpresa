@@ -59,9 +59,9 @@
         "3) Envíos y Horarios \n",
         "4) Medios de pago \n",
         "5) Catálogo \n",
-        "6) Hacer pedido \n",
-        "7) visitar nuestra web \n",
-        "8) Personalizar productos\n \n",
+        "6) Personalizar productos \n",
+        "7) Visitar nuestra web \n",
+        "8) Hacer pedido\n \n",
         "0) Ver menu \n"
     ],
     "PEDIDO":[
@@ -70,6 +70,7 @@
         "Una vez completo el pedido, volveras a WhatsApp"
     ],
     "ERROR": [
-        "Ups lo siento no puedo comprenderte"
+        "Ups lo siento no puedo comprenderte\n",
+        "Intente nuevamente."
     ]
 }
