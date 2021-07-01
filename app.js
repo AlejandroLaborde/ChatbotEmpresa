@@ -158,6 +158,9 @@ const replyAsk = (from, answer,clientExist) => new Promise((resolve, reject) => 
         }//8)Hacer pedido
         else if(flow.STEP_8.includes(answer.toLowerCase() )) {
             message = messages.PEDIDO.join('');
+        }//9)Hacer pedido
+        else if(flow.STEP_9.includes(answer.toLowerCase() )) {
+            message = messages.MAYORISTA.join('');
         }//0)Volver al menu
         else if(flow.STEP_0.includes(answer.toLowerCase() )) {
             message = messages.MENU.join('');

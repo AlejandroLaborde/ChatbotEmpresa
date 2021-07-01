@@ -62,10 +62,15 @@
         "6) Personalizar productos \n",
         "7) Visitar nuestra web \n",
         "8) Hacer pedido\n \n",
+        "9) Soy mayorista/distribuido\n",
         "0) Ver menu \n"
     ],
+    "MAYORISTA":[
+        "Si sos mayorista o distribuidor y te interesa ser distribuidor de nuestros envases por favor mandar un mail a agentesdecambio@compostame.com\n",
+        "Muchas Gracias!"
+    ],
     "COMPRA":[
-        "Muchas Gracias por tu compra"
+        "Muchas Gracias por tu compra!"
     ],
     "PEDIDO":[
         "Te invitamos a ingresar al siguiente link para hacer el pedido: \n",
