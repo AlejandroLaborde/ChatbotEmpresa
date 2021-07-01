@@ -283,7 +283,7 @@ const readExcel = async () => {
         const diffMinutes = moment().diff(prevDate, 'minutes');
 
         // Si ha pasado mas de 60 minuitos podemos enviar nuevamente
-        if (diffMinutes > 1) {
+        if (diffMinutes > 60) {
             console.log("Entro acaaaaaa");
             sendMessage(numberCustomer)
             columnDate.getCell(2).value = moment().format('X')
