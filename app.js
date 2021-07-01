@@ -80,22 +80,23 @@ const sendMessage = (number = null, text = null) => {
 const listenMessage = () => {
     client.on('message', async msg => {
         const { from, to, body } = msg; 
-        //34691015468@c.us
-        console.log("ENTRO ACA")
+
         console.log(msg.hasMedia); // Valida si el archivo es un archivo
         if (msg.hasMedia) {
             const media = await msg.downloadMedia();
             saveMedia(media);
-            // do something with the media data here
         }else{
             console.log("from", from);
             //revisa si existe el excel del cliente para usarlo en posteriores validaciones
-            pathExcel = `./chats/${from}.xlsx`;
-            clientExist= fs.existsSync(pathExcel);
-            //Primer mensaje
-            await greetCustomer(from);
-            //Flujo de conversacion
-            await replyAsk(from, body,clientExist);
+            
+            if(from.toString().length < 25 ){ // para validar que sea una persona y que no sea un grupo
+                pathExcel = `./chats/${from}.xlsx`;
+                clientExist= fs.existsSync(pathExcel);
+                await greetCustomer(from);
+                await replyAsk(from, body,clientExist);
+            }else{
+                console.log( "El mensaje que se recibio es proveniente de un grupo" )
+            }
         }
 
 
@@ -284,7 +285,7 @@ const readExcel = async () => {
 
         // Si ha pasado mas de 60 minuitos podemos enviar nuevamente
         if (diffMinutes > 60) {
-            console.log("Entro acaaaaaa");
+            
             sendMessage(numberCustomer)
             columnDate.getCell(2).value = moment().format('X')
             columnDate.commit();
