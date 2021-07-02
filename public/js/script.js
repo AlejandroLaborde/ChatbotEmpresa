@@ -26,5 +26,5 @@ function updateQR(){
     })
 }
 
-// setInterval(updateQR,2000);
+setInterval(updateQR,2000);
 
