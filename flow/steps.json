@@ -1,8 +1,10 @@
 {
     "STEP_1": [
         "1",
-        "info",
-        "informacion"
+        "hacer pedido",
+        "pedido",
+        "orden",
+        "comprar"
     ],
     "STEP_2": [
         "2",
@@ -10,26 +12,27 @@
     ],
     "STEP_3": [
         "3",
-        "envios",
-        "horarios"
+        "info",
+        "informacion"
     ],
     "STEP_4": [
         "4",
+        "envios",
+        "horarios"
+    ],
+    "STEP_5": [
+        "5",
         "medio de pago",
         "pago",
         "transferencia",
         "transferencia bancaria",
         "efectivo"
     ],
-    "STEP_5": [
-        "5",
-        "catalogo",
-        "el catalogo"
-    ],
     "STEP_6": [
         "6",
-        "pedido",
-        "comprar"
+        "personalizar productos",
+        "personalizar",
+        "productos personalizados"
     ],
     "STEP_7": [
         "7",
@@ -40,10 +43,9 @@
     ],
     "STEP_8": [
         "8",
-        "hacer pedido",
-        "pedido",
-        "orden",
-        "comprar"
+        "me interesa distribuir compostame",
+        "quiero ser distribuidor",
+        "distibuir compostame"
     ],
     "STEP_9": [
         "9"
