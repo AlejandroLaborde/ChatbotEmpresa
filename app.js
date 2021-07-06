@@ -131,43 +131,51 @@ const replyAsk = (from, answer,clientExist) => new Promise((resolve, reject) => 
     flagMenu=true;
 
     if(clientExist){
-        //1)Saludo
+   
         if (flow.STEP_SALUDO.includes(answer.toLowerCase() )) {
             message = messages.SALUDO.join('');
-        }//1)Mas sobre Compostame.
+        }
         else if(flow.STEP_1.includes(answer.toLowerCase() )) {
-            message = messages.INFORMACION.join('');
-        }//2)Informacion sobre nuestros productos
+            message = messages.PEDIDO.join('');
+        }
         else if(flow.STEP_2.includes(answer.toLowerCase() )) {
-            message = messages.INFO_PRODUCTOS.join('');
-        }//3)Envios y Horarios
-        else if(flow.STEP_3.includes(answer.toLowerCase() )) {
-            message = messages.ENVIOS.join('');
-        }//4)Medios de pago
-        else if(flow.STEP_4.includes(answer.toLowerCase() )) {
-            message = messages.METODO_PAGO.join('');
-        }//5)Catalogo
-        else if(flow.STEP_5.includes(answer.toLowerCase() )) {
             message = messages.CATALOGO.join('');
+        }
+        else if(flow.STEP_3.includes(answer.toLowerCase() )) {
+            message = messages.INFORMACION.join('');
+        }
+        else if(flow.STEP_4.includes(answer.toLowerCase() )) {
+            message = messages.ENVIOS.join('');
+        }
+        else if(flow.STEP_5.includes(answer.toLowerCase() )) {
+            message = messages.METODO_PAGO.join('');
             sendMedia(from, "catalogo.pdf" );
-        }//6)Personalizar productos
+        }
         else if(flow.STEP_6.includes(answer.toLowerCase() )) {
             message = messages.PERSONALIZAR.join('');
-        }//7)Visitar nuestra web
+        }
         else if(flow.STEP_7.includes(answer.toLowerCase() )) {
             message = messages.WEB.join('');
-        }//8)Hacer pedido
+        }
         else if(flow.STEP_8.includes(answer.toLowerCase() )) {
-            message = messages.PEDIDO.join('');
-        }//9)Hacer pedido
-        else if(flow.STEP_9.includes(answer.toLowerCase() )) {
             message = messages.MAYORISTA.join('');
-        }//0)Volver al menu
+        }
         else if(flow.STEP_0.includes(answer.toLowerCase() )) {
             message = messages.MENU.join('');
             flagMenu=false;
         }else if( answer.includes('Nuevo pedido (Compostame)') && answer.includes('(Mensaje para el Cliente)') ){
-            message = messages.COMPRA.join('');
+            message = ""
+            console.log(`---------->`, answer, ' -> ', messages.COMPRA.join('') );
+            sendMessage(from, messages.COMPRA.join('') );
+            console.log(`---------->`, answer, ' -> ', messages.COMPRA.join('') );
+            sendMessage(from, messages.PEDIDO_INFO2.join('') );
+
+        }else if( flow.STEP_D.includes(answer.toLowerCase() ) ){
+            messages = messages.CONTACTAR.join('');
+        }else if( flow.STEP_F.includes(answer.toLowerCase() ) ){
+            messages = messages.PEDIDO_GRACIAS.join('');
+        }else if( flow.STEP_A.includes(answer.toLowerCase()) || flow.STEP_B.includes(answer.toLowerCase())|| flow.STEP_C.includes(answer.toLowerCase()) ){
+            messages = messages.OPINION.join('');
         }
         else{
             message = messages.ERROR.join('');

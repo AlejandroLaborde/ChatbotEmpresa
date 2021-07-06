@@ -42,7 +42,7 @@
     ],
     "VOLVER_MENU":[
         "podes continuar al menú o necesitas que te contacte un representante?\n\n",
-        "0) volver al menú\n",
+        "0) volver al menú \n",
         "D) quiero que me contacte un representante"
     ],
     "INFO_PRODUCTOS":[
@@ -85,23 +85,32 @@
         "Una vez recibido el comprobante de pago armamos tu pedido y lo enviamos el día miércoles, jueves o viernes según tu zona.\n"
     ],
     "PEDIDO_INFO2":[
+        
         "Uso del envase:\n",
         "Nombre y Apellido:\n",
-        "Nombre de Emprendimiento:\n",
-        "Mail:\n",
-        "DNI:\n",
-        "Dirección de Entrega:\n",
-        "CP:\n\n",
+        "Nombre de Emprendimiento: \n",
+        "Mail: \n",
+        "DNI: \n",
+        "Dirección de Entrega: \n",
+        "CP: \n\n",
         "Si necesitás factura A compartinos \n",
-        "CUIT:\n",
-        "RAZÓN SOCIAL:\n"
+        "CUIT: \n",
+        "RAZÓN SOCIAL: \n",
+        "Al finalizar el envio de datos, envia la letra F \n"
+    ],
+    "OPINION":[
+        "Gracias por tu opinión! Nos ayuda a seguir mejorando"
     ],
     "PEDIDO_GRACIAS": [
-        "muchas gracias por sumarte al CAMBIO!\n",
+        "Muchas gracias por sumarte al CAMBIO! \n",
         "nuestro pedido te estará llegando en una bolsa de bioplástico reciclado, COMPOSTABLE, te sugerimos que lo composten de la misma manera que nuestros envases :)\n\n",
-        "VIANDA https://youtu.be/KL5kT2ZfoEA\n",
-        "CUBO https://youtu.be/VNJK7l_X8uY\n",
+        "VIANDA https://youtu.be/KL5kT2ZfoEA \n",
+        "CUBO https://youtu.be/VNJK7l_X8uY \n",
         "TAPA https://youtu.be/c_-HAE8b8VA"
+    ],
+    "CONTACTAR":[
+        "En breve sera atendido por una persona! \n",
+        "@hola.compostame"
     ],
     "BOT_EXP":[
         "cómo fue tu experiencia con el BOTxcompostame?\n\n",
