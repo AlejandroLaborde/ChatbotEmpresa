@@ -71,9 +71,6 @@
         "Si te interesa ser distribuidor de nuestros envases por favor mandanos un mail a agentesdecambio@compostame.com\n",
         "Muchas Gracias!"
     ],
-    "COMPRA":[
-        "Muchas Gracias por tu compra!"
-    ],
     "PEDIDO":[
         "Ingresa al siguiente link para hacer el pedido:\n",
         "https://app.wapidelo.com/compostame \n",
@@ -95,8 +92,8 @@
         "CP: \n\n",
         "Si necesitás factura A compartinos \n",
         "CUIT: \n",
-        "RAZÓN SOCIAL: \n",
-        "Al finalizar el envio de datos, envia la letra F \n"
+        "RAZÓN SOCIAL: \n\n",
+        "*Al finalizar el envio de datos, envia la letra F* \n"
     ],
     "OPINION":[
         "Gracias por tu opinión! Nos ayuda a seguir mejorando"

@@ -139,7 +139,9 @@ const replyAsk = (from, answer,clientExist) => new Promise((resolve, reject) => 
             message = messages.PEDIDO.join('');
         }
         else if(flow.STEP_2.includes(answer.toLowerCase() )) {
+            sendMedia(from, "catalogo.pdf" );
             message = messages.CATALOGO.join('');
+            
         }
         else if(flow.STEP_3.includes(answer.toLowerCase() )) {
             message = messages.INFORMACION.join('');
@@ -149,7 +151,7 @@ const replyAsk = (from, answer,clientExist) => new Promise((resolve, reject) => 
         }
         else if(flow.STEP_5.includes(answer.toLowerCase() )) {
             message = messages.METODO_PAGO.join('');
-            sendMedia(from, "catalogo.pdf" );
+            
         }
         else if(flow.STEP_6.includes(answer.toLowerCase() )) {
             message = messages.PERSONALIZAR.join('');
@@ -165,20 +167,25 @@ const replyAsk = (from, answer,clientExist) => new Promise((resolve, reject) => 
             flagMenu=false;
         }else if( answer.includes('Nuevo pedido (Compostame)') && answer.includes('(Mensaje para el Cliente)') ){
             message = ""
-            console.log(`---------->`, answer, ' -> ', messages.COMPRA.join('') );
-            sendMessage(from, messages.COMPRA.join('') );
-            console.log(`---------->`, answer, ' -> ', messages.COMPRA.join('') );
+            console.log(`---------->`, answer, ' -> ', messages.PEDIDO_INFO.join('') );
+            sendMessage(from, messages.PEDIDO_INFO.join('') );
+            console.log(`---------->`, answer, ' -> ', messages.PEDIDO_INFO2.join('') );
             sendMessage(from, messages.PEDIDO_INFO2.join('') );
 
         }else if( flow.STEP_D.includes(answer.toLowerCase() ) ){
-            messages = messages.CONTACTAR.join('');
+            message = messages.CONTACTAR.join('');
         }else if( flow.STEP_F.includes(answer.toLowerCase() ) ){
-            messages = messages.PEDIDO_GRACIAS.join('');
+            message = ""
+            console.log(`---------->`, answer, ' -> ', messages.PEDIDO_GRACIAS.join('') );
+            sendMessage(from, messages.PEDIDO_GRACIAS.join('') );
+            console.log(`---------->`, answer, ' -> ', messages.BOT_EXP.join('') );
+            sendMessage(from, messages.BOT_EXP.join('') );
         }else if( flow.STEP_A.includes(answer.toLowerCase()) || flow.STEP_B.includes(answer.toLowerCase())|| flow.STEP_C.includes(answer.toLowerCase()) ){
-            messages = messages.OPINION.join('');
+            message = messages.OPINION.join('');
         }
         else{
-            message = messages.ERROR.join('');
+            message = ""
+            //message = messages.ERROR.join('');
         }
     }
     //Mensaje seleccionado
@@ -188,11 +195,11 @@ const replyAsk = (from, answer,clientExist) => new Promise((resolve, reject) => 
     }
 
     //Mensaje de "Volver al menu"
-    if(clientExist && flagMenu){
+    if(clientExist && flagMenu ){
         setTimeout(() => {
             console.log(`---------->`, answer, ' -> ', volverMenu );
             sendMessage(from, volverMenu);
-        }, 1000);
+        }, 2500);
         
     }
     return
