@@ -409,6 +409,8 @@ const readLastFileExcelAndResponse = async (number, body) => {
                     }
                 });
 
+            }).catch(err=>{
+                console.log(err)
             });
 
     }
