@@ -245,10 +245,7 @@ const replyAsk = (from, answer, clientExist) => new Promise((resolve, reject) =>
                 sendMessage(from, messages.BOT_EXP.join('') );
             }, 2500);
             
-            setTimeout(() => {
-                console.log(`---------->`, answer, ' -> ', volverMenu);
-                sendMessage(from, volverMenu);
-            }, 3000);
+           
         }else if( flow.STEP_A.includes(answer.toLowerCase()) || flow.STEP_B.includes(answer.toLowerCase())|| flow.STEP_C.includes(answer.toLowerCase()) ){
             sendMessage(from,  messages.OPINION.join(''));
             sendMessage(from,  messages.MENU.join(''));
