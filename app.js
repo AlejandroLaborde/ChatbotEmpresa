@@ -13,7 +13,6 @@ const qr = require('qrcode');
 const { Client, MessageMedia } = require('whatsapp-web.js');
 const flow = require('./flow/steps.json')
 const messages = require('./flow/messages.json');
-const { measureMemory } = require('vm');
 const app = express();
 app.use(express.urlencoded({ extended: true }))
 const SESSION_FILE_PATH = './session.json';
@@ -79,14 +78,11 @@ const sendMessage = (number = null, text = null) => {
 const listenMessage = () => {
     client.on('message', async msg => {
         const { from, to, body } = msg;
-
-        console.log(msg.hasMedia); // Valida si el archivo es un archivo
         if (msg.hasMedia) {
-            const media = await msg.downloadMedia();
+            //Esto esta preparado para guardar las imagenes que lleguen
+            //const media = await msg.downloadMedia();
             //saveMedia(media);
         } else {
-            console.log("from", from);
-            //revisa si existe el excel del cliente para usarlo en posteriores validaciones
 
             if (from.toString().length < 27) { // para validar que sea una persona y que no sea un grupo
                 pathExcel = `./chats/${from}.xlsx`;
@@ -101,12 +97,6 @@ const listenMessage = () => {
                 console.log("El mensaje que se recibio es proveniente de un grupo")
             }
         }
-
-
-        // await readChat(from, body)
-        // console.log(`${chalk.red('⚡⚡⚡ Enviando mensajes....')}`);
-        // console.log('Guardar este número en tu Base de Datos:', from);
-
     });
 }
 
@@ -178,7 +168,7 @@ const replyAsk = (from, answer, clientExist) => new Promise((resolve, reject) =>
         else if(flow.STEP_0.includes(answer.toLowerCase() )) {
             log(from,answer,messages.MENU.join(''));
             sendMessage(from, messages.MENU.join(''));
-        }else if( answer.includes('Nuevo pedido (Compostame)') && answer.includes('(Mensaje para el Cliente)') ){
+        }else if( answer.includes( flow.STEP_Wapidelo1[0] ) && answer.includes( flow.STEP_Wapidelo1[1] ) ){
             log(from,answer,messages.PEDIDO_INFO.join(''));
             log(from,answer,messages.PEDIDO_INFO2.join(''));
             sendMessage(from, messages.PEDIDO_INFO.join('') );
@@ -197,8 +187,8 @@ const replyAsk = (from, answer, clientExist) => new Promise((resolve, reject) =>
             
         }else if( flow.STEP_A.includes(answer.toLowerCase()) || flow.STEP_B.includes(answer.toLowerCase())|| flow.STEP_C.includes(answer.toLowerCase()) ){
             log(from,answer,messages.OPINION.join(''));
-            sendMessage(from,  messages.OPINION.join(''));
-            sendMessage(from,  messages.MENU.join(''));
+            sendMessage(from, messages.OPINION.join(''));
+            sendMessage(from, messages.MENU.join(''));
             sendVolverMenu(from);
            
         }
