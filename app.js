@@ -133,6 +133,9 @@ const listenChanges = () => {
 //🟥🟧🟨🟩🟦🟪🟫⬛🟥🟧🟨🟩🟦🟪🟫⬛
 const replyAsk = (from, answer, clientExist) => new Promise((resolve, reject) => {
 
+    message ="";
+    volverMenu= messages.VOLVER_MENU.join('');
+    flagMenu=true;
 
     if(clientExist){
    
