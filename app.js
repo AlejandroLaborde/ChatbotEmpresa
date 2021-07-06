@@ -239,12 +239,16 @@ const replyAsk = (from, answer, clientExist) => new Promise((resolve, reject) =>
             message = ""
             console.log(`---------->`, answer, ' -> ', messages.PEDIDO_GRACIAS.join('') );
             sendMessage(from, messages.PEDIDO_GRACIAS.join('') );
-            console.log(`---------->`, answer, ' -> ', messages.BOT_EXP.join('') );
-            sendMessage(from, messages.BOT_EXP.join('') );
+            
+            setTimeout(() => {
+                console.log(`---------->`, answer, ' -> ', messages.BOT_EXP.join(''));
+                sendMessage(from, messages.BOT_EXP.join('') );
+            }, 2500);
+            
             setTimeout(() => {
                 console.log(`---------->`, answer, ' -> ', volverMenu);
                 sendMessage(from, volverMenu);
-            }, 2500);
+            }, 3000);
         }else if( flow.STEP_A.includes(answer.toLowerCase()) || flow.STEP_B.includes(answer.toLowerCase())|| flow.STEP_C.includes(answer.toLowerCase()) ){
             sendMessage(from,  messages.OPINION.join(''));
             sendMessage(from,  messages.MENU.join(''));
