@@ -178,6 +178,7 @@ const replyAsk = (from, answer, clientExist) => new Promise((resolve, reject) =>
 
         }else if( flow.STEP_D.includes(answer.toLowerCase() ) ){
             message = messages.CONTACTAR.join('');
+            flagMenu = false;
         }else if( flow.STEP_F.includes(answer.toLowerCase() ) ){
             message = ""
             console.log(`---------->`, answer, ' -> ', messages.PEDIDO_GRACIAS.join('') );
@@ -186,6 +187,8 @@ const replyAsk = (from, answer, clientExist) => new Promise((resolve, reject) =>
             sendMessage(from, messages.BOT_EXP.join('') );
         }else if( flow.STEP_A.includes(answer.toLowerCase()) || flow.STEP_B.includes(answer.toLowerCase())|| flow.STEP_C.includes(answer.toLowerCase()) ){
             message = messages.OPINION.join('');
+            message = messages.MENU.join('');
+            flagMenu = false;
         }
         else{
             message = ""

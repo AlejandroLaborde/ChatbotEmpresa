@@ -96,7 +96,9 @@
         "*Al finalizar el envio de datos, envia la letra F* \n"
     ],
     "OPINION":[
-        "Gracias por tu opinión! Nos ayuda a seguir mejorando"
+        "Gracias por tu opinión! Nos ayuda a seguir mejorando \n",
+        "Muchas gracias por contactarse con nosotros! \n",
+        "@hola.compostame  :) "
     ],
     "PEDIDO_GRACIAS": [
         "Muchas gracias por sumarte al CAMBIO! \n",
@@ -107,7 +109,8 @@
     ],
     "CONTACTAR":[
         "En breve sera atendido por una persona! \n",
-        "@hola.compostame"
+        "Muchas gracias por contactarse con nosotros! \n",
+        "@hola.compostame  :) "
     ],
     "BOT_EXP":[
         "cómo fue tu experiencia con el BOTxcompostame?\n\n",
