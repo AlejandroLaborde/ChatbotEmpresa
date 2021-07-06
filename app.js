@@ -20,7 +20,7 @@ const SESSION_FILE_PATH = './session.json';
 let port = process.env.PORT || 3000
 let client;
 let sessionData;
-let qrclient="Not found";
+let qrclient = "Not found";
 let clientReady = false;
 let otraSession = false;
 
@@ -79,23 +79,30 @@ const sendMessage = (number = null, text = null) => {
  */
 const listenMessage = () => {
     client.on('message', async msg => {
-        const { from, to, body } = msg; 
+        const { from, to, body } = msg;
 
         console.log(msg.hasMedia); // Valida si el archivo es un archivo
         if (msg.hasMedia) {
             const media = await msg.downloadMedia();
             saveMedia(media);
-        }else{
+        } else {
             console.log("from", from);
             //revisa si existe el excel del cliente para usarlo en posteriores validaciones
-            
-            if(from.toString().length < 27 ){ // para validar que sea una persona y que no sea un grupo
+
+            if (from.toString().length < 27) { // para validar que sea una persona y que no sea un grupo
                 pathExcel = `./chats/${from}.xlsx`;
-                clientExist= fs.existsSync(pathExcel);
-                await greetCustomer(from);
-                await replyAsk(from, body,clientExist);
-            }else{
-                console.log( "El mensaje que se recibio es proveniente de un grupo" )
+                clientExist = fs.existsSync(pathExcel);
+                console.log("clientExist", clientExist);
+                if (clientExist) {
+                    //Saber si paso mas de 120 minutos y vuelve a presentarse el BOT
+                    readLastFileExcelAndResponse(from, body);
+                } else {
+                    console.log("ACA NOOOOOO!");
+                    await greetCustomer(from);
+                    await replyAsk(from, body, clientExist);
+                }
+            } else {
+                console.log("El mensaje que se recibio es proveniente de un grupo")
             }
         }
 
@@ -110,10 +117,10 @@ const listenMessage = () => {
 /**
  * Escuchamos cuando entre un mensaje
  */
- const listenChanges = () => {
+const listenChanges = () => {
 
-    client.on('disconnected',()=>{
-        otraSession=true;
+    client.on('disconnected', () => {
+        otraSession = true;
     })
 }
 
@@ -122,70 +129,70 @@ const listenMessage = () => {
  * Response a pregunta
  */
 
- 
-//🟥🟧🟨🟩🟦🟪🟫⬛🟥🟧🟨🟩🟦🟪🟫⬛
-const replyAsk = (from, answer,clientExist) => new Promise((resolve, reject) => {
-    
-    message ="";
-    volverMenu= messages.VOLVER_MENU.join('');
-    flagMenu=true;
 
-    if(clientExist){
+//🟥🟧🟨🟩🟦🟪🟫⬛🟥🟧🟨🟩🟦🟪🟫⬛
+const replyAsk = (from, answer, clientExist) => new Promise((resolve, reject) => {
+
+    message = "";
+    volverMenu = messages.VOLVER_MENU.join('');
+    flagMenu = true;
+
+    if (clientExist) {
         //1)Saludo
-        if (flow.STEP_SALUDO.includes(answer.toLowerCase() )) {
+        if (flow.STEP_SALUDO.includes(answer.toLowerCase())) {
             message = messages.SALUDO.join('');
         }//1)Mas sobre Compostame.
-        else if(flow.STEP_1.includes(answer.toLowerCase() )) {
+        else if (flow.STEP_1.includes(answer.toLowerCase())) {
             message = messages.INFORMACION.join('');
         }//2)Informacion sobre nuestros productos
-        else if(flow.STEP_2.includes(answer.toLowerCase() )) {
+        else if (flow.STEP_2.includes(answer.toLowerCase())) {
             message = messages.INFO_PRODUCTOS.join('');
         }//3)Envios y Horarios
-        else if(flow.STEP_3.includes(answer.toLowerCase() )) {
+        else if (flow.STEP_3.includes(answer.toLowerCase())) {
             message = messages.ENVIOS.join('');
         }//4)Medios de pago
-        else if(flow.STEP_4.includes(answer.toLowerCase() )) {
+        else if (flow.STEP_4.includes(answer.toLowerCase())) {
             message = messages.METODO_PAGO.join('');
         }//5)Catalogo
-        else if(flow.STEP_5.includes(answer.toLowerCase() )) {
+        else if (flow.STEP_5.includes(answer.toLowerCase())) {
             message = messages.CATALOGO.join('');
-            sendMedia(from, "catalogo.pdf" );
+            sendMedia(from, "catalogo.pdf");
         }//6)Personalizar productos
-        else if(flow.STEP_6.includes(answer.toLowerCase() )) {
+        else if (flow.STEP_6.includes(answer.toLowerCase())) {
             message = messages.PERSONALIZAR.join('');
         }//7)Visitar nuestra web
-        else if(flow.STEP_7.includes(answer.toLowerCase() )) {
+        else if (flow.STEP_7.includes(answer.toLowerCase())) {
             message = messages.WEB.join('');
         }//8)Hacer pedido
-        else if(flow.STEP_8.includes(answer.toLowerCase() )) {
+        else if (flow.STEP_8.includes(answer.toLowerCase())) {
             message = messages.PEDIDO.join('');
         }//9)Hacer pedido
-        else if(flow.STEP_9.includes(answer.toLowerCase() )) {
+        else if (flow.STEP_9.includes(answer.toLowerCase())) {
             message = messages.MAYORISTA.join('');
         }//0)Volver al menu
-        else if(flow.STEP_0.includes(answer.toLowerCase() )) {
+        else if (flow.STEP_0.includes(answer.toLowerCase())) {
             message = messages.MENU.join('');
-            flagMenu=false;
-        }else if( answer.includes('Nuevo pedido (Compostame)') && answer.includes('(Mensaje para el Cliente)') ){
+            flagMenu = false;
+        } else if (answer.includes('Nuevo pedido (Compostame)') && answer.includes('(Mensaje para el Cliente)')) {
             message = messages.COMPRA.join('');
         }
-        else{
+        else {
             message = messages.ERROR.join('');
         }
     }
     //Mensaje seleccionado
-    if(message!=""){
-        console.log(`---------->`, answer, ' -> ', message );
-        sendMessage(from, message );
+    if (message != "") {
+        console.log(`---------->`, answer, ' -> ', message);
+        sendMessage(from, message);
     }
 
     //Mensaje de "Volver al menu"
-    if(clientExist && flagMenu){
+    if (clientExist && flagMenu) {
         setTimeout(() => {
-            console.log(`---------->`, answer, ' -> ', volverMenu );
+            console.log(`---------->`, answer, ' -> ', volverMenu);
             sendMessage(from, volverMenu);
         }, 1000);
-        
+
     }
     return
 
@@ -206,8 +213,8 @@ const withSession = () => {
     client.on('ready', () => {
         console.log('Client is ready!');
         spinner.stop();
-        otraSession=false;
-        clientReady=true;
+        otraSession = false;
+        clientReady = true;
         connectionReady();
     });
 
@@ -215,7 +222,7 @@ const withSession = () => {
 
     client.on('auth_failure', () => {
         spinner.stop();
-        if(fs.existsSync(SESSION_FILE_PATH)){
+        if (fs.existsSync(SESSION_FILE_PATH)) {
             fs.unlinkSync(SESSION_FILE_PATH)
             withOutSession()
         }
@@ -230,8 +237,8 @@ const withSession = () => {
  */
 const withOutSession = () => {
     console.log('No tenemos session guardada');
-    otraSession=false;
-    client = new Client({ puppeteer: { headless: true, args: ['--no-sandbox'] },userAgent:'Mozilla/5.0 (Macintosh; iphone Intel Mac OS X 10_14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/72.0.3626.109 Safari/537.36'  });
+    otraSession = false;
+    client = new Client({ puppeteer: { headless: true, args: ['--no-sandbox'] }, userAgent: 'Mozilla/5.0 (Macintosh; iphone Intel Mac OS X 10_14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/72.0.3626.109 Safari/537.36' });
     client.on('qr', qr => {
         qrcode.generate(qr, { small: true });
         qrclient = qr;
@@ -239,14 +246,14 @@ const withOutSession = () => {
 
     client.on('ready', () => {
         console.log('Client is ready!');
-        otraSession=false;
-        clientReady=true;
+        otraSession = false;
+        clientReady = true;
         connectionReady();
     });
 
     client.on('auth_failure', () => {
-        clientReady=false;
-        if(fs.existsSync(SESSION_FILE_PATH)){
+        clientReady = false;
+        if (fs.existsSync(SESSION_FILE_PATH)) {
             fs.unlinkSync(SESSION_FILE_PATH)
             withOutSession()
         }
@@ -292,14 +299,14 @@ const readExcel = async () => {
 
         // Si ha pasado mas de 60 minuitos podemos enviar nuevamente
         if (diffMinutes > 60) {
-            
+
             sendMessage(numberCustomer)
             columnDate.getCell(2).value = moment().format('X')
             columnDate.commit();
 
         }
     });
- 
+
     workbook.xlsx.writeFile(pathExcel);
 
 }
@@ -313,7 +320,7 @@ const readExcel = async () => {
 const readChat = async (number, message) => {
     const pathExcel = `./chats/${number}.xlsx`;
     const workbook = new ExcelJS.Workbook();
-    const today = moment().format('DD-MM-YYYY hh:mm')
+    const today = moment().format('MM-DD-YYYY HH:mm ');
 
     if (fs.existsSync(pathExcel)) {
         /**
@@ -352,19 +359,95 @@ const readChat = async (number, message) => {
     }
 }
 
+
+/**
+ * Lee la ultima fila del excel, con la intension de sacar la fecha y hora (EN PRINCIPIO)
+ * @param {*} number 
+ * @param {*} message 
+ */
+const readLastFileExcelAndResponse = async (number, body) => {
+    const pathExcel = `./chats/${number}.xlsx`;
+    const workbook = new ExcelJS.Workbook();
+    const today = moment();
+    var contador = 0;
+
+    if (fs.existsSync(pathExcel)) {
+        const workbook = new ExcelJS.Workbook();
+
+        workbook.xlsx.readFile(pathExcel)
+            .then(async function () {
+                var worksheet = workbook.getWorksheet(1);
+
+                worksheet.eachRow({ includeEmpty: true }, async function (row, rowNumber) {
+                    contador++;
+                    if (contador == worksheet.actualRowCount) {
+                        const columnDate = worksheet.getRow(rowNumber);
+                        let prevDate = columnDate.getCell(1).value;
+                        let fecha = moment(prevDate)
+                        prevDate = moment.unix(prevDate);
+
+                        const diffMinutes = today.diff(fecha, 'minutes');
+                        // Si ha pasado mas de 120 minuitos podemos enviar nuevamente
+                        if (diffMinutes > 120) {
+                            sendMessage(number, messages.BIENVENIDA.join(' '));
+                            sendMessage(number, messages.MENU.join(' '));
+                        } else {
+                            await replyAsk(number, body, true);
+                        }
+                    }
+                });
+
+            });
+
+    }
+    else {
+        console.log("NO EXISTE ESE EXCEL -");
+    }
+}
+
+
+/**
+ * Hoy no se usa pero en un futuro sirve para mostar todo un chat en frontEnd (Futura mejora)
+ * @param {*} number 
+ */
+const readAllExcelPage1 = async (number) => {
+    const pathExcel = `./chats/${number}.xlsx`;
+    console.log("pathExcel", pathExcel);
+    const workbook = new ExcelJS.Workbook();
+    const today = moment().format('DD-MM-YYYY hh:mm')
+    console.log("today", today);
+    if (fs.existsSync(pathExcel)) {
+        const workbook = new ExcelJS.Workbook();
+
+        workbook.xlsx.readFile(pathExcel)
+            .then(function () {
+                var worksheet = workbook.getWorksheet(1);
+                console.log("worksheet", worksheet);
+                worksheet.eachRow({ includeEmpty: true }, function (row, rowNumber) {
+                    console.log("Row " + rowNumber + " = " + JSON.stringify(row.values));
+                });
+            });
+    }
+    else {
+        console.log("NO EXISTE ESE EXCEL ");
+    }
+}
+
+
+
+
 /**
  * Saludos a primera respuesta
  * @param {*} req 
  * @param {*} res 
  */
-
 const greetCustomer = (from) => new Promise((resolve, reject) => {
     from = from.replace('@c.us', '');
 
     const pathExcel = `./chats/${from}@c.us.xlsx`;
     if (!fs.existsSync(pathExcel)) {
-    
-        const firstMessage =  messages.BIENVENIDA.join(' ');
+
+        const firstMessage = messages.BIENVENIDA.join(' ');
         //sendMedia(from, 'hola-compostame.png');
         sendMessage(from, firstMessage);
         sendMessage(from, messages.MENU.join(' '));
@@ -388,36 +471,36 @@ const sendMessagePost = (req, res) => {
 /**
  * Rutas
  */
-app.get('/',(req,res)=>{
+app.get('/', (req, res) => {
     res.redirect("/inicio")
 })
-app.get('/inicio',(req,res)=>{
+app.get('/inicio', (req, res) => {
     qr.toDataURL(qrclient, (err, src) => {
         if (err) res.send("Error occured");
-        res.render(__dirname + '/views/index', { titulo: app.get('appName'), qrclient: qrclient , clientReady:clientReady, src:src })
+        res.render(__dirname + '/views/index', { titulo: app.get('appName'), qrclient: qrclient, clientReady: clientReady, src: src })
     });
 })
 
-app.get('/running',(req,res)=>{
+app.get('/running', (req, res) => {
     qr.toDataURL(qrclient, (err, src) => {
         if (err) res.send("Error occured");
-        res.render(__dirname + '/views/running', { titulo: app.get('appName'), qrclient: qrclient , clientReady:clientReady, src:src })
+        res.render(__dirname + '/views/running', { titulo: app.get('appName'), qrclient: qrclient, clientReady: clientReady, src: src })
     });
 })
 
 
-app.get('/reconectar',(req,res)=>{
+app.get('/reconectar', (req, res) => {
     otraSession = false;
     clientReady = false;
-    
-    withSession();
-}) 
 
-app.get('/desconectar',(req,res)=>{
-    if (fs.existsSync(SESSION_FILE_PATH)){
+    withSession();
+})
+
+app.get('/desconectar', (req, res) => {
+    if (fs.existsSync(SESSION_FILE_PATH)) {
         fs.unlinkSync(SESSION_FILE_PATH);
         withOutSession()
-    }else{
+    } else {
         withOutSession()
     }
     console.log("entro aca")
@@ -425,16 +508,16 @@ app.get('/desconectar',(req,res)=>{
     clientReady = false;
     qr.toDataURL(qrclient, (err, src) => {
         if (err) res.send("Error occured");
-        res.render(__dirname + '/views/index', { titulo: app.get('appName'), qrclient: qrclient , clientReady:clientReady, src:src })
+        res.render(__dirname + '/views/index', { titulo: app.get('appName'), qrclient: qrclient, clientReady: clientReady, src: src })
     });
 
-}) 
+})
 
 
 app.get('/codigo', async (req, res) => {
     qr.toDataURL(qrclient, (err, src) => {
         if (err) res.send("Error occured");
-        res.send({src:src,clientReady:clientReady,otraSession:otraSession})
+        res.send({ src: src, clientReady: clientReady, otraSession: otraSession })
     });
 });
 
