@@ -53,6 +53,21 @@
     "STEP_0": [
         "0"
     ],
+    "STEP_A": [
+        "a"
+    ],
+    "STEP_B": [
+        "b"
+    ],
+    "STEP_C": [
+        "c"
+    ],
+    "STEP_D": [
+        "d"
+    ],
+    "STEP_F": [
+        "f"
+    ],
     "STEP_SALUDO": [
         "hola",
         "ola",
