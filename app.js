@@ -92,12 +92,9 @@ const listenMessage = () => {
             if (from.toString().length < 27) { // para validar que sea una persona y que no sea un grupo
                 pathExcel = `./chats/${from}.xlsx`;
                 clientExist = fs.existsSync(pathExcel);
-                console.log("clientExist", clientExist);
                 if (clientExist) {
-                    //Saber si paso mas de 120 minutos y vuelve a presentarse el BOT
-                    readLastFileExcelAndResponse(from, body);
+                   await readLastFileExcelAndResponse(from, body);
                 } else {
-                    console.log("ACA NOOOOOO!");
                     await greetCustomer(from);
                     await replyAsk(from, body, clientExist);
                 }
