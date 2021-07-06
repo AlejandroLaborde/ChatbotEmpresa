@@ -41,7 +41,6 @@ app.use(express.static(__dirname + "/public"));
  * @param {*} media 
  */
 const saveMedia = (media) => {
-
     const extensionProcess = mimeDb[media.mimetype]
     const ext = extensionProcess.extensions[0]
     fs.writeFile(`./media/${media.filename}.${ext}`, media.data, { encoding: 'base64' }, function (err) {
@@ -84,7 +83,7 @@ const listenMessage = () => {
         console.log(msg.hasMedia); // Valida si el archivo es un archivo
         if (msg.hasMedia) {
             const media = await msg.downloadMedia();
-            saveMedia(media);
+            //saveMedia(media);
         } else {
             console.log("from", from);
             //revisa si existe el excel del cliente para usarlo en posteriores validaciones
@@ -130,156 +129,99 @@ const listenChanges = () => {
 //🟥🟧🟨🟩🟦🟪🟫⬛🟥🟧🟨🟩🟦🟪🟫⬛
 const replyAsk = (from, answer, clientExist) => new Promise((resolve, reject) => {
 
-    message ="";
-    volverMenu= messages.VOLVER_MENU.join('');
-    flagMenu=true;
 
     if(clientExist){
    
         if (flow.STEP_SALUDO.includes(answer.toLowerCase() )) {
-            message = messages.SALUDO.join('');
-            sendMessage(from, message);
-            setTimeout(() => {
-                console.log(`---------->`, answer, ' -> ', volverMenu);
-                sendMessage(from, volverMenu);
-            }, 2500);
+            log(from,answer,messages.SALUDO.join(''));
+            sendMessage(from, messages.SALUDO.join(''));
+            sendVolverMenu(from);
         }
         else if(flow.STEP_1.includes(answer.toLowerCase() )) {
-            message = messages.PEDIDO.join('');
-            sendMessage(from, message);
-            setTimeout(() => {
-                console.log(`---------->`, answer, ' -> ', volverMenu);
-                sendMessage(from, volverMenu);
-            }, 2500);
+            log(from,answer,messages.PEDIDO.join(''));
+            sendMessage(from, messages.PEDIDO.join(''));
+            sendVolverMenu(from);
         }
         else if(flow.STEP_2.includes(answer.toLowerCase() )) {
+            log(from,answer,messages.CATALOGO.join(''));
             sendMedia(from, "catalogo.pdf" );
-            message = messages.CATALOGO.join('');
-            sendMessage(from, message);
-            setTimeout(() => {
-                console.log(`---------->`, answer, ' -> ', volverMenu);
-                sendMessage(from, volverMenu);
-            }, 2500);
+            sendMessage(from, messages.CATALOGO.join(''));
+            sendVolverMenu(from);
             
         }
         else if(flow.STEP_3.includes(answer.toLowerCase() )) {
-            message = messages.INFORMACION.join('');
-            sendMessage(from, message);
-            setTimeout(() => {
-                console.log(`---------->`, answer, ' -> ', volverMenu);
-                sendMessage(from, volverMenu);
-            }, 2500);
+            log(from,answer,messages.INFORMACION.join(''));
+            sendMessage(from, messages.INFORMACION.join(''));
+            sendVolverMenu(from);
         }
         else if(flow.STEP_4.includes(answer.toLowerCase() )) {
-            message = messages.ENVIOS.join('');
-            sendMessage(from, message);
-            setTimeout(() => {
-                console.log(`---------->`, answer, ' -> ', volverMenu);
-                sendMessage(from, volverMenu);
-            }, 2500);
+            log(from,answer,messages.ENVIOS.join(''));
+            sendMessage(from, messages.ENVIOS.join(''));
+            sendVolverMenu(from);
         }
         else if(flow.STEP_5.includes(answer.toLowerCase() )) {
-            message = messages.METODO_PAGO.join('');
-            sendMessage(from, message);
-            setTimeout(() => {
-                console.log(`---------->`, answer, ' -> ', volverMenu);
-                sendMessage(from, volverMenu);
-            }, 2500);
+            log(from,answer,messages.METODO_PAGO.join(''));
+            sendMessage(from, messages.METODO_PAGO.join(''));
+            sendVolverMenu(from);
             
         }
         else if(flow.STEP_6.includes(answer.toLowerCase() )) {
-            message = messages.PERSONALIZAR.join('');
-            sendMessage(from, message);
-            setTimeout(() => {
-                console.log(`---------->`, answer, ' -> ', volverMenu);
-                sendMessage(from, volverMenu);
-            }, 2500);
+            log(from,answer,messages.PERSONALIZAR.join(''));
+            sendMessage(from, messages.PERSONALIZAR.join(''));
+            sendVolverMenu(from);
         }
         else if(flow.STEP_7.includes(answer.toLowerCase() )) {
-            message = messages.WEB.join('');
-            sendMessage(from, message);
-            setTimeout(() => {
-                console.log(`---------->`, answer, ' -> ', volverMenu);
-                sendMessage(from, volverMenu);
-            }, 2500);
-        }
-        else if(flow.STEP_8.includes(answer.toLowerCase() )) {
-            message = messages.MAYORISTA.join('');
-            sendMessage(from, message);
-            setTimeout(() => {
-                console.log(`---------->`, answer, ' -> ', volverMenu);
-                sendMessage(from, volverMenu);
-            }, 2500);
+            log(from,answer,messages.MAYORISTA.join(''));
+            sendMessage(from, messages.MAYORISTA.join(''));
+            sendVolverMenu(from);
         }
         else if(flow.STEP_0.includes(answer.toLowerCase() )) {
-            message = messages.MENU.join('');
-            sendMessage(from, message);
-            setTimeout(() => {
-                console.log(`---------->`, answer, ' -> ', volverMenu);
-                sendMessage(from, volverMenu);
-            }, 2500);
-            flagMenu=false;
+            log(from,answer,messages.MENU.join(''));
+            sendMessage(from, messages.MENU.join(''));
         }else if( answer.includes('Nuevo pedido (Compostame)') && answer.includes('(Mensaje para el Cliente)') ){
-            message = ""
-            console.log(`---------->`, answer, ' -> ', messages.PEDIDO_INFO.join('') );
+            log(from,answer,messages.PEDIDO_INFO.join(''));
+            log(from,answer,messages.PEDIDO_INFO2.join(''));
             sendMessage(from, messages.PEDIDO_INFO.join('') );
-            console.log(`---------->`, answer, ' -> ', messages.PEDIDO_INFO2.join('') );
             sendMessage(from, messages.PEDIDO_INFO2.join('') );
           
 
         }else if( flow.STEP_D.includes(answer.toLowerCase() ) ){
-            message = messages.CONTACTAR.join('');
-            sendMessage(from, message);
-            setTimeout(() => {
-                console.log(`---------->`, answer, ' -> ', volverMenu);
-                sendMessage(from, volverMenu);
-            }, 2500);
-            flagMenu = false;
-        }else if( flow.STEP_F.includes(answer.toLowerCase() ) ){
-            message = ""
-            console.log(`---------->`, answer, ' -> ', messages.PEDIDO_GRACIAS.join('') );
-            sendMessage(from, messages.PEDIDO_GRACIAS.join('') );
-            
-            setTimeout(() => {
-                console.log(`---------->`, answer, ' -> ', messages.BOT_EXP.join(''));
-                sendMessage(from, messages.BOT_EXP.join('') );
-            }, 2500);
-            
+            log(from,answer,messages.CONTACTAR.join(''));
+            sendMessage(from,  messages.CONTACTAR.join(''));
+            sendVolverMenu(from);
            
+        }else if( flow.STEP_F.includes(answer.toLowerCase() ) ){
+            log(from,answer,messages.PEDIDO_GRACIAS.join(''));
+            sendMessage(from, messages.PEDIDO_GRACIAS.join('') );
+            sendVolverMenu(from);
+            
         }else if( flow.STEP_A.includes(answer.toLowerCase()) || flow.STEP_B.includes(answer.toLowerCase())|| flow.STEP_C.includes(answer.toLowerCase()) ){
+            log(from,answer,messages.OPINION.join(''));
             sendMessage(from,  messages.OPINION.join(''));
             sendMessage(from,  messages.MENU.join(''));
-            setTimeout(() => {
-                console.log(`---------->`, answer, ' -> ', volverMenu);
-                sendMessage(from, volverMenu);
-            }, 2500);
-            flagMenu = false;
+            sendVolverMenu(from);
+           
         }
         else{
             message = ""
             //message = messages.ERROR.join('');
         }
     }
-    /*//Mensaje seleccionado
-    if (message != "") {
-        console.log(`---------->`, answer, ' -> ', message);
-        sendMessage(from, message);
-    }
     
-
-    //Mensaje de "Volver al menu"
-    if(clientExist && flagMenu ){
-
-        setTimeout(() => {
-            console.log(`---------->`, answer, ' -> ', volverMenu);
-            sendMessage(from, volverMenu);
-        }, 2500);
-    }*/
     return
 
 })
 
+function sendVolverMenu( from ){
+    setTimeout(() => {
+        log(from,"0",messages.VOLVER_MENU.join(''));
+        sendMessage(from, messages.VOLVER_MENU.join(''));
+    }, 2500);
+}
 
+function log( from, answer , response ){
+    console.log("# ", from, " # ", answer , " # ", response);
+}
 
 /**
  * Revisamos si tenemos credenciales guardadas para inciar sessio
@@ -468,8 +410,8 @@ const readLastFileExcelAndResponse = async (number, body) => {
                         prevDate = moment.unix(prevDate);
 
                         const diffMinutes = today.diff(fecha, 'minutes');
-                        // Si ha pasado mas de 120 minuitos podemos enviar nuevamente
-                        if (diffMinutes > 120) {
+                        // Si ha pasado mas de 720 minuitos podemos enviar nuevamente
+                        if (diffMinutes > 720) {
                             sendMessage(number, messages.BIENVENIDA.join(' '));
                             sendMessage(number, messages.MENU.join(' '));
                         } else {
@@ -499,10 +441,8 @@ const readLastFileExcelAndResponse = async (number, body) => {
  */
 const readAllExcelPage1 = async (number) => {
     const pathExcel = `./chats/${number}.xlsx`;
-    console.log("pathExcel", pathExcel);
     const workbook = new ExcelJS.Workbook();
     const today = moment().format('DD-MM-YYYY hh:mm')
-    console.log("today", today);
     if (fs.existsSync(pathExcel)) {
         const workbook = new ExcelJS.Workbook();
 
@@ -590,7 +530,6 @@ app.get('/desconectar', (req, res) => {
     } else {
         withOutSession()
     }
-    console.log("entro aca")
     otraSession = false;
     clientReady = false;
     qr.toDataURL(qrclient, (err, src) => {

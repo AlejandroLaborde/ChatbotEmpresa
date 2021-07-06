@@ -42,6 +42,7 @@
     ],
     "VOLVER_MENU":[
         "podes continuar al menú o necesitas que te contacte un representante?\n\n",
+        "1) hacer PEDIDO \n",
         "0) volver al menú \n",
         "D) quiero que me contacte un representante"
     ],
@@ -63,9 +64,8 @@
         "4) formas de ENVÍO \n",
         "5) medios de PAGO \n",
         "6) PERSONALIZAR productos \n",
-        "7) WWW.COMPOSTAME.COM \n",
-        "8) me interesa DISTRIBUIR compostame\n \n",
-        "0) volver al menu \n"
+        "7) WWW.COMPOSTAME.COM \n"
+
     ],
     "MAYORISTA":[
         "Si te interesa ser distribuidor de nuestros envases por favor mandanos un mail a agentesdecambio@compostame.com\n",
