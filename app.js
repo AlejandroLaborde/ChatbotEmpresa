@@ -138,36 +138,86 @@ const replyAsk = (from, answer, clientExist) => new Promise((resolve, reject) =>
    
         if (flow.STEP_SALUDO.includes(answer.toLowerCase() )) {
             message = messages.SALUDO.join('');
+            sendMessage(from, message);
+            setTimeout(() => {
+                console.log(`---------->`, answer, ' -> ', volverMenu);
+                sendMessage(from, volverMenu);
+            }, 2500);
         }
         else if(flow.STEP_1.includes(answer.toLowerCase() )) {
             message = messages.PEDIDO.join('');
+            sendMessage(from, message);
+            setTimeout(() => {
+                console.log(`---------->`, answer, ' -> ', volverMenu);
+                sendMessage(from, volverMenu);
+            }, 2500);
         }
         else if(flow.STEP_2.includes(answer.toLowerCase() )) {
             sendMedia(from, "catalogo.pdf" );
             message = messages.CATALOGO.join('');
+            sendMessage(from, message);
+            setTimeout(() => {
+                console.log(`---------->`, answer, ' -> ', volverMenu);
+                sendMessage(from, volverMenu);
+            }, 2500);
             
         }
         else if(flow.STEP_3.includes(answer.toLowerCase() )) {
             message = messages.INFORMACION.join('');
+            sendMessage(from, message);
+            setTimeout(() => {
+                console.log(`---------->`, answer, ' -> ', volverMenu);
+                sendMessage(from, volverMenu);
+            }, 2500);
         }
         else if(flow.STEP_4.includes(answer.toLowerCase() )) {
             message = messages.ENVIOS.join('');
+            sendMessage(from, message);
+            setTimeout(() => {
+                console.log(`---------->`, answer, ' -> ', volverMenu);
+                sendMessage(from, volverMenu);
+            }, 2500);
         }
         else if(flow.STEP_5.includes(answer.toLowerCase() )) {
             message = messages.METODO_PAGO.join('');
+            sendMessage(from, message);
+            setTimeout(() => {
+                console.log(`---------->`, answer, ' -> ', volverMenu);
+                sendMessage(from, volverMenu);
+            }, 2500);
             
         }
         else if(flow.STEP_6.includes(answer.toLowerCase() )) {
             message = messages.PERSONALIZAR.join('');
+            sendMessage(from, message);
+            setTimeout(() => {
+                console.log(`---------->`, answer, ' -> ', volverMenu);
+                sendMessage(from, volverMenu);
+            }, 2500);
         }
         else if(flow.STEP_7.includes(answer.toLowerCase() )) {
             message = messages.WEB.join('');
+            sendMessage(from, message);
+            setTimeout(() => {
+                console.log(`---------->`, answer, ' -> ', volverMenu);
+                sendMessage(from, volverMenu);
+            }, 2500);
         }
         else if(flow.STEP_8.includes(answer.toLowerCase() )) {
             message = messages.MAYORISTA.join('');
+            sendMessage(from, message);
+            setTimeout(() => {
+                console.log(`---------->`, answer, ' -> ', volverMenu);
+                sendMessage(from, volverMenu);
+            }, 2500);
         }
         else if(flow.STEP_0.includes(answer.toLowerCase() )) {
             message = messages.MENU.join('');
+            sendMessage(from, message);
+            setTimeout(() => {
+                console.log(`---------->`, answer, ' -> ', volverMenu);
+                sendMessage(from, volverMenu);
+            }, 2500);
             flagMenu=false;
         }else if( answer.includes('Nuevo pedido (Compostame)') && answer.includes('(Mensaje para el Cliente)') ){
             message = ""
@@ -175,9 +225,18 @@ const replyAsk = (from, answer, clientExist) => new Promise((resolve, reject) =>
             sendMessage(from, messages.PEDIDO_INFO.join('') );
             console.log(`---------->`, answer, ' -> ', messages.PEDIDO_INFO2.join('') );
             sendMessage(from, messages.PEDIDO_INFO2.join('') );
+            setTimeout(() => {
+                console.log(`---------->`, answer, ' -> ', volverMenu);
+                sendMessage(from, volverMenu);
+            }, 2500);
 
         }else if( flow.STEP_D.includes(answer.toLowerCase() ) ){
             message = messages.CONTACTAR.join('');
+            sendMessage(from, message);
+            setTimeout(() => {
+                console.log(`---------->`, answer, ' -> ', volverMenu);
+                sendMessage(from, volverMenu);
+            }, 2500);
             flagMenu = false;
         }else if( flow.STEP_F.includes(answer.toLowerCase() ) ){
             message = ""
@@ -185,9 +244,17 @@ const replyAsk = (from, answer, clientExist) => new Promise((resolve, reject) =>
             sendMessage(from, messages.PEDIDO_GRACIAS.join('') );
             console.log(`---------->`, answer, ' -> ', messages.BOT_EXP.join('') );
             sendMessage(from, messages.BOT_EXP.join('') );
+            setTimeout(() => {
+                console.log(`---------->`, answer, ' -> ', volverMenu);
+                sendMessage(from, volverMenu);
+            }, 2500);
         }else if( flow.STEP_A.includes(answer.toLowerCase()) || flow.STEP_B.includes(answer.toLowerCase())|| flow.STEP_C.includes(answer.toLowerCase()) ){
-            message = messages.OPINION.join('');
-            message = messages.MENU.join('');
+            sendMessage(from,  messages.OPINION.join(''));
+            sendMessage(from,  messages.MENU.join(''));
+            setTimeout(() => {
+                console.log(`---------->`, answer, ' -> ', volverMenu);
+                sendMessage(from, volverMenu);
+            }, 2500);
             flagMenu = false;
         }
         else{
@@ -195,11 +262,12 @@ const replyAsk = (from, answer, clientExist) => new Promise((resolve, reject) =>
             //message = messages.ERROR.join('');
         }
     }
-    //Mensaje seleccionado
+    /*//Mensaje seleccionado
     if (message != "") {
         console.log(`---------->`, answer, ' -> ', message);
         sendMessage(from, message);
     }
+    
 
     //Mensaje de "Volver al menu"
     if(clientExist && flagMenu ){
@@ -208,7 +276,7 @@ const replyAsk = (from, answer, clientExist) => new Promise((resolve, reject) =>
             console.log(`---------->`, answer, ' -> ', volverMenu);
             sendMessage(from, volverMenu);
         }, 2500);
-    }
+    }*/
     return
 
 })
