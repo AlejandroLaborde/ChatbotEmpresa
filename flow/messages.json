@@ -1,10 +1,8 @@
 {
-    "SALUDO": [
-        "Muchas gracias por comunicarte con nosotros!!"
-    ],
+    
     "BIENVENIDA": [
         "Hola!! Soy el BOT de Compostame :)\n",
-        "Nuestros envases son 100% biodegradables, luego del uso se pueden compostar, se hacen tierra en 180 días! \n",
+        "Nuestros envases son 100% biodegradables, luego del uso se pueden compostar, se hacen tierra en 180 días!\n",
         "Producimos nuestros envases en Argentina, son aptos para el contacto con alimentos y son impermeables en su interior.\n" 
     ],
     "INFORMACION": [
@@ -23,17 +21,16 @@
         "/ CABA días miércoles y viernes\n",
         "/ ZONA NORTE días jueves\n",
         "/ ZONA OESTE y SUR días viernes\n",
-        "/ a todo el PAÍS con Andreani una vez por semana y demoran 5 días hábiles en llegar a tu domicilio. \n",
-        "Envios CABA Gratis \n",
-        "Envios Cordon GBA 1 $400 \n",
-        "Envios Cordon GBA 1 $600 \n",
-        "Envios por correo $1000"
+        "/ a todo el PAÍS con Andreani una vez por semana y demoran 5 días hábiles en llegar a tu domicilio. \n\n",
+        "Envíos CABA Gratis \n",
+        "Envíos Cordón GBA 1 $400 \n",
+        "Envíos Cordón GBA 2 $600 \n",
+        "Envíos por correo $1000"
     ],
     "METODO_PAGO":[
         "MEDIOS de PAGO\n",
         "-Trabajamos con transferencias bancarias.\n\n",
-        "-Efectivo únicamente retirando el pedido por nuestra oficina en Núñez ya que las mensajerías con las que trabajamos no se ocupan de cobros.\n\n",
-        "Volvé al menú para hacer tu pedido con la opción 1."
+        "-Efectivo únicamente retirando el pedido por nuestra oficina en Núñez ya que las mensajerías con las que trabajamos no se ocupan de cobros.\n\n"
     ],
     "MINIMO":[
         "Los envases flexibles se venden de a 100 unidades y los rígidos de a 50."
@@ -110,7 +107,7 @@
         "TAPA https://youtu.be/c_-HAE8b8VA"
     ],
     "CONTACTAR":[
-        "En breve sera atendido por una persona! \n",
+        "En breve será atendido por una persona! \n",
         "Muchas gracias por contactarse con nosotros! \n",
         "@hola.compostame  :) "
     ],

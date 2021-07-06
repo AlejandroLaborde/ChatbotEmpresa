@@ -122,12 +122,7 @@ const replyAsk = (from, answer, clientExist) => new Promise((resolve, reject) =>
 
     if(clientExist){
    
-        if (flow.STEP_SALUDO.includes(answer.toLowerCase() )) {
-            log(from,answer,messages.SALUDO.join(''));
-            sendMessage(from, messages.SALUDO.join(''));
-            sendVolverMenu(from);
-        }
-        else if(flow.STEP_1.includes(answer.toLowerCase() )) {
+        if(flow.STEP_1.includes(answer.toLowerCase() )) {
             log(from,answer,messages.PEDIDO.join(''));
             sendMessage(from, messages.PEDIDO.join(''));
             sendVolverMenu(from);
@@ -178,7 +173,6 @@ const replyAsk = (from, answer, clientExist) => new Promise((resolve, reject) =>
         }else if( flow.STEP_D.includes(answer.toLowerCase() ) ){
             log(from,answer,messages.CONTACTAR.join(''));
             sendMessage(from,  messages.CONTACTAR.join(''));
-            sendVolverMenu(from);
            
         }else if( flow.STEP_F.includes(answer.toLowerCase() ) ){
             log(from,answer,messages.PEDIDO_GRACIAS.join(''));
@@ -230,8 +224,6 @@ const withSession = () => {
         clientReady = true;
         connectionReady();
     });
-
-
 
     client.on('auth_failure', () => {
         spinner.stop();

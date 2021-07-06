@@ -68,19 +68,5 @@
     "STEP_Wapidelo1": [
         "Nuevo pedido (Compostame)",
         "(Mensaje para el Cliente)"
-    ],
-    "STEP_SALUDO": [
-        "hola",
-        "ola",
-        "ole",
-        "inicio",
-        "welcome",
-        "buenos días",
-        "buenas tardes",
-        "buenas noches",
-        "me dieron este número",
-        "venden a crédito",
-        "quisiera saber si venden",
-        "necesito saber"
     ]
 }
