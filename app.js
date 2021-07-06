@@ -465,11 +465,9 @@ const greetCustomer = (from) => new Promise((resolve, reject) => {
     if (!fs.existsSync(pathExcel)) {
 
         const firstMessage = messages.BIENVENIDA.join(' ');
-        //sendMedia(from, 'hola-compostame.png');
         sendMessage(from, firstMessage);
         sendMessage(from, messages.MENU.join(' '));
-        // sendMedia(from, 'curso-2.png')
-        // sendMedia(from, 'curso-3.png')
+
     }
     resolve(true)
 })
