@@ -225,10 +225,7 @@ const replyAsk = (from, answer, clientExist) => new Promise((resolve, reject) =>
             sendMessage(from, messages.PEDIDO_INFO.join('') );
             console.log(`---------->`, answer, ' -> ', messages.PEDIDO_INFO2.join('') );
             sendMessage(from, messages.PEDIDO_INFO2.join('') );
-            setTimeout(() => {
-                console.log(`---------->`, answer, ' -> ', volverMenu);
-                sendMessage(from, volverMenu);
-            }, 2500);
+          
 
         }else if( flow.STEP_D.includes(answer.toLowerCase() ) ){
             message = messages.CONTACTAR.join('');
@@ -456,8 +453,8 @@ const readLastFileExcelAndResponse = async (number, body) => {
 
     if (fs.existsSync(pathExcel)) {
         const workbook = new ExcelJS.Workbook();
-
-        workbook.xlsx.readFile(pathExcel)
+        try {
+            workbook.xlsx.readFile(pathExcel)
             .then(async function () {
                 var worksheet = workbook.getWorksheet(1);
 
@@ -484,6 +481,10 @@ const readLastFileExcelAndResponse = async (number, body) => {
                 console.log(err)
             });
 
+        } catch (error) {
+            console.log("excel",error)
+        }
+        
     }
     else {
         console.log("NO EXISTE ESE EXCEL -");
