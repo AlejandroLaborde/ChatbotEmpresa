@@ -1,4 +1,6 @@
-# BOT Whatsapp Compostame
+
+# BOT Whatsapp Gratis
+
 
 Este bot se realizo para la empresa Compostame bajo los lineamientos indicados.
 [https://github.com/AlejandroLaborde/ChatBotCompostame](https://github.com/AlejandroLaborde/ChatBotCompostame)
