@@ -1,46 +1,51 @@
 {
-    "SALUDO": [
-        "Muchas gracias por comunicarte con nosotros!!"
-    ],
+    
     "BIENVENIDA": [
-        "En Compostame, nuestros envases son 100% biodegradables 🌱, luego del uso se pueden compostar, se hacen tierra en 180 días❗❗ \n",
-        "Producimos nuestros envases en Argentina y son aptos para el contacto con alimentos. \n",
-        "Al ser impermeables en su interior sirven para emplatar comida o como packaging para todo tipo de productos. \n"
+        "Hola!! Soy el BOT de Compostame :)\n",
+        "Nuestros envases son 100% biodegradables, luego del uso se pueden compostar, se hacen tierra en 180 días!\n",
+        "Producimos nuestros envases en Argentina, son aptos para el contacto con alimentos y son impermeables en su interior.\n" 
     ],
     "INFORMACION": [
-        "Reenplazar con mas informacion sobre la empresa!"
+        "TECNOLOGÍA SUSTENTABLE\n",
+        "- El material es una combinación de celulosa y bioplástico (a base de almidón de maíz) permite que sean impermeables en su interior y compostables en hogar.\n",
+        "- *Termosellables* las bolsas se cierran con calor, con termoselladora o métodos caseros como plancha o planchita de pelo funcionan muy bien. + evitamos el uso de adhesivos :)\n",
+        "- El material NO cuenta con *barrera* a gases y aromas ni al vapor de agua (humedad). Ofrecemos muestras para que hagan sus pruebas con su producto para determinar su idoneidad. \n",
+        "-La leyenda del envase figura para que cualquiera que esté en contacto con los envases sepa que se pueden compostar y cómo, además de los beneficios del compost, toda información que compartimos en la web y redes. No ofrecemos los envases lisos."
     ],
     "CATALOGO":[
         "Te adjunto el catálogo de precios. Cualquier consulta no dudes en preguntarme! "   
     ],
     "ENVIOS":[
-        " Nos manejamos con entregas semanales dependiendo de la zona donde te encuentres. \n",
-        "- CABA los dias miércoles y viernes \n",
-        "- Zona Norte  los dias jueves \n",
-        "- Zona Oeste y Sur los dias viernes \n",
-        " Consultanos el monto según tu zona. \n",
-        " Tomamos pedidos hasta las 18 hs del día anterior a la entrega (lunes y miércoles) \n",
-        " Tambien realizamos envíos a todo el país!! \n",
-        " Despachamos con ANDREANI una vez por semana y demoran 5 días hábiles en llegar a tu domicilio. \n"
+        "FORMAS de ENVÍO\n",
+        "Trabajamos con entregas semanales:\n\n",
+        "/ CABA días miércoles y viernes\n",
+        "/ ZONA NORTE días jueves\n",
+        "/ ZONA OESTE y SUR días viernes\n",
+        "/ a todo el PAÍS con Andreani una vez por semana y demoran 5 días hábiles en llegar a tu domicilio. \n\n",
+        "Envíos CABA Gratis \n",
+        "Envíos Cordón GBA 1 $400 \n",
+        "Envíos Cordón GBA 2 $600 \n",
+        "Envíos por correo $1000"
     ],
     "METODO_PAGO":[
-        "Nuestro medio de pago es por transferencia bancaria.\n",
-        "Decime qué productos te interesa y tu ubicación para decirte el monto total y el costo del envío.\n",
-        "Una vez recibido el comprobante de pago armamos tu pedido y lo enviamos el día miércoles, jueves o viernes según tu zona. \n",
-        "Los pago en efectivo son únicamente retirando el pedido por nuestra oficina en Núñez ya que las mensajerías con las que trabajamos no se ocupan de cobros. \n",
-        "Para retirar tu pedido por nuestra oficina será requerido tu N· de pedido: \n",
-        "Podés pasar Miércoles de 11 a 17hs y Viernes de 10 a 14 hs por RUIZ HUIDOBRO 1691 6-B Núñez, CABA. \n"
+        "MEDIOS de PAGO\n",
+        "-Trabajamos con transferencias bancarias.\n\n",
+        "-Efectivo únicamente retirando el pedido por nuestra oficina en Núñez ya que las mensajerías con las que trabajamos no se ocupan de cobros.\n\n"
     ],
     "MINIMO":[
         "Los envases flexibles se venden de a 100 unidades y los rígidos de a 50."
     ],
     "PERSONALIZAR":[
-        "Para personalizar los flexibles sugerimos el uso de sellos, etiquetas de papel autoadhesivas (es compostable), impresora chorro de tinta (no láser) y serigrafía con tinta al agua.\n",
-        "Para personalizar con tu logo desde fábrica el volumen mínimo es 20.000 unidades.\n",
-        "Envíanos un mail a diseno@compostame.com para poder cotizarte.\n"
+        "PERSONALIZACIÓN\n",
+        "-Los *envases* se personalizan fácilmente con sellos, etiquetas de papel autoadhesivo (sin laminar son compostables). Los *flexibles* también con impresora hogareña de tinta (no láser) y serigrafía con tinta al agua.\n\n",
+        "-Para personalizar tu logo desde fábrica el volumen mínimo es 20.000 unidades. Envíanos un mail a diseno@compostame.com para poder cotizar.\n\n",
+        "-La leyenda en el envase figura para que cualquiera que esté en contacto con los envases sepan que son compostables y cómo, además de los beneficios del compost, toda información que compartimos en web y redes. No ofrecemos los envases lisos."
     ],
     "VOLVER_MENU":[
-        "Si deseas volver al menu, envia la opcion '0'"
+        "podes continuar al menú o necesitas que te contacte un representante?\n\n",
+        "1) hacer PEDIDO \n",
+        "0) volver al menú \n",
+        "D) quiero que me contacte un representante"
     ],
     "INFO_PRODUCTOS":[
         " Ofrecemos muestras para que hagan sus pruebas con su producto ya que el material no cuenta con barrera a gases y aromas ni al vapor de agua (humedad).\n",
@@ -49,33 +54,69 @@
         " En la leyenda del envase figura para que cualquiera que esté en contacto con los envases sepa que se pueden compostar y cómo, además de los beneficios del compost, toda información que compartimos en la web y redes.\n"
     ],
     "WEB":[
-        "Te invitamos a que visites nuestra pagina web y sigamos en contacto!\n",
+        "Te compartimos el link a nuestra web :) \n",
         "https://compostame.com/"
     ],
     "MENU":[
         "♻ Por favor, ingrese el numero de la opción que desee: \n \n",
-        "1) Más sobre Compostame \n",
-        "2) Información sobre nuestros productos \n",
-        "3) Envíos y Horarios \n",
-        "4) Medios de pago \n",
-        "5) Catálogo \n",
-        "6) Personalizar productos \n",
-        "7) Visitar nuestra web \n",
-        "8) Hacer pedido\n \n",
-        "9) Soy mayorista/distribuido \n",
-        "0) Ver menu \n"
+        "1) hacer PEDIDO \n",
+        "2) CATÁLOGO de productos y precios \n",
+        "3) información ÚTIL \n",
+        "4) formas de ENVÍO \n",
+        "5) medios de PAGO \n",
+        "6) PERSONALIZAR productos \n",
+        "7) me interesa DISTRIBUIR compostame \n"
+
     ],
     "MAYORISTA":[
-        "Si sos mayorista o distribuidor y te interesa ser distribuidor de nuestros envases por favor mandar un mail a agentesdecambio@compostame.com \n",
+        "Si te interesa ser distribuidor de nuestros envases por favor mandanos un mail a agentesdecambio@compostame.com\n",
         "Muchas Gracias!"
     ],
-    "COMPRA":[
-        "Muchas Gracias por tu compra!"
-    ],
     "PEDIDO":[
-        "Te invitamos a ingresar al siguiente link para hacer el pedido: \n",
+        "Ingresa al siguiente link para hacer el pedido:\n",
         "https://app.wapidelo.com/compostame \n",
-        "Una vez completo el pedido, volveras a WhatsApp"
+        "Cuando terminen el pedido, volveran a WhatsApp para completar la compra."
+    ],
+    "PEDIDO_INFO":[
+        "Genial! Te pedimos algunos datos para poder ingresar tu pedido!\n",
+
+        "Una vez recibido el comprobante de pago armamos tu pedido y lo enviamos el día miércoles, jueves o viernes según tu zona.\n"
+    ],
+    "PEDIDO_INFO2":[
+        
+        "Uso del envase:\n",
+        "Nombre de Emprendimiento: \n",
+        "Mail: \n",
+        "DNI: \n",
+        "CP: \n\n",
+        "Si necesitás factura A compartinos \n",
+        "CUIT: \n",
+        "RAZÓN SOCIAL: \n\n",
+        "*Al finalizar el envio de datos, envia la letra F* \n"
+    ],
+    "OPINION":[
+        "Gracias por tu opinión! Nos ayuda a seguir mejorando \n",
+        "Muchas gracias por contactarse con nosotros! \n",
+        "@hola.compostame  :) "
+    ],
+    "PEDIDO_GRACIAS": [
+        "Muchas gracias por sumarte al CAMBIO! \n",
+        "nuestro pedido te estará llegando en una bolsa de bioplástico reciclado, COMPOSTABLE, te sugerimos que lo composten de la misma manera que nuestros envases :)\n\n",
+        "VIANDA https://youtu.be/KL5kT2ZfoEA \n",
+        "CUBO https://youtu.be/VNJK7l_X8uY \n",
+        "TAPA https://youtu.be/c_-HAE8b8VA"
+    ],
+    "CONTACTAR":[
+        "En breve será atendido por una persona! \n",
+        "Muchas gracias por contactarse con nosotros! \n",
+        "@hola.compostame  :) "
+    ],
+    "BOT_EXP":[
+        "cómo fue tu experiencia con el BOTxcompostame?\n\n",
+        "A) buena\n",
+        "B) más o menos\n",
+        "C) mala\n",
+        "D) quiero que me contacte un representante\n"
     ],
     "ERROR": [
         "Ups lo siento no puedo comprenderte\n",

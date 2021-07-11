@@ -1,8 +1,10 @@
 {
     "STEP_1": [
         "1",
-        "info",
-        "informacion"
+        "hacer pedido",
+        "pedido",
+        "orden",
+        "comprar"
     ],
     "STEP_2": [
         "2",
@@ -10,40 +12,37 @@
     ],
     "STEP_3": [
         "3",
-        "envios",
-        "horarios"
+        "info",
+        "informacion"
     ],
     "STEP_4": [
         "4",
+        "envios",
+        "horarios"
+    ],
+    "STEP_5": [
+        "5",
         "medio de pago",
         "pago",
         "transferencia",
         "transferencia bancaria",
         "efectivo"
     ],
-    "STEP_5": [
-        "5",
-        "catalogo",
-        "el catalogo"
-    ],
     "STEP_6": [
         "6",
-        "pedido",
-        "comprar"
+        "personalizar productos",
+        "personalizar",
+        "productos personalizados"
     ],
     "STEP_7": [
         "7",
-        "visitar nuestra web",
-        "web",
-        "pagina web",
-        "pagina de compostame"
+        "me interesa distribuir compostame",
+        "quiero ser distribuidor",
+        "distibuir compostame"
     ],
     "STEP_8": [
-        "8",
-        "hacer pedido",
-        "pedido",
-        "orden",
-        "comprar"
+        "8"
+        
     ],
     "STEP_9": [
         "9"
@@ -51,18 +50,23 @@
     "STEP_0": [
         "0"
     ],
-    "STEP_SALUDO": [
-        "hola",
-        "ola",
-        "ole",
-        "inicio",
-        "welcome",
-        "buenos días",
-        "buenas tardes",
-        "buenas noches",
-        "me dieron este número",
-        "venden a crédito",
-        "quisiera saber si venden",
-        "necesito saber"
+    "STEP_A": [
+        "a"
+    ],
+    "STEP_B": [
+        "b"
+    ],
+    "STEP_C": [
+        "c"
+    ],
+    "STEP_D": [
+        "d"
+    ],
+    "STEP_F": [
+        "f"
+    ],
+    "STEP_Wapidelo1": [
+        "Nuevo pedido (Compostame)",
+        "(Mensaje para el Cliente)"
     ]
 }
