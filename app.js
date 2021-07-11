@@ -281,7 +281,7 @@ const withOutSession = () => {
 
 const connectionReady = () => {
     listenMessage();
-    readExcel();
+    //readExcel();
     listenChanges();
 }
 
