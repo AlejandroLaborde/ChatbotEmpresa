@@ -393,8 +393,8 @@ const readLastFileExcelAndResponse = async (number, body) => {
                         const diffMinutes = today.diff(fecha, 'minutes');
                         // Si ha pasado mas de 720 minuitos podemos enviar nuevamente
                         if (diffMinutes > 720) {
-                            sendMessage(number, messages.BIENVENIDA.join(' '));
-                            sendMessage(number, messages.MENU.join(' '));
+                            sendMessage(number, messages.BIENVENIDA.join(''));
+                            sendMessage(number, messages.MENU.join(''));
                         } else {
                             await replyAsk(number, body, true);
                         }
@@ -455,9 +455,9 @@ const greetCustomer = (from) => new Promise((resolve, reject) => {
     const pathExcel = `./chats/${from}@c.us.xlsx`;
     if (!fs.existsSync(pathExcel)) {
 
-        const firstMessage = messages.BIENVENIDA.join(' ');
+        const firstMessage = messages.BIENVENIDA.join('');
         sendMessage(from, firstMessage);
-        sendMessage(from, messages.MENU.join(' '));
+        sendMessage(from, messages.MENU.join(''));
 
     }
     resolve(true)
