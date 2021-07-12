@@ -125,7 +125,6 @@ const replyAsk = (from, answer, clientExist) => new Promise((resolve, reject) =>
         if(flow.STEP_1.includes(answer.toLowerCase() )) {
             log(from,answer,messages.PEDIDO.join(''));
             sendMessage(from, messages.PEDIDO.join(''));
-            sendVolverMenu(from);
         }
         else if(flow.STEP_2.includes(answer.toLowerCase() )) {
             log(from,answer,messages.CATALOGO.join(''));
