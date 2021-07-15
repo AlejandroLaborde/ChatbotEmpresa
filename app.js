@@ -68,7 +68,12 @@ const sendMessage = (number = null, text = null) => {
     number = `${number}@c.us`
     const message = text;
     client.sendMessage(number, message);
-    readChat(number, message)
+    try{
+        readChat(number, message)
+    }catch(error) {
+        console.log("excel",error)
+    }
+    
     console.log(`${chalk.red('⚡⚡⚡ Enviando mensajes....')}`);
 }
 
@@ -141,7 +146,14 @@ const replyAsk = (from, answer, clientExist) => new Promise((resolve, reject) =>
         else if(flow.STEP_4.includes(answer.toLowerCase() )) {
             log(from,answer,messages.ENVIOS.join(''));
             sendMessage(from, messages.ENVIOS.join(''));
-            sendVolverMenu(from);
+           
+            setTimeout(() => {
+                sendMedia(from, "envios.jpg" );
+                sendMessage(from, messages.ENVIOS_MSJ.join(''));
+                sendVolverMenu(from);
+            }, 1500);
+          
+           
         }
         else if(flow.STEP_5.includes(answer.toLowerCase() )) {
             log(from,answer,messages.METODO_PAGO.join(''));
@@ -196,10 +208,10 @@ const replyAsk = (from, answer, clientExist) => new Promise((resolve, reject) =>
 })
 
 function sendVolverMenu( from ){
-    setTimeout(() => {
+   setTimeout(() => {
         log(from,"0",messages.VOLVER_MENU.join(''));
         sendMessage(from, messages.VOLVER_MENU.join(''));
-    }, 2500);
+    }, 2500); 
 }
 
 function log( from, answer , response ){
@@ -216,6 +228,7 @@ const withSession = () => {
     sessionData = require(SESSION_FILE_PATH);
     spinner.start();
     client = new Client({ puppeteer: { headless: true, args: ['--no-sandbox'] }, session: sessionData });
+    
     client.on('ready', () => {
         console.log('Client is ready!');
         spinner.stop();
@@ -243,6 +256,7 @@ const withOutSession = () => {
     console.log('No tenemos session guardada');
     otraSession = false;
     client = new Client({ puppeteer: { headless: true, args: ['--no-sandbox'] }, userAgent: 'Mozilla/5.0 (Macintosh; iphone Intel Mac OS X 10_14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/72.0.3626.109 Safari/537.36' });
+    
     client.on('qr', qr => {
         qrcode.generate(qr, { small: true });
         qrclient = qr;
@@ -340,6 +354,8 @@ const readChat = async (number, message) => {
                 getRowInsert.getCell('B').value = message;
                 getRowInsert.commit();
                 workbook.xlsx.writeFile(pathExcel);
+            }).catch(err=>{
+                console.log("excel", err)
             });
 
     } else {
@@ -503,12 +519,19 @@ app.get('/reconectar', (req, res) => {
 })
 
 app.get('/desconectar', (req, res) => {
-    if (fs.existsSync(SESSION_FILE_PATH)) {
-        fs.unlinkSync(SESSION_FILE_PATH);
-        withOutSession()
-    } else {
-        withOutSession()
-    }
+    client.destroy().then(resp=>{
+
+    }).finally( ()=>{
+        if (fs.existsSync(SESSION_FILE_PATH)) {
+            fs.unlinkSync(SESSION_FILE_PATH);
+            
+            withOutSession()
+        } else {
+            client= null;
+            withOutSession()
+        }
+    })
+    
     otraSession = false;
     clientReady = false;
     qr.toDataURL(qrclient, (err, src) => {
