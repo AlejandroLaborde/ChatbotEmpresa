@@ -3,7 +3,7 @@
     "BIENVENIDA": [
         "Hola!! Soy el BOT de Compostame :)\n",
         "Nuestros envases son 100% biodegradables, luego del uso se pueden compostar, se hacen tierra en 180 días!\n",
-        "Producimos nuestros envases en Argentina, son aptos para el contacto con alimentos y son impermeables en su interior.\n" 
+        "Producimos nuestros envases en Argentina, son aptos para el contacto con alimentos y son impermeables en su interior." 
     ],
     "INFORMACION": [
         "TECNOLOGÍA SUSTENTABLE\n",
@@ -17,20 +17,18 @@
     ],
     "ENVIOS":[
         "FORMAS de ENVÍO\n",
-        "Trabajamos con entregas semanales:\n\n",
-        "/ CABA días miércoles y viernes\n",
-        "/ ZONA NORTE días jueves\n",
-        "/ ZONA OESTE y SUR días viernes\n",
-        "/ a todo el PAÍS una vez por semana y demoran 5 días hábiles en llegar a tu domicilio. \n\n",
-        "Envíos CABA Gratis \n",
-        "Envíos Cordón GBA 1 $400 \n",
-        "Envíos Cordón GBA 2 $600 \n",
-        "Envíos por correo $1000"
+        "Trabajamos con entregas semanales:\n",
+        "/ CABA días miércoles y viernes.\n",
+        "/ GBA 48 a 72 hs desde efectuado tu pedido.\n",
+        "/ TODO EL PAÍS una vez por semana y demoran 5 días hábiles en llegar a tu domicilio."
+    ],
+    "ENVIOS_MSJ":[
+        "Acá podés ver el precio del envío según tu zona."
     ],
     "METODO_PAGO":[
         "MEDIOS de PAGO\n",
-        "-Trabajamos con transferencias bancarias.\n\n",
-        "-Efectivo únicamente retirando el pedido por nuestra oficina en Núñez ya que las mensajerías con las que trabajamos no se ocupan de cobros.\n\n"
+        "-Trabajamos con transferencias bancarias.\n",
+        "-Efectivo únicamente retirando el pedido por nuestra oficina en Núñez ya que las mensajerías con las que trabajamos no se ocupan de cobros."
     ],
     "MINIMO":[
         "Los envases flexibles se venden de a 100 unidades y los rígidos de a 50."
@@ -65,7 +63,7 @@
         "4) formas de ENVÍO \n",
         "5) medios de PAGO \n",
         "6) PERSONALIZAR productos \n",
-        "7) me interesa DISTRIBUIR compostame \n"
+        "7) me interesa DISTRIBUIR compostame"
 
     ],
     "MAYORISTA":[
@@ -79,8 +77,7 @@
     ],
     "PEDIDO_INFO":[
         "Genial! Te pedimos algunos datos para poder ingresar tu pedido!\n",
-
-        "Una vez recibido el comprobante de pago armamos tu pedido y lo enviamos el día miércoles, jueves o viernes según tu zona.\n"
+        "Una vez recibido el comprobante de pago armamos tu pedido y lo enviamos el día miércoles, jueves o viernes según tu zona."
     ],
     "PEDIDO_INFO2":[
         
@@ -116,7 +113,7 @@
         "A) buena\n",
         "B) más o menos\n",
         "C) mala\n",
-        "D) quiero que me contacte una representante\n"
+        "D) quiero que me contacte una representante"
     ],
     "ERROR": [
         "Ups lo siento no puedo comprenderte\n",
