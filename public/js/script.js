@@ -1,10 +1,11 @@
 
 function updateQR(){
     fetch("/codigo").then(resp=>{
+        console.log()
         resp.json().then(codigo=>{
             if(codigo.otraSession ){
                 if(!window.location.href.includes('inicio')){
-                    window.location.href = "/inicio"
+                    window.location.href = "/session"
                 }
             }else{
                 if(codigo.clientReady && !window.location.href.includes('running')){
