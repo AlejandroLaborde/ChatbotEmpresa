@@ -18,14 +18,16 @@
 <body>
     <div class="container mt-5">
         <div class=" row mt-5">
-            
+            <h3 style="display: flex;justify-content: center;">
+                <%= titulo %>
+            </h3>
             <div class="col-md-6 mt-5 text-center">
                 <img src="/img/foto.png" alt="foto del chat">
             </div>
             <div class="col-md-6 mt-5 text-center" style="display: flex;justify-content: center; align-items: center;">
                  <div>
-                    <h4>El bot esta funcionando de forma exitosa</h4>             
-                    <h4>Si desea volver a scanear un codigo qr haga click en "SCANEAR" y sera redirigido</h4>       
+                    <h4>El bot esta funcionando de forma exitosa</h4>     <br>            
+                    <button onclick="actualizaEstado()" class="btn btn-success btn-lg active" role="button" aria-pressed="true">Actualizar Estado</button>
                     <a href="/desconectar" class="btn btn-success btn-lg active" role="button" aria-pressed="true">Cerrar Sesión</a>
                 </div>
             </div>
@@ -37,7 +39,7 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.1/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-gtEjrD/SeCtmISkJkNUaaKMoLD0//ElJ19smozuHV6z3Iehds+3Ulb9Bn9Plx0x4"
         crossorigin="anonymous"></script>
-    <script src="/js/script.js"></script>
+        <script src="/js/functions.js"></script>
 </body>
 
 </html>

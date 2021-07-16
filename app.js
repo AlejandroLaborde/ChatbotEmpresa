@@ -269,6 +269,8 @@ const withOutSession = () => {
         connectionReady();
     });
 
+
+
     client.on('auth_failure', () => {
         clientReady = false;
         if (fs.existsSync(SESSION_FILE_PATH)) {
@@ -500,6 +502,13 @@ app.get('/inicio', (req, res) => {
     qr.toDataURL(qrclient, (err, src) => {
         if (err) res.send("Error occured");
         res.render(__dirname + '/views/index', { titulo: app.get('appName'), qrclient: qrclient, clientReady: clientReady, src: src })
+    });
+})
+
+app.get('/session', (req, res) => {
+    qr.toDataURL(qrclient, (err, src) => {
+        if (err) res.send("Error occured");
+        res.render(__dirname + '/views/session', { titulo: app.get('appName'), qrclient: qrclient, clientReady: clientReady, src: src })
     });
 })
 
