@@ -27,5 +27,4 @@ function updateQR(){
     })
 }
 
-setInterval(updateQR,3000);
-
+updateQR();
