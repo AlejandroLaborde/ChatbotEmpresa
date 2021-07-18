@@ -69,7 +69,7 @@ const sendMessage = (number = null, text = null) => {
     const message = text;
     client.sendMessage(number, message);
     try{
-        readChat(number, message)
+        readChatJson(number, message)
     }catch(error) {
         console.log("excel",error)
     }
@@ -90,10 +90,10 @@ const listenMessage = () => {
         } else {
 
             if (from.toString().length < 27) { // para validar que sea una persona y que no sea un grupo
-                pathExcel = `./chats/${from}.xlsx`;
+                pathExcel = `./chats/${from}.json`;
                 clientExist = fs.existsSync(pathExcel);
                 if (clientExist) {
-                   await readLastFileExcelAndResponse(from, body);
+                   await readLastFileJsonAndResponse(from, body);
                 } else {
                     await greetCustomer(from);
                     await replyAsk(from, body, clientExist);
@@ -300,167 +300,51 @@ const connectionReady = () => {
     listenChanges();
 }
 
-/**
- * Difundir mensaje a clientes
- */
-const readExcel = async () => {
-    const pathExcel = `./chats/clientes-saludar.xlsx`;
-    const workbook = new ExcelJS.Workbook();
-    await workbook.xlsx.readFile(pathExcel);
-    const worksheet = workbook.getWorksheet(1);
-    const columnNumbers = worksheet.getColumn('A');
-    columnNumbers.eachCell((cell, rowNumber) => {
-        const numberCustomer = cell.value
-
-        const columnDate = worksheet.getRow(rowNumber);
-        let prevDate = columnDate.getCell(2).value;
-        prevDate = moment.unix(prevDate);
-        const diffMinutes = moment().diff(prevDate, 'minutes');
-
-        // Si ha pasado mas de 60 minuitos podemos enviar nuevamente
-        if (diffMinutes > 60) {
-
-            sendMessage(numberCustomer)
-            columnDate.getCell(2).value = moment().format('X')
-            columnDate.commit();
-
-        }
-    });
-
-    workbook.xlsx.writeFile(pathExcel);
-
-}
-
-
-/**
- * Guardar historial de conversacion
- * @param {*} number 
- * @param {*} message 
- */
-const readChat = async (number, message) => {
-    const pathExcel = `./chats/${number}.xlsx`;
-    const workbook = new ExcelJS.Workbook();
+const readChatJson = async (number, message) => {
+    const pathJson = `./chats/${number}.json`;
     const today = moment().format('MM-DD-YYYY HH:mm ');
-
-    if (fs.existsSync(pathExcel)) {
-        /**
-         * Si existe el archivo de conversacion lo actualizamos
-         */
-        const workbook = new ExcelJS.Workbook();
-        workbook.xlsx.readFile(pathExcel)
-            .then(() => {
-                const worksheet = workbook.getWorksheet(1);
-                const lastRow = worksheet.lastRow;
-                var getRowInsert = worksheet.getRow(++(lastRow.number));
-                getRowInsert.getCell('A').value = today;
-                getRowInsert.getCell('B').value = message;
-                getRowInsert.commit();
-                workbook.xlsx.writeFile(pathExcel);
-            }).catch(err=>{
-                console.log("excel", err)
+    try {
+        if (fs.existsSync(pathJson)) {
+            fs.writeFile(pathJson, JSON.stringify({fecha:today}), function (err) {
+                if (err) {console.log(err);}
             });
-
-    } else {
-        /**
-         * NO existe el archivo de conversacion lo creamos
-         */
-        const worksheet = workbook.addWorksheet('Chats');
-        worksheet.columns = [
-            { header: 'Fecha', key: 'number_customer' },
-            { header: 'Mensajes', key: 'message' }
-        ];
-        worksheet.addRow([today, message]);
-        workbook.xlsx.writeFile(pathExcel)
-            .then(() => {
-
-                console.log("saved");
-            })
-            .catch((err) => {
-                console.log("err", err);
-            });
+        } else {
+            fs.writeFile(pathJson,JSON.stringify({fecha:today}), function (err) {
+                if (err) { console.log(err); }});
+        }
+    } catch (error) {
+        console.log(error)
     }
 }
-
 
 /**
  * Lee la ultima fila del excel, con la intension de sacar la fecha y hora (EN PRINCIPIO)
  * @param {*} number 
  * @param {*} message 
  */
-const readLastFileExcelAndResponse = async (number, body) => {
-    const pathExcel = `./chats/${number}.xlsx`;
-    const workbook = new ExcelJS.Workbook();
+ const readLastFileJsonAndResponse = async (number, body) => {
+    const pathJson = `./chats/${number}.json`;
     const today = moment();
-    var contador = 0;
-
-    if (fs.existsSync(pathExcel)) {
-        const workbook = new ExcelJS.Workbook();
+    if (fs.existsSync(pathJson)) {
         try {
-            workbook.xlsx.readFile(pathExcel)
-            .then(async function () {
-                var worksheet = workbook.getWorksheet(1);
-
-                worksheet.eachRow({ includeEmpty: true }, async function (row, rowNumber) {
-                    contador++;
-                    if (contador == worksheet.actualRowCount) {
-                        const columnDate = worksheet.getRow(rowNumber);
-                        let prevDate = columnDate.getCell(1).value;
-                        let fecha = moment(prevDate)
-                        prevDate = moment.unix(prevDate);
-
-                        const diffMinutes = today.diff(fecha, 'minutes');
-                        // Si ha pasado mas de 720 minuitos podemos enviar nuevamente
-                        if (diffMinutes > 720) {
-                            sendMessage(number, messages.BIENVENIDA.join(''));
-                            sendMessage(number, messages.MENU.join(''));
-                        } else {
-                            await replyAsk(number, body, true);
-                        }
-                    }
-                });
-
-            }).catch(err=>{
-                console.log(err)
+            fs.readFile(pathJson, (err, data) => {
+                if (err) console.log(err);
+                let ultimaFecha = JSON.parse(data);
+                let fecha = moment(ultimaFecha.fecha);
+                const diffMinutes = today.diff(fecha, 'minutes');
+                if (diffMinutes > 720) {
+                    sendMessage(number, messages.BIENVENIDA.join(''));
+                    sendMessage(number, messages.MENU.join(''));
+                } else {
+                    replyAsk(number, body, true);
+                }
             });
-
         } catch (error) {
-            console.log("excel",error)
+            console.log("Json Error",error)
+            replyAsk(number, body, true);
         }
-        
-    }
-    else {
-        console.log("NO EXISTE ESE EXCEL -");
     }
 }
-
-
-/**
- * Hoy no se usa pero en un futuro sirve para mostar todo un chat en frontEnd (Futura mejora)
- * @param {*} number 
- */
-const readAllExcelPage1 = async (number) => {
-    const pathExcel = `./chats/${number}.xlsx`;
-    const workbook = new ExcelJS.Workbook();
-    const today = moment().format('DD-MM-YYYY hh:mm')
-    if (fs.existsSync(pathExcel)) {
-        const workbook = new ExcelJS.Workbook();
-
-        workbook.xlsx.readFile(pathExcel)
-            .then(function () {
-                var worksheet = workbook.getWorksheet(1);
-                console.log("worksheet", worksheet);
-                worksheet.eachRow({ includeEmpty: true }, function (row, rowNumber) {
-                    console.log("Row " + rowNumber + " = " + JSON.stringify(row.values));
-                });
-            });
-    }
-    else {
-        console.log("NO EXISTE ESE EXCEL ");
-    }
-}
-
-
-
 
 /**
  * Saludos a primera respuesta
@@ -470,11 +354,10 @@ const readAllExcelPage1 = async (number) => {
 const greetCustomer = (from) => new Promise((resolve, reject) => {
     from = from.replace('@c.us', '');
 
-    const pathExcel = `./chats/${from}@c.us.xlsx`;
+    const pathExcel = `./chats/${from}@c.us.json`;
     if (!fs.existsSync(pathExcel)) {
 
-        const firstMessage = messages.BIENVENIDA.join('');
-        sendMessage(from, firstMessage);
+        sendMessage(from,  messages.BIENVENIDA.join(''));
         sendMessage(from, messages.MENU.join(''));
 
     }
