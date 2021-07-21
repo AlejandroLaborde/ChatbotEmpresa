@@ -171,6 +171,10 @@ const replyAsk = (from, answer, clientExist) => new Promise((resolve, reject) =>
             sendMessage(from, messages.MAYORISTA.join(''));
             sendVolverMenu(from);
         }
+        else if(flow.STEP_8.includes(answer.toLowerCase() )) {
+            log(from,answer,messages.PROBLEMAS.join(''));
+            sendMessage(from, messages.PROBLEMAS.join(''));
+        }
         else if(flow.STEP_0.includes(answer.toLowerCase() )) {
             log(from,answer,messages.MENU.join(''));
             sendMessage(from, messages.MENU.join(''));

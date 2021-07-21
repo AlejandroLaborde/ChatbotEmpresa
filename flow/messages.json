@@ -115,6 +115,10 @@
         "C) mala\n",
         "D) quiero que me contacte una representante"
     ],
+    "PROBLEMAS":[
+        "Muchas gracias por elegir ser parte del cambio!\n",
+        "Dejanos un mensaje con el problema que tuviste con el pedido, nos pondremos en contacto lo antes posible para resolverlo :)"
+    ],
     "ERROR": [
         "Ups lo siento no puedo comprenderte\n",
         "Intente nuevamente."
