@@ -556,6 +556,7 @@ app.get('/desconectar', (req, res) => {
     clientReady = false;
     qr.toDataURL(qrclient, (err, src) => {
         if (err) res.send("Error occured");
+        console.log("redirecciona?")
         res.render(__dirname + '/views/index', { titulo: app.get('appName'), qrclient: qrclient, clientReady: clientReady, src: src, otraSession : otraSession })
     });
 
