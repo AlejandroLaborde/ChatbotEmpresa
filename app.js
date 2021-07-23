@@ -398,19 +398,6 @@ app.get('/inicio', (req, res) => {
     });
 })
 
-// app.get('/session', (req, res) => {
-//     qr.toDataURL(qrclient, (err, src) => {
-//         if (err) res.send("Error occured");
-//         res.render(__dirname + '/views/session', { titulo: app.get('appName'), qrclient: qrclient, clientReady: clientReady, src: src })
-//     });
-// })
-
-// app.get('/running', (req, res) => {
-//     qr.toDataURL(qrclient, (err, src) => {
-//         if (err) res.send("Error occured");
-//         res.render(__dirname + '/views/running', { titulo: app.get('appName'), qrclient: qrclient, clientReady: clientReady, src: src })
-//     });
-// })
 
 app.get('/actualizar', async (req, res) => {
     res.send({ clientReady: clientReady, otraSession: otraSession }).end()
