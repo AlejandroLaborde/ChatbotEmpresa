@@ -357,7 +357,7 @@ const readChat = async (number, message) => {
                 const lastRow = worksheet.lastRow;
                 var getRowInsert = worksheet.getRow(++(lastRow.number));
                 getRowInsert.getCell('A').value = today;
-                getRowInsert.getCell('B').value = message;
+                //getRowInsert.getCell('B').value = message;
                 getRowInsert.commit();
                 workbook.xlsx.writeFile(pathExcel);
             }).catch(err=>{
@@ -502,33 +502,41 @@ const sendMessagePost = (req, res) => {
 app.get('/', (req, res) => {
     res.redirect("/inicio")
 })
+
 app.get('/inicio', (req, res) => {
     qr.toDataURL(qrclient, (err, src) => {
         if (err) res.send("Error occured");
-        res.render(__dirname + '/views/index', { titulo: app.get('appName'), qrclient: qrclient, clientReady: clientReady, src: src })
+        res.render(__dirname + '/views/index', { titulo: app.get('appName'), 
+                                                qrclient: qrclient, 
+                                                clientReady: clientReady, 
+                                                src: src, 
+                                                otraSession : otraSession })
     });
 })
 
-app.get('/session', (req, res) => {
-    qr.toDataURL(qrclient, (err, src) => {
-        if (err) res.send("Error occured");
-        res.render(__dirname + '/views/session', { titulo: app.get('appName'), qrclient: qrclient, clientReady: clientReady, src: src })
-    });
+// app.get('/session', (req, res) => {
+//     qr.toDataURL(qrclient, (err, src) => {
+//         if (err) res.send("Error occured");
+//         res.render(__dirname + '/views/session', { titulo: app.get('appName'), qrclient: qrclient, clientReady: clientReady, src: src })
+//     });
+// })
+
+// app.get('/running', (req, res) => {
+//     qr.toDataURL(qrclient, (err, src) => {
+//         if (err) res.send("Error occured");
+//         res.render(__dirname + '/views/running', { titulo: app.get('appName'), qrclient: qrclient, clientReady: clientReady, src: src })
+//     });
+// })
+
+app.get('/actualizar', async (req, res) => {
+    res.send({ clientReady: clientReady, otraSession: otraSession }).end()
 })
 
-app.get('/running', (req, res) => {
-    qr.toDataURL(qrclient, (err, src) => {
-        if (err) res.send("Error occured");
-        res.render(__dirname + '/views/running', { titulo: app.get('appName'), qrclient: qrclient, clientReady: clientReady, src: src })
-    });
-})
-
-
-app.get('/reconectar', (req, res) => {
+app.get('/reconectar', async (req, res) => {
     otraSession = false;
     clientReady = false;
-
     withSession();
+    res.send({ clientReady: clientReady, otraSession: otraSession }).end()
 })
 
 app.get('/desconectar', (req, res) => {
@@ -537,7 +545,6 @@ app.get('/desconectar', (req, res) => {
     }).finally( ()=>{
         if (fs.existsSync(SESSION_FILE_PATH)) {
             fs.unlinkSync(SESSION_FILE_PATH);
-            
             withOutSession()
         } else {
             client= null;
@@ -549,7 +556,8 @@ app.get('/desconectar', (req, res) => {
     clientReady = false;
     qr.toDataURL(qrclient, (err, src) => {
         if (err) res.send("Error occured");
-        res.render(__dirname + '/views/index', { titulo: app.get('appName'), qrclient: qrclient, clientReady: clientReady, src: src })
+        
+        res.redirect("/inicio");
     });
 
 })
