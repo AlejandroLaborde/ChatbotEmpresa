@@ -357,7 +357,7 @@ const readChat = async (number, message) => {
                 const lastRow = worksheet.lastRow;
                 var getRowInsert = worksheet.getRow(++(lastRow.number));
                 getRowInsert.getCell('A').value = today;
-                getRowInsert.getCell('B').value = message;
+                //getRowInsert.getCell('B').value = message;
                 getRowInsert.commit();
                 workbook.xlsx.writeFile(pathExcel);
             }).catch(err=>{
@@ -556,7 +556,7 @@ app.get('/desconectar', (req, res) => {
     clientReady = false;
     qr.toDataURL(qrclient, (err, src) => {
         if (err) res.send("Error occured");
-        console.log("redirecciona?")
+        
         res.redirect("/inicio");
     });
 
