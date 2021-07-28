@@ -22,6 +22,7 @@ let sessionData;
 let qrclient = "Not found";
 let clientReady = false;
 let otraSession = false;
+let nroCarlaCompostame = "5491158100725@c.us";
 
 
 
@@ -188,7 +189,9 @@ const replyAsk = (from, answer, clientExist) => new Promise((resolve, reject) =>
         }else if( flow.STEP_D.includes(answer.toLowerCase() ) ){
             log(from,answer,messages.CONTACTAR.join(''));
             sendMessage(from,  messages.CONTACTAR.join(''));
-           
+            sendMessage(nroCarlaCompostame,  from.replace('@c.us', '') + " Esta intentando conectarse con representante COMPOSTAME");
+            
+
         }else if( flow.STEP_F.includes(answer.toLowerCase() ) ){
             log(from,answer,messages.PEDIDO_GRACIAS.join(''));
             sendMessage(from, messages.PEDIDO_GRACIAS.join('') );
