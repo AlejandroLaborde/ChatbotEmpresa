@@ -5,8 +5,6 @@ const fs = require('fs');
 const mimeDb = require('mime-db')
 const express = require('express');
 const moment = require('moment');
-const ora = require('ora');
-const chalk = require('chalk');
 const qrcode = require('qrcode-terminal');
 const qr = require('qrcode');
 const { Client, MessageMedia } = require('whatsapp-web.js');
@@ -74,7 +72,7 @@ const sendMessage = (number = null, text = null) => {
         console.log("excel",error)
     }
     
-    console.log(`${chalk.red('⚡⚡⚡ Enviando mensajes....')}`);
+    console.log('⚡⚡⚡ Enviando mensajes....');
 }
 
 /**
@@ -231,21 +229,18 @@ function log( from, answer , response ){
  */
 const withSession = () => {
     // Si exsite cargamos el archivo con las credenciales
-    const spinner = ora(`Cargando ${chalk.yellow('Validando session con Whatsapp...')}`);
+    console.log('Validando session con Whatsapp...');
     sessionData = require(SESSION_FILE_PATH);
-    spinner.start();
     client = new Client({ puppeteer: { headless: true, args: ['--no-sandbox'] }, session: sessionData });
     
     client.on('ready', () => {
         console.log('Client is ready!');
-        spinner.stop();
         otraSession = false;
         clientReady = true;
         connectionReady();
     });
 
     client.on('auth_failure', () => {
-        spinner.stop();
         if (fs.existsSync(SESSION_FILE_PATH)) {
             fs.unlinkSync(SESSION_FILE_PATH)
             withOutSession()
