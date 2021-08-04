@@ -7,7 +7,6 @@ const express = require('express');
 const moment = require('moment');
 const ora = require('ora');
 const chalk = require('chalk');
-const ExcelJS = require('exceljs');
 const qrcode = require('qrcode-terminal');
 const qr = require('qrcode');
 const { Client, MessageMedia } = require('whatsapp-web.js');
