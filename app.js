@@ -195,7 +195,8 @@ const replyAsk = (from, answer, clientExist) => new Promise((resolve, reject) =>
         }else if( flow.STEP_F.includes(answer.toLowerCase() ) ){
             log(from,answer,messages.PEDIDO_GRACIAS.join(''));
             sendMessage(from, messages.PEDIDO_GRACIAS.join('') );
-            sendVolverMenu(from);
+            sendMessage(from, messages.BOT_EXP.join('') );
+           
             
         }else if( flow.STEP_A.includes(answer.toLowerCase()) || flow.STEP_B.includes(answer.toLowerCase())|| flow.STEP_C.includes(answer.toLowerCase()) ){
             log(from,answer,messages.OPINION.join(''));
