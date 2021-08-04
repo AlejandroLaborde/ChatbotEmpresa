@@ -56,7 +56,7 @@
         "https://compostame.com/"
     ],
     "MENU":[
-        "Por favor, ingrese el numero de la opción que desee: \n \n",
+        "Por favor, escribí únicamente el número de la opción que buscas y enviar mensaje: \n \n",
         "1) hacer PEDIDO \n",
         "2) CATÁLOGO de productos y precios \n",
         "3) información ÚTIL \n",
@@ -76,16 +76,20 @@
         "Cuando terminen el pedido, volveran a WhatsApp para completar la compra."
     ],
     "PEDIDO_INFO":[
-        "Genial! Te pedimos algunos datos para poder ingresar tu pedido!\n",
+        "Genial! Te pedimos algunos datos para poder registrar tu pedido!\n",
         "Una vez recibido el comprobante de pago armamos tu pedido y lo enviamos el día miércoles, jueves o viernes según tu zona."
     ],
     "PEDIDO_INFO2":[
         
         "Uso del envase:\n",
+        "Nombre y Apellido:",
         "Nombre de Emprendimiento: \n",
         "Mail: \n",
-        "DNI: \n",
-        "CP: \n\n",
+        "DNI: \n\n",
+        "CP: \n",
+        "Provincia: \n",
+        "Dirección y nro. de Entrega: \n",
+        "Piso y Dpto: \n\n",
         "Si necesitás factura A compartinos \n",
         "CUIT: \n",
         "RAZÓN SOCIAL: \n\n",
@@ -97,11 +101,7 @@
         "@hola.compostame  :) "
     ],
     "PEDIDO_GRACIAS": [
-        "Muchas gracias por sumarte al CAMBIO! \n",
-        "nuestro pedido te estará llegando en una bolsa de bioplástico reciclado, COMPOSTABLE, te sugerimos que lo composten de la misma manera que nuestros envases :)\n\n",
-        "VIANDA https://youtu.be/KL5kT2ZfoEA \n",
-        "CUBO https://youtu.be/VNJK7l_X8uY \n",
-        "TAPA https://youtu.be/c_-HAE8b8VA"
+        "Una vez recibidos tus datos y el comprobante de la transferencia, nuestra representante se pondrá en contacto para confirmar tu pedido y la entrega del mismo. Muchas gracias!\n"
     ],
     "CONTACTAR":[
         "En breve será atendido por una persona! \n",
