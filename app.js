@@ -245,6 +245,7 @@ const withSession = () => {
     client.on('auth_failure', () => {
         if (fs.existsSync(SESSION_FILE_PATH)) {
             fs.unlinkSync(SESSION_FILE_PATH)
+            client = null;
             withOutSession()
         }
         console.log('** Error de autentificacion vuelve a generar el QRCODE (Borrar el archivo session.json) **');
@@ -279,6 +280,7 @@ const withOutSession = () => {
         clientReady = false;
         if (fs.existsSync(SESSION_FILE_PATH)) {
             fs.unlinkSync(SESSION_FILE_PATH)
+            client = null;
             withOutSession()
         }
         console.log('** Error de autentificacion vuelve a generar el QRCODE **');
@@ -416,6 +418,7 @@ app.get('/desconectar', (req, res) => {
     }).finally( ()=>{
         if (fs.existsSync(SESSION_FILE_PATH)) {
             fs.unlinkSync(SESSION_FILE_PATH);
+            client= null;
             withOutSession()
         } else {
             client= null;
