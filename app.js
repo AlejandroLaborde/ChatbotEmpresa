@@ -230,8 +230,7 @@ function log( from, answer , response ){
 const withSession = () => {
     // Si exsite cargamos el archivo con las credenciales
     console.log('Validando session con Whatsapp...');
-    sessionData = require(SESSION_FILE_PATH);
-    
+    sessionData = require(SESSION_FILE_PATH);    
     client = new Client({ puppeteer: { headless: true, args: ['--no-sandbox'],browserWSEndpoint: `ws://localhost:${port}` }, session: sessionData });
     
     client.on('ready', () => {
