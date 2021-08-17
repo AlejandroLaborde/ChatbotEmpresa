@@ -230,11 +230,12 @@ function log( from, answer , response ){
 const withSession = () => {
     // Si exsite cargamos el archivo con las credenciales
     console.log('Validando session con Whatsapp...');
-    sessionData = require(SESSION_FILE_PATH);
-    client = new Client({ puppeteer: { headless: true, args: ['--no-sandbox'] }, session: sessionData });
+    sessionData = require(SESSION_FILE_PATH);    
+    client = new Client({ puppeteer: { headless: true, args: ['--no-sandbox'],browserWSEndpoint: `ws://localhost:${port}` }, session: sessionData });
     
     client.on('ready', () => {
         console.log('Client is ready!');
+        
         otraSession = false;
         clientReady = true;
         connectionReady();
@@ -243,6 +244,7 @@ const withSession = () => {
     client.on('auth_failure', () => {
         if (fs.existsSync(SESSION_FILE_PATH)) {
             fs.unlinkSync(SESSION_FILE_PATH)
+            client = null;
             withOutSession()
         }
         console.log('** Error de autentificacion vuelve a generar el QRCODE (Borrar el archivo session.json) **');
@@ -257,8 +259,8 @@ const withSession = () => {
 const withOutSession = () => {
     console.log('No tenemos session guardada');
     otraSession = false;
-    client = new Client({ puppeteer: { headless: true, args: ['--no-sandbox'] }, userAgent: 'Mozilla/5.0 (Macintosh; iphone Intel Mac OS X 10_14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/72.0.3626.109 Safari/537.36' });
-    
+    client = new Client({ puppeteer: { headless: true, args: ['--no-sandbox'],browserWSEndpoint: `ws://localhost:${port}` }, userAgent: 'Mozilla/5.0 (Macintosh; iphone Intel Mac OS X 10_14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/72.0.3626.109 Safari/537.36' });
+
     client.on('qr', qr => {
         qrcode.generate(qr, { small: true });
         qrclient = qr;
@@ -277,6 +279,7 @@ const withOutSession = () => {
         clientReady = false;
         if (fs.existsSync(SESSION_FILE_PATH)) {
             fs.unlinkSync(SESSION_FILE_PATH)
+            client = null;
             withOutSession()
         }
         console.log('** Error de autentificacion vuelve a generar el QRCODE **');
@@ -414,6 +417,7 @@ app.get('/desconectar', (req, res) => {
     }).finally( ()=>{
         if (fs.existsSync(SESSION_FILE_PATH)) {
             fs.unlinkSync(SESSION_FILE_PATH);
+            client= null;
             withOutSession()
         } else {
             client= null;
