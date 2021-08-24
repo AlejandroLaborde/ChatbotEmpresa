@@ -15,14 +15,21 @@
 </head>
 
 <body>
-    <div class="container mt-5">
-        <div class=" row mt-5">
-            <h3 style="display: flex;justify-content: center;">
-                <%= titulo %>
-            </h3>
+    <div class="container">
+        <div class=" row mt-3">
+            
+            
             <div class="col-md-6 mt-5 text-center">
-                <img src="/img/foto.png" alt="foto del chat">
+                <!-- <img src="/img/foto.png" alt="foto del chat"> -->
+                <div style="display: flex;justify-content: center;align-items: center;">
+                    <h3 style="display: flex;justify-content: center;">
+                        Chatbot 
+                    </h3>
+                    <img src="/img/logoCompany.jpg" width="75px" height="75px" style="border-radius: 50%;" alt="Cinque Terre">
+                </div>
+                <img class="img-fluid" src="/img/bot.gif" alt="foto del chat">
             </div>
+            
             
                 
                     <% if(otraSession){ %>
@@ -48,18 +55,23 @@
 
                     <% if(!clientReady){ %>
                     <div  class="col-md-6 mt-5" style="align-self: center;">
-                                <img width="60%" id="waqrcode" src="https://media.tenor.com/images/a742721ea2075bc3956a2ff62c9bfeef/tenor.gif"><br>
-                                <p>*Presione actualizar para cargar un nuevo codigo QR</p>
-                                <div>
-                                
+                                <div style="display: flex; justify-content: center;">
+                                    <img width="60%" id="waqrcode" src="https://media.tenor.com/images/a742721ea2075bc3956a2ff62c9bfeef/tenor.gif"><br>
+                                </div>
+                                <div style="display: flex; justify-content: center;">
+                                    <p>*Presione actualizar para cargar un nuevo codigo QR</p>
+                                </div>
+                                <div style="display: flex; justify-content: center;">
                                     <button onclick="actualizaQR()" class="btn btn-success btn-lg active" role="button" aria-pressed="true">Actualizar</button>
                                 </div>
                             </div>
-                            
-                            <% } %>
+                    <% } %>
                
             </div>
 
+        </div>
+        <div style="display: flex; justify-content: center; height: 10vh; align-items: center;" >
+            ChatBot realizado por Colossus
         </div>
     </div>
  

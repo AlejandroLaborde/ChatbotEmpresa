@@ -399,7 +399,6 @@ app.get('/inicio', (req, res) => {
     });
 })
 
-
 app.get('/actualizar', async (req, res) => {
     res.send({ clientReady: clientReady, otraSession: otraSession }).end()
 })
@@ -435,7 +434,6 @@ app.get('/desconectar', (req, res) => {
 
 })
 
-
 app.get('/codigo', async (req, res) => {
     qr.toDataURL(qrclient, (err, src) => {
         if (err) res.send("Error occured");
@@ -449,7 +447,6 @@ app.post('/send', sendMessagePost);
  * Revisamos si existe archivo con credenciales!
  */
 (fs.existsSync(SESSION_FILE_PATH)) ? withSession() : withOutSession();
-
 
 app.listen(port, () => {
     console.log('Server ready!');
