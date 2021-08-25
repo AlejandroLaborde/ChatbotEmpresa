@@ -23,6 +23,7 @@ let nroCarlaCompostame = "5491158100725@c.us";
 
 
 
+
 /**
  * Seattings
  */
@@ -37,12 +38,22 @@ app.use(express.static(__dirname + "/public"));
  * Guardamos archivos multimedia que nuestro cliente nos envie!
  * @param {*} media 
  */
-const saveMedia = (media) => {
-    const extensionProcess = mimeDb[media.mimetype]
-    const ext = extensionProcess.extensions[0]
-    fs.writeFile(`./media/${media.filename}.${ext}`, media.data, { encoding: 'base64' }, function (err) {
+const sendNotificationMedia = (media,from) => {
+    try{
+        const extensionProcess = mimeDb[media.mimetype]
+        const ext = extensionProcess.extensions[0];
+        const extValidas=["jpeg","pdf","png","jpg"];
+        if( extValidas.includes(ext) )
+        {
+            sendMessage(nroCarlaCompostame, "Se recibio un archivo/imagen a COMPOSTAME.\n Haz click en el link para ir al chat:\n" + "wa.me/+" + from.replace('@c.us', ''));
+        }
+    }catch(error) {
+        console.log("SendNotification ",error)
+    }
+    
+    /*fs.writeFile(`./media/${media.filename}.${ext}`, media.data, { encoding: 'base64' }, function (err) {
         console.log('** Archivo Media Guardado.. **');
-    });
+    });*/
 }
 
 /**
@@ -83,8 +94,11 @@ const listenMessage = () => {
         const { from, to, body } = msg;
         if (msg.hasMedia) {
             //Esto esta preparado para guardar las imagenes que lleguen
-            //const media = await msg.downloadMedia();
-            //saveMedia(media);
+            if (from.toString().length < 27) {
+                const media = await msg.downloadMedia();
+                sendNotificationMedia(media,from);
+            }
+           
         } else {
 
             if (from.toString().length < 27) { // para validar que sea una persona y que no sea un grupo
@@ -118,7 +132,7 @@ const listenChanges = () => {
  * Response a pregunta
  */
 
-
+ 
 //🟥🟧🟨🟩🟦🟪🟫⬛🟥🟧🟨🟩🟦🟪🟫⬛
 const replyAsk = (from, answer, clientExist) => new Promise((resolve, reject) => {
 
@@ -186,7 +200,7 @@ const replyAsk = (from, answer, clientExist) => new Promise((resolve, reject) =>
         }else if( flow.STEP_D.includes(answer.toLowerCase() ) ){
             log(from,answer,messages.CONTACTAR.join(''));
             sendMessage(from,  messages.CONTACTAR.join(''));
-            sendMessage(nroCarlaCompostame,  from.replace('@c.us', '') + " Esta intentando conectarse con representante COMPOSTAME");
+            sendMessage(nroCarlaCompostame,"Estan intentandon contactar con representante COMPOSTAME\n Haz click en el link para ir al chat: \n"+ "wa.me/+" + from.replace('@c.us', ''));
             
 
         }else if( flow.STEP_F.includes(answer.toLowerCase() ) ){
