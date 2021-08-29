@@ -94,14 +94,14 @@ const listenMessage = () => {
         const { from, to, body } = msg;
         if (msg.hasMedia) {
             //Esto esta preparado para guardar las imagenes que lleguen
-            if (from.toString().length < 27) {
+            if (from.toString().length < 27 && !from.includes("status") ) {
                 const media = await msg.downloadMedia();
                 sendNotificationMedia(media,from);
             }
            
         } else {
 
-            if (from.toString().length < 27) { // para validar que sea una persona y que no sea un grupo
+            if (from.toString().length < 27 && !from.includes("status")) { // para validar que sea una persona y que no sea un grupo
                 pathExcel = `./chats/${from}.json`;
                 clientExist = fs.existsSync(pathExcel);
                 if (clientExist) {
@@ -116,6 +116,7 @@ const listenMessage = () => {
         }
     });
 }
+
 
 /**
  * Escuchamos cuando entre un mensaje
