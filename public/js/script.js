@@ -35,7 +35,7 @@ function actualizaQR(){
                     codigoQR=codigo.src;
                     otraSession = codigo.otraSession;
                     clientReady=codigo.clientReady
-                    console.log(codigoQR)
+                
                 }
             }
         })        
@@ -69,16 +69,12 @@ function actualizaEstado(){
 function actualizaaa(){
     if(totalTime<30000){
         if( codigoQR!=emptyCode && !otraSession && !clientReady ) {
-            console.log( "Entro aca?" );
             actualizaQR();
         } 
     }
-    // if(codigoQR!=emptyCode && !otraSession && clientReady){
-    //     actualizaQR();
-    // }
+
     totalTime+=4000;
-    console.log(totalTime,codigoQR!=emptyCode,otraSession,clientReady);
-                                    //true            false        true
+    
 }
 
 setInterval(actualizaaa,4000);
