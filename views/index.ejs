@@ -32,7 +32,9 @@
                 <img class="img-fluid" src="/img/bot.gif" alt="foto del chat">
             </div>
             
-            
+                    <!--🟥🟥🟥🟥 Esta linea de codigo controla la visualizacion en base al estado... NO ELIMINAR🟥🟥 -->
+                    <input style="display: none;"  type="text" id="session" <%= (otraSession) ? "value=true" : "value=false" %>>
+                    <input style="display: none;"  type="text" id="clientReady" <%= (clientReady) ? "value=true" : "value=false" %>>
                 
                     <% if(otraSession){ %>
                    <div  class="col-md-6 mt-5 text-center" style="align-self: center;">
@@ -53,10 +55,11 @@
                         <a href="/desconectar" class="btn btn-success btn-lg active" role="button" aria-pressed="true">Cerrar Sesión</a>
                     </div>
                     <% } %>
-              
 
-                    <% if(!clientReady){ %>
-                    <div  class="col-md-6 mt-5" style="align-self: center;">
+                    
+                   
+                    <%  if(!clientReady){ %>
+                            <div  class="col-md-6 mt-5" style="align-self: center;">
                                 <div style="display: flex; justify-content: center;">
                                     <img width="60%" id="waqrcode" src="https://media.tenor.com/images/a742721ea2075bc3956a2ff62c9bfeef/tenor.gif"><br>
                                 </div>
