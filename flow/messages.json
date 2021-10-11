@@ -1,9 +1,58 @@
 {
-    
     "BIENVENIDA": [
-        "Hola!! Soy el BOT de Compostame :)\n",
-        "Nuestros envases son 100% biodegradables, luego del uso se pueden compostar, se hacen tierra en 180 días!\n",
-        "Producimos nuestros envases en Argentina, son aptos para el contacto con alimentos y son impermeables en su interior." 
+        "Hola! Soy el Bot de Compostame. Asisto a Carla para brindarte información y tomar los pedidos."
+    ],
+    "BOT_EXPERIENCIA":[
+        "Cómo fue tu experiencia con el BOTxcompostame?\n\n",
+        "A buena\n",
+        "B más o menos\n",
+        "C mala\n",
+        "D quiero que me contacte una representante"
+    ],
+    "CATALOGO":[
+        "Te adjunto el catálogo de precios. Todos nuestros envases son de Industria Argentina. Cualquier consulta no dudes en preguntarme!"   
+    ],
+    "COMO_COMPRAR":[
+        "Carga tu carrito de compra con los productos que quieras, selecciona el tipo de envio y mandanos por whatsapp tu comprobante de pago (depósito o transferencia). \n",
+        "Presiona la letra F al finalizar así cargamos tu orden compra y confirmamos el ingreso de tu pedido."
+    ],
+    "COMPOSTAR_LOS_ENVASES":[
+        "Nuestros envases se descomponen solamente cuando están en un medio controlado de compostaje. Conocé más sobre cómo descartarlos en el siguiente video."
+    ],
+    "CONTACTAR":[
+        "En breve será atendido por una persona"
+    ],
+    "CONOCER_COMPOSTAME":[
+        "Compostame lanza sus productos en Argentina en el 2020, siendo la primera marca de envases sustentables de producción nacional. Está formado por un equipo de mujeres *que busca resolver problemas de gran impacto*,  con foco en la innovación y diseño de alternativas de envases sustentables. Conocé un poco más en el siguiente link.\n\n",
+        "TECNOLOGIA SUSTENTABLE\n",
+        "- El material es una combinación de celulosa y bioplástico (a base de almidón de maíz) permite que sean impermeables en su interior y compostables en hogar. \n\n",
+        "- *Termosellables* las bolsas se cierran con calor, con termoselladora o métodos caseros como plancha o planchita de pelo funcionan muy bien. + evitamos el uso de adhesivos :)\n\n",
+        "- El material NO cuenta con *barrera* a gases y aromas ni al vapor de agua (humedad). Ofrecemos muestras para que hagan sus pruebas con su producto para determinar su idoneidad.\n\n",
+        "- La leyenda del envase figura para que cualquiera que esté en contacto con los envases sepa que se pueden compostar y cómo, además de los beneficios del compost, toda información que compartimos en la web y redes. No ofrecemos los envases lisos.\n\n"
+    ],
+    "DISTRIBUIR_COMPOSTAME":[
+        "Si te interesa ser distribuidor de nuestros envases por favor mandanos un mail a agentesdecambio@compostame.com\n",
+        "Muchas Gracias!"
+    ],
+    "ERROR": [
+        "Ups lo siento no puedo comprenderte\n",
+        "Intente nuevamente."
+    ],
+    "ENVIOS_MSJ":[
+        "Acá podés ver el precio del envío según tu zona."
+    ],
+    "FORMAS_DE_PAGO_Y_ENVIOS":[
+        "MEDIOS de PAGO\n",
+        "- Trabajamos con transferencias bancarias o depósitos.\n",
+        "- También podés pagar desde tu cuenta de mercado pago utilizando la opción transferencia por CBU.\n\n",
+        "FORMAS de ENVIO\n",
+        "- Trabajamos con entregas semanales los días martes y jueves de 12 a 18 hs.\n",
+        "- Despachamos a TODO EL PAÍS una vez por semana y demoran 7 a 10 días hábiles en llegar a tu domicilio."
+    ],
+    "HACER_PEDIDO":[
+        "Ingresa al siguiente link para hacer el pedido: ",
+        "https://app.wapidelo.com/compostame \n",
+        "No olvides enviarnos el comprobante de pago para cargar tu compra y confirmar la entrega de tu pedido."
     ],
     "INFORMACION": [
         "TECNOLOGÍA SUSTENTABLE\n",
@@ -12,75 +61,44 @@
         "- El material NO cuenta con *barrera* a gases y aromas ni al vapor de agua (humedad). Ofrecemos muestras para que hagan sus pruebas con su producto para determinar su idoneidad. \n",
         "- La leyenda del envase figura para que cualquiera que esté en contacto con los envases sepa que se pueden compostar y cómo, además de los beneficios del compost, toda información que compartimos en la web y redes. No ofrecemos los envases lisos."
     ],
-    "CATALOGO":[
-        "Te adjunto el catálogo de precios. Cualquier consulta no dudes en preguntarme! "   
-    ],
-    "ENVIOS":[
-        "FORMAS de ENVÍO \n",
-        "Trabajamos con entregas semanales:\n\n",
-        "/ CABA días miércoles y viernes.\n",
-        "/ GBA 48 a 72 hs desde efectuado tu pedido.\n",
-        "/ TODO EL PAÍS una vez por semana y demoran 7 a 10 días hábiles en llegar a tu domicilio.\n"
-    ],
-    "ENVIOS_MSJ":[
-        "Acá podés ver el precio del envío según tu zona."
-    ],
-    "METODO_PAGO":[
-        "MEDIOS de PAGO\n",
-        "-Trabajamos con transferencias bancarias.\n",
-        "-Efectivo únicamente retirando el pedido por nuestra oficina en Núñez ya que las mensajerías con las que trabajamos no se ocupan de cobros."
-    ],
-    "MINIMO":[
-        "Los envases flexibles se venden de a 100 unidades y los rígidos de a 50."
-    ],
-    "PERSONALIZAR":[
-        "PERSONALIZACIÓN\n",
-        "-Los *envases* se personalizan fácilmente con sellos, etiquetas de papel autoadhesivo (sin laminar son compostables). Los *flexibles* también con impresora hogareña de tinta (no láser) y serigrafía con tinta al agua.\n\n",
-        "-Para personalizar tu logo desde fábrica el volumen mínimo es 20.000 unidades. Envíanos un mail a diseno@compostame.com para poder cotizar.\n\n",
-        "-La leyenda en el envase figura para que cualquiera que esté en contacto con los envases sepan que son compostables y cómo, además de los beneficios del compost, toda información que compartimos en web y redes. No ofrecemos los envases lisos."
-    ],
-    "VOLVER_MENU":[
-        "podes continuar al menú o necesitas que te contacte un representante?\n\n",
-        "1) hacer PEDIDO \n",
-        "0) volver al menú \n",
-        "D) quiero que me contacte un representante"
-    ],
-    "INFO_PRODUCTOS":[
-        " Ofrecemos muestras para que hagan sus pruebas con su producto ya que el material no cuenta con barrera a gases y aromas ni al vapor de agua (humedad).\n",
-        " Las bolsas se cierran con calor, con termoselladora o métodos caseros como plancha o planchita de pelo que funcionan muy bien.\n",
-        " No ofrecemos los envases lisos.\n",
-        " En la leyenda del envase figura para que cualquiera que esté en contacto con los envases sepa que se pueden compostar y cómo, además de los beneficios del compost, toda información que compartimos en la web y redes.\n"
-    ],
-    "WEB":[
-        "Te compartimos el link a nuestra web :) \n",
-        "https://compostame.com/"
-    ],
     "MENU":[
-        "Por favor, escribí únicamente el número de la opción que buscas y enviar mensaje: \n \n",
-        "1) hacer PEDIDO \n",
-        "2) CATÁLOGO de productos y precios \n",
-        "3) información ÚTIL \n",
-        "4) formas de ENVÍO \n",
-        "5) medios de PAGO \n",
-        "6) PERSONALIZAR productos \n",
-        "7) me interesa DISTRIBUIR compostame \n",
-        "8) resolver un PROBLEMA con un pedido"
+        "Para que funcione correctamente es necesario que escribas únicamente el número de la opción que elijas y luego presiones “enviar”\n\n",
+        "1 Conocer Compostame\n",
+        "2 Recibir catálogo\n",
+        "3 Cómo comprar\n",
+        "4 Hacer un pedido\n",
+        "5 Formas de pago y envíos\n",
+        "6 Distribuir COMPOSTAME\n",
+        "7 Compostar los envases\n",
+        "8 Cómo personalizar mis envases\n",
+        "9 Informar un problema con un pedido\n",
+        "10 Contactar a la representante de ventas\n"
     ],
-    "MAYORISTA":[
-        "Si te interesa ser distribuidor de nuestros envases por favor mandanos un mail a agentesdecambio@compostame.com\n",
-        "Muchas Gracias!"
+    "OPINION":[
+        "Gracias por tu opinión! Nos ayuda a seguir mejorando \n",
+        "Muchas gracias por contactarse con nosotros! \n",
+        "@hola.compostame  :) "
+    ],
+    "PROBLEMAS":[
+        "Muchas gracias por elegir ser parte del cambio!\n",
+        "Dejanos un mensaje con el problema que tuviste con el pedido, nos pondremos en contacto lo antes posible para resolverlo :)"
+    ],
+    "PERSONALIZAR_PRODUCTOS":[
+        "PERSONALIZACION\n",
+        "-Los envases se personalizan fácilmente con sellos, etiquetas de papel autoadhesivo (sin laminar son compostables). Los flexibles también con impresora hogareña de tinta (no láser) y serigrafía con tinta al agua.\n\n",
+        "-La leyenda en el envase figura para que cualquiera que esté en contacto con los envases sepan que son compostables y cómo, además de los beneficios del compost, toda información que compartimos en web y redes. No ofrecemos los envases lisos.\n\n",
+        "-Para personalizar tu logo desde fábrica el volumen mínimo es 50.000 unidades. Envíanos un mail a diseno@compostame.com para poder cotizar.\n\n"
     ],
     "PEDIDO":[
         "Ingresa al siguiente link para hacer el pedido:\n",
         "https://app.wapidelo.com/compostame \n",
-        "Cuando terminen el pedido, volveran a WhatsApp para completar la compra."
+        "No olvides enviarnos el comprobante de pago para cargar tu compra y confirmar la entrega de tu pedido."
     ],
     "PEDIDO_INFO":[
         "Genial! Te pedimos algunos datos para poder registrar tu pedido!\n",
-        "Una vez recibido el comprobante de pago armamos tu pedido y lo enviamos el día miércoles, jueves o viernes según tu zona."
+        "Una vez recibido el comprobante de pago armamos tu pedido y lo despachamos en un plazo de 72hs según tu zona."
     ],
     "PEDIDO_INFO2":[
-        
         "Uso del envase:\n",
         "Nombre y Apellido:",
         "Nombre de Emprendimiento: \n",
@@ -95,32 +113,10 @@
         "RAZÓN SOCIAL: \n\n",
         "*Al finalizar el envio de datos, envia la letra F* \n"
     ],
-    "OPINION":[
-        "Gracias por tu opinión! Nos ayuda a seguir mejorando \n",
-        "Muchas gracias por contactarse con nosotros! \n",
-        "@hola.compostame  :) "
-    ],
-    "PEDIDO_GRACIAS": [
-        "Una vez recibidos tus datos y el comprobante de la transferencia, nuestra representante se pondrá en contacto para confirmar tu pedido y la entrega del mismo. Muchas gracias!\n"
-    ],
-    "CONTACTAR":[
-        "En breve será atendido por una persona! \n",
-        "Muchas gracias por contactarse con nosotros! \n",
-        "@hola.compostame  :) "
-    ],
-    "BOT_EXP":[
-        "cómo fue tu experiencia con el BOTxcompostame?\n\n",
-        "A) buena\n",
-        "B) más o menos\n",
-        "C) mala\n",
-        "D) quiero que me contacte una representante"
-    ],
-    "PROBLEMAS":[
-        "Muchas gracias por elegir ser parte del cambio!\n",
-        "Dejanos un mensaje con el problema que tuviste con el pedido, nos pondremos en contacto lo antes posible para resolverlo :)"
-    ],
-    "ERROR": [
-        "Ups lo siento no puedo comprenderte\n",
-        "Intente nuevamente."
-    ]
+    "VOLVER_MENU":[
+        "Podes continuar al menú o necesitas que te contacte un representante?\n\n",
+        "1 hacer PEDIDO \n",
+        "0 volver al menú \n",
+        "D quiero que me contacte un representante"
+    ]  
 }
