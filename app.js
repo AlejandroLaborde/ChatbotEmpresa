@@ -129,113 +129,67 @@ const listenChanges = () => {
 }
 
 
-/**
- * Response a pregunta
- */
-
- 
-//🟥🟧🟨🟩🟦🟪🟫⬛🟥🟧🟨🟩🟦🟪🟫⬛
-const replyAsk = (from, answer, clientExist) => new Promise((resolve, reject) => {
-
-
+//Logic answers flow
+const replyAsk = (from, answer, clientExist) => new Promise(() => {
     if(clientExist){
-   
-        if(flow.STEP_1.includes(answer.toLowerCase() )) {
-            log(from,answer,messages.PEDIDO.join(''));
-            sendMessage(from, messages.PEDIDO.join(''));
-        }
-        else if(flow.STEP_2.includes(answer.toLowerCase() )) {
-            log(from,answer,messages.CATALOGO.join(''));
+        if(flow.STEP_0.includes(answer.toLowerCase())){
+            sendMessage(from, messages.MENU.join(''));
+        }else if(flow.STEP_1.includes(answer.toLowerCase())){
+            sendMessage(from, messages.CONOCER_COMPOSTAME.join(''));
+            sendVolverMenu(from);
+        }else if(flow.STEP_2.includes(answer.toLowerCase())){
             sendMedia(from, "catalogo.pdf" );
             sendMessage(from, messages.CATALOGO.join(''));
             sendVolverMenu(from);
-            
-        }
-        else if(flow.STEP_3.includes(answer.toLowerCase() )) {
-            log(from,answer,messages.INFORMACION.join(''));
-            sendMessage(from, messages.INFORMACION.join(''));
+        }else if(flow.STEP_3.includes(answer.toLowerCase())){
+            sendMessage(from, messages.COMO_COMPRAR.join(''));
             sendVolverMenu(from);
-        }
-        else if(flow.STEP_4.includes(answer.toLowerCase() )) {
-            log(from,answer,messages.ENVIOS.join(''));
-            sendMessage(from, messages.ENVIOS.join(''));
-           
+        }else if(flow.STEP_4.includes(answer.toLowerCase())){
+            sendMessage(from, messages.HACER_PEDIDO.join(''));
+        }else if(flow.STEP_5.includes(answer.toLowerCase())){
+            sendMessage(from, messages.FORMAS_DE_PAGO_Y_ENVIOS.join(''));
             setTimeout(() => {
                 sendMedia(from, "envios.jpg" );
                 sendMessage(from, messages.ENVIOS_MSJ.join(''));
                 sendVolverMenu(from);
             }, 1500);
-          
-           
-        }
-        else if(flow.STEP_5.includes(answer.toLowerCase() )) {
-            log(from,answer,messages.METODO_PAGO.join(''));
-            sendMessage(from, messages.METODO_PAGO.join(''));
+        }else if(flow.STEP_6.includes(answer.toLowerCase())){
+            sendMessage(from, messages.DISTRIBUIR_COMPOSTAME.join(''));
             sendVolverMenu(from);
-            
-        }
-        else if(flow.STEP_6.includes(answer.toLowerCase() )) {
-            log(from,answer,messages.PERSONALIZAR.join(''));
-            sendMessage(from, messages.PERSONALIZAR.join(''));
+        }else if(flow.STEP_7.includes(answer.toLowerCase())){
+            sendMessage(from, messages.COMPOSTAR_LOS_ENVASES.join(''));
+            //hay que agregar el link del video con el metodo sendMedia
             sendVolverMenu(from);
-        }
-        else if(flow.STEP_7.includes(answer.toLowerCase() )) {
-            log(from,answer,messages.MAYORISTA.join(''));
-            sendMessage(from, messages.MAYORISTA.join(''));
+        }else if(flow.STEP_8.includes(answer.toLowerCase())){
+            sendMessage(from, messages.PERSONALIZAR_PRODUCTOS.join(''));
             sendVolverMenu(from);
-        }
-        else if(flow.STEP_8.includes(answer.toLowerCase() )) {
-            log(from,answer,messages.PROBLEMAS.join(''));
+        }else if(flow.STEP_9.includes(answer.toLowerCase())){
             sendMessage(from, messages.PROBLEMAS.join(''));
-        }
-        else if(flow.STEP_0.includes(answer.toLowerCase() )) {
-            log(from,answer,messages.MENU.join(''));
-            sendMessage(from, messages.MENU.join(''));
-        }else if( answer.includes( flow.STEP_Wapidelo1[0] ) && answer.includes( flow.STEP_Wapidelo1[1] ) ){
-            log(from,answer,messages.PEDIDO_INFO.join(''));
-            log(from,answer,messages.PEDIDO_INFO2.join(''));
-            sendMessage(from, messages.PEDIDO_INFO.join('') );
-            sendMessage(from, messages.PEDIDO_INFO2.join('') );
-          
-
-        }else if( flow.STEP_D.includes(answer.toLowerCase() ) ){
-            log(from,answer,messages.CONTACTAR.join(''));
+        }else if(flow.STEP_10.includes(answer.toLowerCase())){
             sendMessage(from,  messages.CONTACTAR.join(''));
             sendMessage(nroCarlaCompostame,"Estan intentandon contactar con representante COMPOSTAME\n Haz click en el link para ir al chat: \n"+ "wa.me/+" + from.replace('@c.us', ''));
-            
-
-        }else if( flow.STEP_F.includes(answer.toLowerCase() ) ){
-            log(from,answer,messages.PEDIDO_GRACIAS.join(''));
-            sendMessage(from, messages.PEDIDO_GRACIAS.join('') );
-            sendMessage(from, messages.BOT_EXP.join('') );
-           
-            
-        }else if( flow.STEP_A.includes(answer.toLowerCase()) || flow.STEP_B.includes(answer.toLowerCase())|| flow.STEP_C.includes(answer.toLowerCase()) ){
-            log(from,answer,messages.OPINION.join(''));
+        }else if(answer.includes(flow.STEP_Wapidelo1[0]) && answer.includes(flow.STEP_Wapidelo1[1])){
+            sendMessage(from, messages.PEDIDO_INFO.join(''));
+            sendMessage(from, messages.PEDIDO_INFO2.join(''));
+        }else if(flow.STEP_D.includes(answer.toLowerCase())){
+            sendMessage(from, messages.CONTACTAR.join(''));
+            sendMessage(nroCarlaCompostame,"Estan intentandon contactar con representante COMPOSTAME\n Haz click en el link para ir al chat: \n"+ "wa.me/+" + from.replace('@c.us', ''));
+        }else if(flow.STEP_F.includes(answer.toLowerCase())){
+            sendMessage(from, messages.BOT_EXPERIENCIA.join(''));
+        }else if(flow.STEP_A.includes(answer.toLowerCase()) || flow.STEP_B.includes(answer.toLowerCase()) || flow.STEP_C.includes(answer.toLowerCase())){
             sendMessage(from, messages.OPINION.join(''));
-            sendMessage(from, messages.MENU.join(''));
-            sendVolverMenu(from);
-           
-        }
-        else{
+            sendMessage(from, messages.MENU.join('')); 
+        }else{
             message = ""
-            //message = messages.ERROR.join('');
         }
     }
-    
     return
-
 })
 
 function sendVolverMenu( from ){
    setTimeout(() => {
-        log(from,"0",messages.VOLVER_MENU.join(''));
         sendMessage(from, messages.VOLVER_MENU.join(''));
     }, 2500); 
-}
-
-function log( from, answer , response ){
-    console.log("# ", from, " # ", answer , " # ", response);
 }
 
 /**
@@ -466,3 +420,8 @@ app.post('/send', sendMessagePost);
 app.listen(port, () => {
     console.log('Server ready!');
 })
+
+//Para loguear en la consola
+function log( from, answer , response ){
+    console.log("# ", from, " # ", answer , " # ", response);
+}
