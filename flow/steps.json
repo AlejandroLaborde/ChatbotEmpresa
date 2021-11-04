@@ -1,51 +1,43 @@
 {
     "STEP_1": [
         "1",
-        "hacer pedido",
-        "pedido",
-        "orden",
-        "comprar"
+        "conocer compostame"
     ],
     "STEP_2": [
         "2",
-        "productos"
+        "recibir catalogo"
     ],
     "STEP_3": [
         "3",
-        "info",
-        "informacion"
+        "como comprar"
     ],
     "STEP_4": [
         "4",
-        "envios",
-        "horarios"
+        "hacer un pedido"
     ],
     "STEP_5": [
         "5",
-        "medio de pago",
-        "pago",
-        "transferencia",
-        "transferencia bancaria",
-        "efectivo"
+        "formas de pago y envio"
     ],
     "STEP_6": [
         "6",
-        "personalizar productos",
-        "personalizar",
-        "productos personalizados"
+        "distribuir compostame"
     ],
     "STEP_7": [
         "7",
-        "me interesa distribuir compostame",
-        "quiero ser distribuidor",
-        "distibuir compostame"
+        "compostar los envases"
     ],
     "STEP_8": [
-        "8"
-        
+        "8",
+        "como personalizar mis envases"
     ],
     "STEP_9": [
-        "9"
+        "9",
+        "informar un problema con un pedido"
+    ], 
+    "STEP_10": [
+        "10",
+        "contactar a la representante de ventas"
     ],
     "STEP_0": [
         "0"
