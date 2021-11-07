@@ -13,24 +13,38 @@ const messages = require('./flow/messages.json');
 const app = express();
 app.use(express.urlencoded({ extended: true }))
 const SESSION_FILE_PATH = './session.json';
+const http = require('http');
+const server = http.createServer(app);
+const { Server } = require("socket.io");
+const { emit } = require('process');
+const io = new Server(server);
+ 
 let port = process.env.PORT || 3000
 let client;
 let sessionData;
-let qrclient = "Not found";
-let clientReady = false;
-let otraSession = false;
 let nroCarlaCompostame = "5491158100725@c.us";
-
-
-
+let qrCode;
+let socket;
 
 /**
  * Seattings
  */
 app.set('appName', 'Chatbot Compostame');
-app.set('view engine', 'ejs');
 app.set('views', __dirname + '/views');
 app.use(express.static(__dirname + "/public"));
+
+
+io.on('connection', (socketConnection) => {
+    socket=socketConnection;
+    emitEventSocket('initialData',qrCode)
+      
+    socket.on("disconnect", () => {
+        
+    });
+    
+});
+
+
 
 
 
@@ -50,10 +64,6 @@ const sendNotificationMedia = (media,from) => {
     }catch(error) {
         console.log("SendNotification ",error)
     }
-    
-    /*fs.writeFile(`./media/${media.filename}.${ext}`, media.data, { encoding: 'base64' }, function (err) {
-        console.log('** Archivo Media Guardado.. **');
-    });*/
 }
 
 /**
@@ -82,7 +92,6 @@ const sendMessage = (number = null, text = null) => {
     }catch(error) {
         console.log("excel",error)
     }
-    
     console.log('⚡⚡⚡ Enviando mensajes....');
 }
 
@@ -98,9 +107,7 @@ const listenMessage = () => {
                 const media = await msg.downloadMedia();
                 sendNotificationMedia(media,from);
             }
-           
         } else {
-
             if (from.toString().length < 27 && !from.includes("status")) { // para validar que sea una persona y que no sea un grupo
                 pathExcel = `./chats/${from}.json`;
                 clientExist = fs.existsSync(pathExcel);
@@ -124,7 +131,7 @@ const listenMessage = () => {
 const listenChanges = () => {
 
     client.on('disconnected', () => {
-        otraSession = true;
+        emitEventSocket('otherSessionClient');
     })
 }
 
@@ -158,7 +165,6 @@ const replyAsk = (from, answer, clientExist) => new Promise(() => {
             sendVolverMenu(from);
         }else if(flow.STEP_7.includes(answer.toLowerCase())){
             sendMessage(from, messages.COMPOSTAR_LOS_ENVASES.join(''));
-            //hay que agregar el link del video con el metodo sendMedia
             sendVolverMenu(from);
         }else if(flow.STEP_8.includes(answer.toLowerCase())){
             sendMessage(from, messages.PERSONALIZAR_PRODUCTOS.join(''));
@@ -192,11 +198,12 @@ function sendVolverMenu( from ){
     }, 2500); 
 }
 
+
 /**
  * Revisamos si tenemos credenciales guardadas para inciar sessio
  * este paso evita volver a escanear el QRCODE
  */
-const withSession = () => {
+ const withSession = () => {
     // Si exsite cargamos el archivo con las credenciales
     console.log('Validando session con Whatsapp...');
     sessionData = require(SESSION_FILE_PATH);    
@@ -204,9 +211,7 @@ const withSession = () => {
     
     client.on('ready', () => {
         console.log('Client is ready!');
-        
-        otraSession = false;
-        clientReady = true;
+        emitEventSocket('readyClient');
         connectionReady();
     });
 
@@ -214,7 +219,7 @@ const withSession = () => {
         if (fs.existsSync(SESSION_FILE_PATH)) {
             fs.unlinkSync(SESSION_FILE_PATH)
             client = null;
-            withOutSession()
+            withOutSession();
         }
         console.log('** Error de autentificacion vuelve a generar el QRCODE (Borrar el archivo session.json) **');
     })
@@ -230,22 +235,26 @@ const withOutSession = () => {
     otraSession = false;
     client = new Client({ puppeteer: { headless: true, args: ['--no-sandbox'],browserWSEndpoint: `ws://localhost:${port}` }, userAgent: 'Mozilla/5.0 (Macintosh; iphone Intel Mac OS X 10_14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/72.0.3626.109 Safari/537.36' });
 
-    client.on('qr', qr => {
-        qrcode.generate(qr, { small: true });
-        qrclient = qr;
+    client.on('qr', qrGenerate => {
+        qrcode.generate(qrGenerate, { small: true });
+        qrclient = qrGenerate;
+        qr.toDataURL(qrclient, (err, src) => {
+            if (err) res.send("Error occured");
+            qrCode = src;
+            emitEventSocket('codeQrClient',src);
+        });
     });
 
     client.on('ready', () => {
         console.log('Client is ready!');
-        otraSession = false;
-        clientReady = true;
+        qrCode = null;
+        emitEventSocket('readyClient',src);
         connectionReady();
     });
 
 
 
     client.on('auth_failure', () => {
-        clientReady = false;
         if (fs.existsSync(SESSION_FILE_PATH)) {
             fs.unlinkSync(SESSION_FILE_PATH)
             client = null;
@@ -264,13 +273,11 @@ const withOutSession = () => {
             }
         });
     });
-
     client.initialize();
 }
-
 const connectionReady = () => {
-    listenMessage();
     //readExcel();
+    listenMessage();
     listenChanges();
 }
 
@@ -290,6 +297,12 @@ const readChatJson = async (number, message) => {
     } catch (error) {
         console.log(error)
     }
+}
+
+const emitEventSocket = async (event, data) => {
+   if(socket!= undefined){
+     socket.emit(event,data);
+   }
 }
 
 /**
@@ -350,6 +363,9 @@ const sendMessagePost = (req, res) => {
     res.send({ status: 'Enviado!' })
 }
 
+
+//Evento que se ejecuta al iniciar la conexion web
+
 /**
  * Rutas
  */
@@ -358,28 +374,16 @@ app.get('/', (req, res) => {
 })
 
 app.get('/inicio', (req, res) => {
-    qr.toDataURL(qrclient, (err, src) => {
-        if (err) res.send("Error occured");
-        res.render(__dirname + '/views/index', { titulo: app.get('appName'), 
-                                                qrclient: qrclient, 
-                                                clientReady: clientReady, 
-                                                src: src, 
-                                                otraSession : otraSession })
-    });
-})
-
-app.get('/actualizar', async (req, res) => {
-    res.send({ clientReady: clientReady, otraSession: otraSession }).end()
+    res.sendFile(__dirname + '/views/index.html')
 })
 
 app.get('/reconectar', async (req, res) => {
-    otraSession = false;
-    clientReady = false;
+    emitEventSocket('showLoading');
     withSession();
-    res.send({ clientReady: clientReady, otraSession: otraSession }).end()
 })
 
 app.get('/desconectar', (req, res) => {
+    emitEventSocket('showLoading');
     client.destroy().then(resp=>{
 
     }).finally( ()=>{
@@ -393,35 +397,22 @@ app.get('/desconectar', (req, res) => {
         }
     })
     
-    otraSession = false;
-    clientReady = false;
     qr.toDataURL(qrclient, (err, src) => {
-        if (err) res.send("Error occured");
-        
+        if (err) res.send("Error occured"); 
         res.redirect("/inicio");
     });
 
 })
 
-app.get('/codigo', async (req, res) => {
-    qr.toDataURL(qrclient, (err, src) => {
-        if (err) res.send("Error occured");
-        res.send({ src: src, clientReady: clientReady, otraSession: otraSession })
-    });
-});
 
 app.post('/send', sendMessagePost);
-
 /**
  * Revisamos si existe archivo con credenciales!
  */
 (fs.existsSync(SESSION_FILE_PATH)) ? withSession() : withOutSession();
 
-app.listen(port, () => {
-    console.log('Server ready!');
-})
 
-//Para loguear en la consola
-function log( from, answer , response ){
-    console.log("# ", from, " # ", answer , " # ", response);
-}
+
+server.listen(port, () => {
+    console.log('Server ready!',port);
+})
