@@ -24,6 +24,7 @@ let client;
 let sessionData;
 let nroCarlaCompostame = "5491158100725@c.us";
 let qrCode;
+let lastStatus;
 let socket;
 
 /**
@@ -36,7 +37,7 @@ app.use(express.static(__dirname + "/public"));
 
 io.on('connection', (socketConnection) => {
     socket=socketConnection;
-    emitEventSocket('initialData',qrCode)
+    emitEventSocket('initialData',{qrCode:qrCode,lastStatus:lastStatus})
       
     socket.on("disconnect", () => {
         
@@ -131,6 +132,7 @@ const listenMessage = () => {
 const listenChanges = () => {
 
     client.on('disconnected', () => {
+        lastStatus = 'otherSessionClient';
         emitEventSocket('otherSessionClient');
     })
 }
@@ -211,6 +213,7 @@ function sendVolverMenu( from ){
     
     client.on('ready', () => {
         console.log('Client is ready!');
+        lastStatus = 'readyClient';
         emitEventSocket('readyClient');
         connectionReady();
     });
@@ -234,6 +237,13 @@ const withOutSession = () => {
     console.log('No tenemos session guardada');
     otraSession = false;
     client = new Client({ puppeteer: { headless: true, args: ['--no-sandbox'],browserWSEndpoint: `ws://localhost:${port}` }, userAgent: 'Mozilla/5.0 (Macintosh; iphone Intel Mac OS X 10_14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/72.0.3626.109 Safari/537.36' });
+    client.on('change_state',( state )=>{
+        console.log("Cambio estado", state)
+    });
+
+    client.on('QR_RECEIVED',( state )=>{
+        console.log("QR received", state)
+    });
 
     client.on('qr', qrGenerate => {
         qrcode.generate(qrGenerate, { small: true });
@@ -241,6 +251,7 @@ const withOutSession = () => {
         qr.toDataURL(qrclient, (err, src) => {
             if (err) res.send("Error occured");
             qrCode = src;
+            lastStatus = 'codeQrClient';
             emitEventSocket('codeQrClient',src);
         });
     });
@@ -248,7 +259,8 @@ const withOutSession = () => {
     client.on('ready', () => {
         console.log('Client is ready!');
         qrCode = null;
-        emitEventSocket('readyClient',src);
+        lastStatus = 'readyClient';
+        emitEventSocket('readyClient');
         connectionReady();
     });
 
@@ -382,6 +394,10 @@ app.get('/reconectar', async (req, res) => {
     withSession();
 })
 
+app.get('/informes', async (req, res) => {
+    res.sendFile(__dirname + '/views/informes.html')
+})
+
 app.get('/desconectar', (req, res) => {
     emitEventSocket('showLoading');
     client.destroy().then(resp=>{
@@ -396,11 +412,9 @@ app.get('/desconectar', (req, res) => {
             withOutSession()
         }
     })
+    res.redirect("/inicio");
     
-    qr.toDataURL(qrclient, (err, src) => {
-        if (err) res.send("Error occured"); 
-        res.redirect("/inicio");
-    });
+
 
 })
 

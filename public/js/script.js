@@ -36,10 +36,23 @@ socket.on('showLoading', function (data) {
 
 socket.on('initialData', function (data) {
     console.log(data)
-    if(data!=null){
-        document.getElementById("waqrcode").src = data;
+    switch (data.lastStatus) {
+    case 'readyClient':
+        updateView(false,true,false,false);
+        break;
+    case 'codeQrClient':
+        document.getElementById("waqrcode").src = data.qrCode;
         updateView(true,false,false,false);
-    }
+        break;
+    case 'otherSessionClient':
+        updateView(false,false,true,false);
+        break;
+
+    default:
+        updateView(false,false,false,true);
+        break;
+}
+    
 });
 
 
@@ -57,6 +70,10 @@ function reconectar(){
     })
 }
 
+
+function verInformes(){
+    
+}
 
 
 
