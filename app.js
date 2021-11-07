@@ -218,6 +218,8 @@ function sendVolverMenu( from ){
         connectionReady();
     });
 
+    
+
     client.on('auth_failure', () => {
         if (fs.existsSync(SESSION_FILE_PATH)) {
             fs.unlinkSync(SESSION_FILE_PATH)
@@ -375,6 +377,15 @@ const sendMessagePost = (req, res) => {
     res.send({ status: 'Enviado!' })
 }
 
+const countChats = async () => {
+    const pathChats = `./chats`;
+    const today = 
+    fs.readdir(pathChats, (err, files) => {
+        console.log(files)
+        console.log(files.length);
+    });
+}
+
 
 //Evento que se ejecuta al iniciar la conexion web
 
@@ -395,6 +406,10 @@ app.get('/reconectar', async (req, res) => {
 })
 
 app.get('/informes', async (req, res) => {
+    countChats();
+    client.getContacts().then(resp =>{
+       // console.log(resp)
+    })
     res.sendFile(__dirname + '/views/informes.html')
 })
 
