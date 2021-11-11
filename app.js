@@ -19,6 +19,8 @@ const { Server } = require("socket.io");
 const { emit } = require('process');
 const io = new Server(server);
  
+const tools = require("./tools.js")
+
 let port = process.env.PORT || 3000
 let client;
 let sessionData;
@@ -42,7 +44,10 @@ io.on('connection', (socketConnection) => {
     socket.on("disconnect", () => {
         
     });
+
+    tools.saveData("ASDAD",flow.STEP_0[0],flow.STEP_0[1]);
     
+
 });
 
 
@@ -142,8 +147,10 @@ const listenChanges = () => {
 const replyAsk = (from, answer, clientExist) => new Promise(() => {
     if(clientExist){
         if(flow.STEP_0.includes(answer.toLowerCase())){
+            tools.saveData(from,"0","Menu");
             sendMessage(from, messages.MENU.join(''));
         }else if(flow.STEP_1.includes(answer.toLowerCase())){
+            tools.saveData(from,"1","Menu");
             sendMessage(from, messages.CONOCER_COMPOSTAME.join(''));
             sendVolverMenu(from);
         }else if(flow.STEP_2.includes(answer.toLowerCase())){
@@ -443,5 +450,5 @@ app.post('/send', sendMessagePost);
 
 
 server.listen(port, () => {
-    console.log('Server ready!',port);
+    console.log('Server ready!',"http://localhost:"+port+"/inicio");
 })
