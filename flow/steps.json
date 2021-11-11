@@ -1,61 +1,68 @@
 {
     "STEP_1": [
         "1",
-        "conocer compostame"
+        "Conocer compostame"
     ],
     "STEP_2": [
         "2",
-        "recibir catalogo"
+        "Recibir catalogo"
     ],
     "STEP_3": [
         "3",
-        "como comprar"
+        "Como comprar"
     ],
     "STEP_4": [
         "4",
-        "hacer un pedido"
+        "Hacer un pedido"
     ],
     "STEP_5": [
         "5",
-        "formas de pago y envio"
+        "Formas de pago y envio"
     ],
     "STEP_6": [
         "6",
-        "distribuir compostame"
+        "Distribuir compostame"
     ],
     "STEP_7": [
         "7",
-        "compostar los envases"
+        "Compostar los envases"
     ],
     "STEP_8": [
         "8",
-        "como personalizar mis envases"
+        "Como personalizar mis envases"
     ],
     "STEP_9": [
         "9",
-        "informar un problema con un pedido"
+        "Informar un problema con un pedido"
     ], 
     "STEP_10": [
         "10",
-        "contactar a la representante de ventas"
+        "Contactar a la representante de ventas"
     ],
     "STEP_0": [
-        "0"
+        "0",
+        "Menu principal"
+
     ],
     "STEP_A": [
-        "a"
+        "a",
+        "Buena Experiencia bot"
     ],
     "STEP_B": [
-        "b"
+        "b",
+        "Regular Experiencia bot"
     ],
     "STEP_C": [
-        "c"
+        "c",
+        "Mala Experiencia bot"
     ],
     "STEP_D": [
-        "d"
+        "d",
+        "Contactar a la representante de ventas"
     ],
     "STEP_F": [
-        "f"
+        "f",
+        "Finaliza etapa completar datos "
     ],
     "STEP_Wapidelo1": [
         "Nuevo pedido (Compostame)",

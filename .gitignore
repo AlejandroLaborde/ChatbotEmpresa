@@ -3,3 +3,4 @@
 session.json
 /chats/*
 *.exe
+/metrics/*
