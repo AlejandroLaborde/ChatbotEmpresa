@@ -1,5 +1,5 @@
-const { Console } = require('console');
 const fs = require('fs');
+const Bree = require('bree');
 const moment = require('moment');
 
 module.exports = {
@@ -14,7 +14,6 @@ module.exports = {
         data.number = number;
         data.option = option;
         data.description = description;
-        console.log(filePath+aux+".json")
         while(fs.existsSync(filePath+aux+".json")){
             aux++;
         }
@@ -54,3 +53,16 @@ function getDate(){
 function getConcatDate(){
     return getYear().toString() + getMonth().toString() + getDate().toString()
 }
+
+
+const bree = new Bree({
+    jobs: [
+      // Run clean logs job At 00:35 AM (with cron schedule)
+      { name: 'dailySummarized', cron: '00 03 * * *' },
+      // corre el primero de cada mes a las 3:00 AM
+      { name: 'montlySummarized', cron: '00 03 1 * *' },
+      { name: 'yearSummarized', cron: '36 00 * * *' }
+    ]
+  });
+  
+  bree.start();

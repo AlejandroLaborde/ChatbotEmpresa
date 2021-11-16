@@ -2,54 +2,57 @@ let showingQRCode = document.getElementById('showingQRCode');
 let botRunning = document.getElementById('botRunning');
 let otherSession = document.getElementById('otherSession');
 let loading = document.getElementById('loading');
+let chatbotView = document.getElementById('chatbotView');
+let colossusView = document.getElementById('colossusView');
+let informe1 = document.getElementById('informe1');
+let informe2 = document.getElementById('informe2');
+let informe3 = document.getElementById('informe3');
+
+
 
 
 var socket = io();
 
 socket.on('updateClient', function (data) {
-  console.log('updateClient',data)
+  
 });
 
 socket.on('reconectClient', function (data) {
-    console.log('reconectClient',data)
+    
 });
 
 socket.on('codeQrClient', function (qrCode) {
-    console.log("Actualiza codigo qr")
-    updateView(true,false,false,false);
+    updateViewChatbot(true,false,false,false);
     document.getElementById("waqrcode").src = qrCode;
 });
 
 socket.on('readyClient', function (data) {
-    updateView(false,true,false,false);
-    console.log('readyClient',data)
+    updateViewChatbot(false,true,false,false);
 });
 
 socket.on('otherSessionClient', function (data) {
-    updateView(false,false,true,false);
+    updateViewChatbot(false,false,true,false);
     
 });
 
 socket.on('showLoading', function (data) {
-    updateView(false,false,false,true);
+    updateViewChatbot(false,false,false,true);
 });
 
 socket.on('initialData', function (data) {
-    console.log(data)
     switch (data.lastStatus) {
     case 'readyClient':
-        updateView(false,true,false,false);
+        updateViewChatbot(false,true,false,false);
         break;
     case 'codeQrClient':
         document.getElementById("waqrcode").src = data.qrCode;
-        updateView(true,false,false,false);
+        updateViewChatbot(true,false,false,false);
         break;
     case 'otherSessionClient':
-        updateView(false,false,true,false);
+        updateViewChatbot(false,false,true,false);
         break;
-
     default:
-        updateView(false,false,false,true);
+        updateViewChatbot(false,false,false,true);
         break;
 }
     
@@ -71,11 +74,24 @@ function reconectar(){
 }
 
 
-function verInformes(){
+/**
+ * 
+ * @param {*Boolean: change style to none if false} showingQRCode 
+ * @param {*Boolean: change style to none if false} botRunning 
+ * @param {*Boolean: change style to none if false} otherSession 
+ */
+function updateViewChatbot( showingQRCodeBoolean ,botRunningBoolean ,otherSessionBoolean,loadingBoolean ){
+
+    showingQRCode.style.display = "NONE";
+    botRunning.style.display = "NONE";
+    otherSession.style.display = "NONE";
+    loading.style.display = "NONE";
     
+    if(showingQRCodeBoolean) showingQRCode.style.display = "";
+    if(botRunningBoolean)    botRunning.style.display = "";
+    if(otherSessionBoolean)  otherSession.style.display = "";
+    if(loadingBoolean)       loading.style.display = "";
 }
-
-
 
 /**
  * 
@@ -83,30 +99,19 @@ function verInformes(){
  * @param {*Boolean: change style to none if false} botRunning 
  * @param {*Boolean: change style to none if false} otherSession 
  */
-function updateView( showingQRCodeBoolean ,botRunningBoolean ,otherSessionBoolean,loadingBoolean ){
-    if(showingQRCodeBoolean){
-        showingQRCode.style.display = "";
-        botRunning.style.display = "NONE";
-        otherSession.style.display = "NONE";
-        loading.style.display = "NONE";
-        
-    }
-    if(botRunningBoolean){
-        showingQRCode.style.display = "NONE";
-        botRunning.style.display = "";
-        otherSession.style.display = "NONE";
-        loading.style.display = "NONE";
-    }
-    if(otherSessionBoolean){
-        showingQRCode.style.display = "NONE";
-        botRunning.style.display = "NONE";
-        otherSession.style.display = "";
-        loading.style.display = "NONE";
-    }
-    if(loadingBoolean){
-        showingQRCode.style.display = "NONE";
-        botRunning.style.display = "NONE";
-        otherSession.style.display = "NONE";
-        loading.style.display = "";
-    }
+ function updateViewSections( view ){
+
+    chatbotView.style.display = "NONE";
+    colossusView.style.display = "NONE";
+    informe1.style.display = "NONE";
+    informe2.style.display = "NONE";
+    informe3.style.display = "NONE";
+    
+    
+    if(view=='chatbotView')    chatbotView.style.display = "";
+    if(view=='informe1')       informe1.style.display = "";
+    if(view=='informe2')       informe2.style.display = "";
+    if(view=='informe3')       informe3.style.display = "";
+    if(view=='colossusView')   colossusView.style.display = "";
+   
 }

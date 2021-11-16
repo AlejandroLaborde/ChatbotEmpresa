@@ -18,6 +18,7 @@ const server = http.createServer(app);
 const { Server } = require("socket.io");
 const { emit } = require('process');
 const io = new Server(server);
+
  
 const tools = require("./tools.js")
 
@@ -40,14 +41,9 @@ app.use(express.static(__dirname + "/public"));
 io.on('connection', (socketConnection) => {
     socket=socketConnection;
     emitEventSocket('initialData',{qrCode:qrCode,lastStatus:lastStatus})
-      
     socket.on("disconnect", () => {
-        
+     
     });
-
-    tools.saveData("ASDAD",flow.STEP_0[0],flow.STEP_0[1]);
-    
-
 });
 
 
@@ -247,7 +243,8 @@ const withOutSession = () => {
     otraSession = false;
     client = new Client({ puppeteer: { headless: true, args: ['--no-sandbox'],browserWSEndpoint: `ws://localhost:${port}` }, userAgent: 'Mozilla/5.0 (Macintosh; iphone Intel Mac OS X 10_14_0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/72.0.3626.109 Safari/537.36' });
     client.on('change_state',( state )=>{
-        console.log("Cambio estado", state)
+        console.log(state)
+        if(state == 'PAIRING'){ emitEventSocket('showLoading'); };
     });
 
     client.on('QR_RECEIVED',( state )=>{
@@ -410,14 +407,6 @@ app.get('/inicio', (req, res) => {
 app.get('/reconectar', async (req, res) => {
     emitEventSocket('showLoading');
     withSession();
-})
-
-app.get('/informes', async (req, res) => {
-    countChats();
-    client.getContacts().then(resp =>{
-       // console.log(resp)
-    })
-    res.sendFile(__dirname + '/views/informes.html')
 })
 
 app.get('/desconectar', (req, res) => {
