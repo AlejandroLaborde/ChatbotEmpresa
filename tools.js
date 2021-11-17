@@ -29,10 +29,10 @@ module.exports = {
             });
         }        
     },
+
+   
     
 };
-
-
 
 function getFullPath(){
     return `./metrics/${getYear()}/${getMonth()}/${getDate()}` 
@@ -58,9 +58,10 @@ function getConcatDate(){
 const bree = new Bree({
     jobs: [
       // Run clean logs job At 00:35 AM (with cron schedule)
-      { name: 'dailySummarized', cron: '00 03 * * *' },
+      //{ name: 'dailySummarized', cron: '12 20 * * *' },
+      { name: 'dailySummarized'},
       // corre el primero de cada mes a las 3:00 AM
-      { name: 'montlySummarized', cron: '00 03 1 * *' },
+      { name: 'monthlySummarized', cron: '00 03 1 * *' },
       { name: 'yearSummarized', cron: '36 00 * * *' }
     ]
   });
