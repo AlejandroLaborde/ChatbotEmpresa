@@ -500,10 +500,15 @@ async function resolveAfter2Seconds() {
     let datos = [];
     try{
          
-        const paths=["./metrics/2021/11/12/20211112-daylySummarized.json",
-        "./metrics/2021/11/13/20211113-daylySummarized.json",
-        "./metrics/2021/11/14/20211114-daylySummarized.json",
-        "./metrics/2021/11/15/20211115-daylySummarized.json"];
+        const paths=[
+            "./metrics/2021/11/12/20211112-daylySummarized.json",
+            "./metrics/2021/11/13/20211113-daylySummarized.json",
+            "./metrics/2021/11/14/20211114-daylySummarized.json",
+            "./metrics/2021/11/15/20211115-daylySummarized.json",
+            "./metrics/2021/11/16/20211116-daylySummarized.json",
+            "./metrics/2021/11/17/20211117-daylySummarized.json",
+            "./metrics/2021/11/18/20211118-daylySummarized.json",
+            "./metrics/2021/11/179/20211119-daylySummarized.json"];
 
         paths.forEach(curretnPath => {
             console.log(curretnPath)

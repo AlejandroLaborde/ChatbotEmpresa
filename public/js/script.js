@@ -7,6 +7,7 @@ let colossusView = document.getElementById('colossusView');
 let informe1 = document.getElementById('informe1');
 let informe2 = document.getElementById('informe2');
 let informe3 = document.getElementById('informe3');
+const ctx = document.getElementById('myChart').getContext('2d');
 
 
 
@@ -122,6 +123,56 @@ async function clickInformes(report){
     updateViewSections(report)
 
     const response = await fetch("/getReports");
-    console.log(await response.json())
+    let data = await response.json()
     
+    //aca deberian ir las fechas
+    let labels= await data.map(function(obj){
+        return obj.date;
+     });
+    var datos = await data.map(function(obj){
+        return obj.countClients;
+     });
+    console.log(datos);
+     const myChart = new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Cantidad Clientes',
+                data: await data.map(function(obj){
+                    return obj.countClients;
+                 }),
+                backgroundColor: [
+                    'rgba(255, 99, 132, 0.2)',
+                    'rgba(54, 162, 235, 0.2)',
+                    'rgba(255, 206, 86, 0.2)',
+                    'rgba(75, 192, 192, 0.2)',
+                    'rgba(153, 102, 255, 0.2)',
+                    'rgba(255, 159, 64, 0.2)'
+                ],
+                borderColor: [
+                    'rgba(255, 99, 132, 1)',
+                    'rgba(54, 162, 235, 1)',
+                    'rgba(255, 206, 86, 1)',
+                    'rgba(75, 192, 192, 1)',
+                    'rgba(153, 102, 255, 1)',
+                    'rgba(255, 159, 64, 1)'
+                ],
+                borderWidth: 1
+            }]
+        },
+        options: {
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    });
 }
+
+
+
+
+
+

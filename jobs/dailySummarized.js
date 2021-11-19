@@ -34,6 +34,7 @@ try{
     dailySummarized.optionF=0;
     dailySummarized.countWapideloOrder=0;
     dailySummarized.nonResponseMessages=[];
+    dailySummarized.date = getdateFile();
 
     jsonsInDir.forEach(file => {
         const data = JSON.parse(fs.readFileSync(path.join(getFullPath(), file)).toString());
@@ -80,10 +81,21 @@ try{
    
 }
 
+function getdateFile(){
+    if( new Date().getDate() == 1){
+         if((new Date().getMonth()+1) == 1 ){
+             return `${getPreviousYear()}12${getPreviousDate()}` 
+         }else{
+             return `${getYear()}${getPreviousMonth()}${getPreviousDate()}` 
+         }
+     }else{
+         return `${getYear()}${getMonth()}${getPreviousDate()}` 
+     }
+ } 
 
 
 function getFullPath(){
-    if( new Date().getDate() == 1){
+   if( new Date().getDate() == 1){
         if((new Date().getMonth()+1) == 1 ){
             return `./metrics/${getPreviousYear()}/12/${getPreviousDate()}` 
         }else{
@@ -92,7 +104,7 @@ function getFullPath(){
     }else{
         return `./metrics/${getYear()}/${getMonth()}/${getPreviousDate()}` 
     }
-}
+} 
 
 function getConcatDate(){
     if( new Date().getDate() == 1){
@@ -132,7 +144,7 @@ function getDate(){
 }
 
 function getPreviousDate(){
-    return new Date().getDate() - 6;
+    return new Date().getDate() - 8;
 }
 
 
