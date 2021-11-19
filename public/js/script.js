@@ -115,3 +115,13 @@ function updateViewChatbot( showingQRCodeBoolean ,botRunningBoolean ,otherSessio
     if(view=='colossusView')   colossusView.style.display = "";
    
 }
+
+
+async function clickInformes(report){
+
+    updateViewSections(report)
+
+    const response = await fetch("/getReports");
+    console.log(await response.json())
+    
+}

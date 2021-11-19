@@ -59,7 +59,7 @@ const bree = new Bree({
     jobs: [
       // Run clean logs job At 00:35 AM (with cron schedule)
       //{ name: 'dailySummarized', cron: '12 20 * * *' },
-      { name: 'dailySummarized'},
+      //{ name: 'dailySummarized'},
       // corre el primero de cada mes a las 3:00 AM
       { name: 'monthlySummarized', cron: '00 03 1 * *' },
       { name: 'yearSummarized', cron: '36 00 * * *' }

@@ -18,7 +18,7 @@ const server = http.createServer(app);
 const { Server } = require("socket.io");
 const { emit } = require('process');
 const io = new Server(server);
-
+const path = require('path');
  
 const tools = require("./tools.js")
 
@@ -102,11 +102,12 @@ const sendMessage = (number = null, text = null) => {
  */
 const listenMessage = () => {
     client.on('message', async msg => {
-        const { from, to, body } = msg;
+        const { from, to, body , deviceType , type} = msg;
         if (msg.hasMedia) {
             //Esto esta preparado para guardar las imagenes que lleguen
             if (from.toString().length < 27 && !from.includes("status") ) {
                 const media = await msg.downloadMedia();
+                tools.saveData(from,"Media", "Recibio Archivo",deviceType,type);
                 sendNotificationMedia(media,from);
             }
         } else {
@@ -114,10 +115,10 @@ const listenMessage = () => {
                 pathExcel = `./chats/${from}.json`;
                 clientExist = fs.existsSync(pathExcel);
                 if (clientExist) {
-                   await readLastFileJsonAndResponse(from, body);
+                   await readLastFileJsonAndResponse(from, body, deviceType, type);
                 } else {
                     await greetCustomer(from);
-                    await replyAsk(from, body, clientExist);
+                    await replyAsk(from, body, clientExist, deviceType, type);
                 }
             } else {
                 console.log("El mensaje que se recibio es proveniente de un grupo")
@@ -140,25 +141,29 @@ const listenChanges = () => {
 
 
 //Logic answers flow
-const replyAsk = (from, answer, clientExist) => new Promise(() => {
+const replyAsk = (from, answer, clientExist, deviceType, type) => new Promise(() => {
     if(clientExist){
         if(flow.STEP_0.includes(answer.toLowerCase())){
-            tools.saveData(from,"0","Menu");
+            tools.saveData(from,flow.STEP_0[0], flow.STEP_0[1], deviceType, type);
             sendMessage(from, messages.MENU.join(''));
         }else if(flow.STEP_1.includes(answer.toLowerCase())){
-            tools.saveData(from,"1","Menu");
+            tools.saveData(from,flow.STEP_1[0], flow.STEP_1[1], deviceType, type);
             sendMessage(from, messages.CONOCER_COMPOSTAME.join(''));
             sendVolverMenu(from);
         }else if(flow.STEP_2.includes(answer.toLowerCase())){
+            tools.saveData(from,flow.STEP_2[0], flow.STEP_2[1], deviceType, type);
             sendMedia(from, "catalogo.pdf" );
             sendMessage(from, messages.CATALOGO.join(''));
             sendVolverMenu(from);
         }else if(flow.STEP_3.includes(answer.toLowerCase())){
+            tools.saveData(from,flow.STEP_3[0], flow.STEP_3[1], deviceType, type);
             sendMessage(from, messages.COMO_COMPRAR.join(''));
             sendVolverMenu(from);
         }else if(flow.STEP_4.includes(answer.toLowerCase())){
+            tools.saveData(from,flow.STEP_4[0], flow.STEP_4[1], deviceType, type);
             sendMessage(from, messages.HACER_PEDIDO.join(''));
         }else if(flow.STEP_5.includes(answer.toLowerCase())){
+            tools.saveData(from,flow.STEP_5[0], flow.STEP_5[1], deviceType, type);
             sendMessage(from, messages.FORMAS_DE_PAGO_Y_ENVIOS.join(''));
             setTimeout(() => {
                 sendMedia(from, "envios.jpg" );
@@ -166,31 +171,47 @@ const replyAsk = (from, answer, clientExist) => new Promise(() => {
                 sendVolverMenu(from);
             }, 1500);
         }else if(flow.STEP_6.includes(answer.toLowerCase())){
+            tools.saveData(from,flow.STEP_6[0], flow.STEP_6[1], deviceType, type);
             sendMessage(from, messages.DISTRIBUIR_COMPOSTAME.join(''));
             sendVolverMenu(from);
         }else if(flow.STEP_7.includes(answer.toLowerCase())){
+            tools.saveData(from,flow.STEP_7[0], flow.STEP_7[1], deviceType, type);
             sendMessage(from, messages.COMPOSTAR_LOS_ENVASES.join(''));
             sendVolverMenu(from);
         }else if(flow.STEP_8.includes(answer.toLowerCase())){
+            tools.saveData(from,flow.STEP_8[0], flow.STEP_8[1], deviceType, type);
             sendMessage(from, messages.PERSONALIZAR_PRODUCTOS.join(''));
             sendVolverMenu(from);
         }else if(flow.STEP_9.includes(answer.toLowerCase())){
+            tools.saveData(from,flow.STEP_9[0], flow.STEP_9[1], deviceType, type);
             sendMessage(from, messages.PROBLEMAS.join(''));
         }else if(flow.STEP_10.includes(answer.toLowerCase())){
+            tools.saveData(from,flow.STEP_10[0], flow.STEP_10[1], deviceType, type);
             sendMessage(from,  messages.CONTACTAR.join(''));
             sendMessage(nroCarlaCompostame,"Estan intentandon contactar con representante COMPOSTAME\n Haz click en el link para ir al chat: \n"+ "wa.me/+" + from.replace('@c.us', ''));
         }else if(answer.includes(flow.STEP_Wapidelo1[0]) && answer.includes(flow.STEP_Wapidelo1[1])){
+            tools.saveData(from,"Recepcion Pedido", flow.STEP_Wapidelo1[0], deviceType, type);
             sendMessage(from, messages.PEDIDO_INFO.join(''));
             sendMessage(from, messages.PEDIDO_INFO2.join(''));
         }else if(flow.STEP_D.includes(answer.toLowerCase())){
+            tools.saveData(from,flow.STEP_D[0], flow.STEP_D[1], deviceType, type);
             sendMessage(from, messages.CONTACTAR.join(''));
             sendMessage(nroCarlaCompostame,"Estan intentandon contactar con representante COMPOSTAME\n Haz click en el link para ir al chat: \n"+ "wa.me/+" + from.replace('@c.us', ''));
         }else if(flow.STEP_F.includes(answer.toLowerCase())){
+            tools.saveData(from,flow.STEP_F[0], flow.STEP_F[1], deviceType, type);
             sendMessage(from, messages.BOT_EXPERIENCIA.join(''));
         }else if(flow.STEP_A.includes(answer.toLowerCase()) || flow.STEP_B.includes(answer.toLowerCase()) || flow.STEP_C.includes(answer.toLowerCase())){
+            if(flow.STEP_A.includes(answer.toLowerCase())){
+                tools.saveData(from,flow.STEP_A[1], flow.STEP_A[1], deviceType, type);
+            }else if(flow.STEP_B.includes(answer.toLowerCase())){
+                tools.saveData(from,flow.STEP_B[1], flow.STEP_B[1], deviceType, type);
+            }else{
+                tools.saveData(from,flow.STEP_C[1], flow.STEP_C[1], deviceType, type);
+            }
             sendMessage(from, messages.OPINION.join(''));
             sendMessage(from, messages.MENU.join('')); 
         }else{
+            tools.saveData(from,answer.toLowerCase(), "Sin respuesta", deviceType, type);
             message = ""
         }
     }
@@ -328,7 +349,7 @@ const emitEventSocket = async (event, data) => {
  * @param {*} number 
  * @param {*} message 
  */
- const readLastFileJsonAndResponse = async (number, body) => {
+ const readLastFileJsonAndResponse = async (number, body , deviceType, type) => {
     const pathJson = `./chats/${number}.json`;
     const today = moment();
     if (fs.existsSync(pathJson)) {
@@ -342,12 +363,12 @@ const emitEventSocket = async (event, data) => {
                     sendMessage(number, messages.BIENVENIDA.join(''));
                     sendMessage(number, messages.MENU.join(''));
                 } else {
-                    replyAsk(number, body, true);
+                    replyAsk(number, body, true, deviceType, type);
                 }
             });
         } catch (error) {
             console.log("Json Error",error)
-            replyAsk(number, body, true);
+            replyAsk(number, body, true, deviceType, type);
         }
     }
 }
@@ -370,6 +391,7 @@ const greetCustomer = (from) => new Promise((resolve, reject) => {
     resolve(true)
 })
 
+
 /**
  * Controladores
  */
@@ -381,14 +403,49 @@ const sendMessagePost = (req, res) => {
     res.send({ status: 'Enviado!' })
 }
 
+
 const countChats = async () => {
     const pathChats = `./chats`;
     const today = 
     fs.readdir(pathChats, (err, files) => {
-        console.log(files)
         console.log(files.length);
     });
 }
+
+/**
+ * servicios
+ */
+
+ const getReports = async (req, res) => {
+
+    
+
+    //  try{
+         
+    //     let datos = [];
+    //     const paths=["./metrics/2021/11/12/20211112-daylySummarized.json",
+    //     "./metrics/2021/11/13/20211113-daylySummarized.json",
+    //     "./metrics/2021/11/14/20211114-daylySummarized.json",
+    //     "./metrics/2021/11/15/20211115-daylySummarized.json"];
+
+    //     paths.forEach(curretnPath => {
+    //         console.log(curretnPath)
+    //         const data = await fs.readFile(`${curretnPath}`)
+    //         datos.push(JSON.stringify(data))
+    //     });
+        
+    // }catch(err){
+    //     console.log(err);
+    // }finally{
+    //     res.send(JSON.stringify(datos));
+    // }
+
+    
+    
+   
+  
+}
+
 
 
 //Evento que se ejecuta al iniciar la conexion web
@@ -428,6 +485,39 @@ app.get('/desconectar', (req, res) => {
 
 
 })
+
+
+app.get('/getReports',async (req,res)=>{
+
+        
+
+        res.send(await resolveAfter2Seconds())
+        
+
+});
+        
+async function resolveAfter2Seconds() {
+    let datos = [];
+    try{
+         
+        const paths=["./metrics/2021/11/12/20211112-daylySummarized.json",
+        "./metrics/2021/11/13/20211113-daylySummarized.json",
+        "./metrics/2021/11/14/20211114-daylySummarized.json",
+        "./metrics/2021/11/15/20211115-daylySummarized.json"];
+
+        paths.forEach(curretnPath => {
+            console.log(curretnPath)
+            const data = fs.readFileSync(`${curretnPath}`)
+            datos.push(JSON.parse(data))
+        });
+        
+    }catch(err){
+        console.log(err);
+    }finally{
+       return datos;
+    }
+}
+
 
 
 app.post('/send', sendMessagePost);

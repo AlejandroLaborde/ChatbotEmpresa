@@ -38,23 +38,23 @@ try{
     jsonsInDir.forEach(file => {
         const data = JSON.parse(fs.readFileSync(path.join(getFullPath(), file)).toString());
         chatsNumbers.push(data.number);
-        if(flow.STEP_0.includes(data.option.toLowerCase()))  dailySummarized.option0++;
-        if(flow.STEP_1.includes(data.option.toLowerCase()))  dailySummarized.option1++;
-        if(flow.STEP_2.includes(data.option.toLowerCase()))  dailySummarized.option2++;
-        if(flow.STEP_3.includes(data.option.toLowerCase()))  dailySummarized.option3++;
-        if(flow.STEP_4.includes(data.option.toLowerCase()))  dailySummarized.option4++;
-        if(flow.STEP_5.includes(data.option.toLowerCase()))  dailySummarized.option5++;
-        if(flow.STEP_6.includes(data.option.toLowerCase()))  dailySummarized.option6++;
-        if(flow.STEP_7.includes(data.option.toLowerCase()))  dailySummarized.option7++;
-        if(flow.STEP_8.includes(data.option.toLowerCase()))  dailySummarized.option8++;
-        if(flow.STEP_9.includes(data.option.toLowerCase()))  dailySummarized.option9++;
-        if(flow.STEP_10.includes(data.option.toLowerCase())) dailySummarized.option10++;
-        if(flow.STEP_A.includes(data.option.toLowerCase())) dailySummarized.optionA++;
-        if(flow.STEP_B.includes(data.option.toLowerCase())) dailySummarized.optionB++;
-        if(flow.STEP_C.includes(data.option.toLowerCase())) dailySummarized.optionC++;
-        if(flow.STEP_D.includes(data.option.toLowerCase())) dailySummarized.optionD++;
-        if(flow.STEP_F.includes(data.option.toLowerCase())) dailySummarized.optionF++;
-        if(flow.STEP_Wapidelo1.includes(data.option)) dailySummarized.countWapideloOrder++;
+        if(flow.STEP_0.includes(data.option))  dailySummarized.option0++;
+        if(flow.STEP_1.includes(data.option))  dailySummarized.option1++;
+        if(flow.STEP_2.includes(data.option))  dailySummarized.option2++;
+        if(flow.STEP_3.includes(data.option))  dailySummarized.option3++;
+        if(flow.STEP_4.includes(data.option))  dailySummarized.option4++;
+        if(flow.STEP_5.includes(data.option))  dailySummarized.option5++;
+        if(flow.STEP_6.includes(data.option))  dailySummarized.option6++;
+        if(flow.STEP_7.includes(data.option))  dailySummarized.option7++;
+        if(flow.STEP_8.includes(data.option))  dailySummarized.option8++;
+        if(flow.STEP_9.includes(data.option))  dailySummarized.option9++;
+        if(flow.STEP_10.includes(data.option)) dailySummarized.option10++;
+        if(flow.STEP_A.includes(data.option)) dailySummarized.optionA++;
+        if(flow.STEP_B.includes(data.option)) dailySummarized.optionB++;
+        if(flow.STEP_C.includes(data.option)) dailySummarized.optionC++;
+        if(flow.STEP_D.includes(data.option)) dailySummarized.optionD++;
+        if(flow.STEP_F.includes(data.option)) dailySummarized.optionF++;
+        if(data.option=="Recepcion Pedido") dailySummarized.countWapideloOrder++;
         if(data.description==="Sin respuesta"){
             dailySummarized.nonResponseMessages.push(data.option)
             dailySummarized.nonResponse++;
@@ -73,21 +73,45 @@ try{
     }).length
 
 }finally{
-   console.log(dailySummarized)
+    console.log(dailySummarized)
+    fs.writeFile(`${getFullPath()}/${getConcatDate()}-daylySummarized.json`,JSON.stringify(dailySummarized), function (err) {
+        if (err) { console.log(err); }
+    });
+   
 }
 
 
 
 function getFullPath(){
     if( new Date().getDate() == 1){
-        return `./metrics/${getYear()}/${getPreviousMonth()}/${getPreviousDate()}` 
+        if((new Date().getMonth()+1) == 1 ){
+            return `./metrics/${getPreviousYear()}/12/${getPreviousDate()}` 
+        }else{
+            return `./metrics/${getYear()}/${getPreviousMonth()}/${getPreviousDate()}` 
+        }
     }else{
         return `./metrics/${getYear()}/${getMonth()}/${getPreviousDate()}` 
     }
 }
 
+function getConcatDate(){
+    if( new Date().getDate() == 1){
+        if((new Date().getMonth()+1) == 1 ){
+            return getPreviousYear().toString() + getPreviousMonth().toString()+ getPreviousDate().toString();
+        }else{
+            return getYear().toString() + getPreviousMonth().toString()+ getPreviousDate().toString()
+        }
+    }else{
+        return getYear().toString() + getMonth().toString() + getPreviousDate().toString()
+    }
+}
+
 function getYear(){
     return new Date().getFullYear();
+}
+
+function getPreviousYear(){
+    return new Date().getFullYear() -1;
 }
 
 function getMonth(){
@@ -108,40 +132,9 @@ function getDate(){
 }
 
 function getPreviousDate(){
-    return new Date().getDate() - 2;
+    return new Date().getDate() - 6;
 }
 
-function promiseAllP(items, block) {
-    var promises = [];
-    items.forEach(function(item,index) {
-        promises.push( function(item,i) {
-            return new Promise(function(resolve, reject) {
-                return block.apply(this,[item,index,resolve,reject]);
-            });
-        }(item,index))
-    });
-    return Promise.all(promises);
-} //promiseAll
-
-function readFiles(dirname) {
-    return new Promise((resolve, reject) => {
-        fs.readdir(dirname, function(err, filenames) {
-            if (err) return reject(err);
-            promiseAllP(filenames,(filename,index,resolve,reject) =>  {
-                fs.readFile(path.resolve(dirname, filename), 'utf-8', function(err, content) {
-                    if (err) return reject(err);
-                    return resolve({filename: filename, contents: content});
-                });
-            })
-            .then(results => {
-                return resolve(results);
-            })
-            .catch(error => {
-                return reject(error);
-            });
-        });
-  });
-}
 
 
 
