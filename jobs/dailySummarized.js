@@ -1,4 +1,3 @@
-const tools = require("../tools.js");
 const flow = require('../flow/steps.json')
 const fs = require('fs');
 const path = require('path');
@@ -84,12 +83,12 @@ try{
 function getdateFile(){
     if( new Date().getDate() == 1){
          if((new Date().getMonth()+1) == 1 ){
-             return `${getPreviousYear()}12${getPreviousDate()}` 
+             return `${getPreviousYear()}-12-${getPreviousDate()}` 
          }else{
-             return `${getYear()}${getPreviousMonth()}${getPreviousDate()}` 
+             return `${getYear()}-${getPreviousMonth()}-${getPreviousDate()}` 
          }
      }else{
-         return `${getYear()}${getMonth()}${getPreviousDate()}` 
+         return `${getYear()}-${getMonth()}-${getPreviousDate()}` 
      }
  } 
 
@@ -139,12 +138,8 @@ function getPreviousMonth(){
     
 }
 
-function getDate(){
-    return new Date().getDate();
-}
-
 function getPreviousDate(){
-    return new Date().getDate() - 8;
+    return new Date().getDate() - 1;
 }
 
 

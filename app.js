@@ -412,39 +412,6 @@ const countChats = async () => {
     });
 }
 
-/**
- * servicios
- */
-
- const getReports = async (req, res) => {
-
-    
-
-    //  try{
-         
-    //     let datos = [];
-    //     const paths=["./metrics/2021/11/12/20211112-daylySummarized.json",
-    //     "./metrics/2021/11/13/20211113-daylySummarized.json",
-    //     "./metrics/2021/11/14/20211114-daylySummarized.json",
-    //     "./metrics/2021/11/15/20211115-daylySummarized.json"];
-
-    //     paths.forEach(curretnPath => {
-    //         console.log(curretnPath)
-    //         const data = await fs.readFile(`${curretnPath}`)
-    //         datos.push(JSON.stringify(data))
-    //     });
-        
-    // }catch(err){
-    //     console.log(err);
-    // }finally{
-    //     res.send(JSON.stringify(datos));
-    // }
-
-    
-    
-   
-  
-}
 
 
 
@@ -487,31 +454,33 @@ app.get('/desconectar', (req, res) => {
 })
 
 
-app.get('/getReports',async (req,res)=>{
-
-        
-
-        res.send(await resolveAfter2Seconds())
-        
-
+app.get('/getDailyReports',async (req,res)=>{
+        res.send(await getDailyReports(req.query.days))
 });
-        
-async function resolveAfter2Seconds() {
+
+function getLastDays ( number ) {
+    return [...Array(parseInt(number))].map((_, i) => {
+        return i+1;
+    }).map(function (n) {
+        var d = new Date();
+        d.setDate(d.getDate() - n);
+        return (function (day, month, year, date) {
+            return [day < 10 ? '0' + day : day, month + 1 < 10 ? '0' + month + 1 : month + 1, year, date];
+        })(d.getDate(), d.getMonth(), d.getFullYear(), d);
+    });
+}
+
+function getDailyPathsFiles ( number ) {
+    return getLastDays(number).map( date =>{
+        return `./metrics/${date[2]}/${date[1]}/${date[0]}/${date[2]}${date[1]}${date[0]}-daylySummarized.json`
+    }).reverse()
+}
+
+
+async function getDailyReports(countDays) {
     let datos = [];
     try{
-         
-        const paths=[
-            "./metrics/2021/11/12/20211112-daylySummarized.json",
-            "./metrics/2021/11/13/20211113-daylySummarized.json",
-            "./metrics/2021/11/14/20211114-daylySummarized.json",
-            "./metrics/2021/11/15/20211115-daylySummarized.json",
-            "./metrics/2021/11/16/20211116-daylySummarized.json",
-            "./metrics/2021/11/17/20211117-daylySummarized.json",
-            "./metrics/2021/11/18/20211118-daylySummarized.json",
-            "./metrics/2021/11/179/20211119-daylySummarized.json"];
-
-        paths.forEach(curretnPath => {
-            console.log(curretnPath)
+            getDailyPathsFiles(countDays).forEach(curretnPath => {
             const data = fs.readFileSync(`${curretnPath}`)
             datos.push(JSON.parse(data))
         });

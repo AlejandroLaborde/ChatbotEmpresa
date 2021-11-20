@@ -61,7 +61,12 @@ const bree = new Bree({
       //{ name: 'dailySummarized', cron: '12 20 * * *' },
       //{ name: 'dailySummarized'},
       // corre el primero de cada mes a las 3:00 AM
-      { name: 'monthlySummarized', cron: '00 03 1 * *' },
+      { name: 'monthlySummarized', worker: {
+        workerData: {
+          date: new Date().toString(),
+        }
+      } },
+     // { name: 'monthlySummarized', cron: '00 03 1 * *' },
       { name: 'yearSummarized', cron: '36 00 * * *' }
     ]
   });

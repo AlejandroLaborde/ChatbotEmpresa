@@ -13,6 +13,7 @@ const ctx = document.getElementById('myChart').getContext('2d');
 
 
 var socket = io();
+let myChart;
 
 socket.on('updateClient', function (data) {
   
@@ -118,11 +119,12 @@ function updateViewChatbot( showingQRCodeBoolean ,botRunningBoolean ,otherSessio
 }
 
 
-async function clickInformes(report){
+async function clickInformes(report,days){
 
     updateViewSections(report)
 
-    const response = await fetch("/getReports");
+
+    const response = await fetch("/getDailyReports?days="+days);
     let data = await response.json()
     
     //aca deberian ir las fechas
@@ -132,8 +134,11 @@ async function clickInformes(report){
     var datos = await data.map(function(obj){
         return obj.countClients;
      });
-    console.log(datos);
-     const myChart = new Chart(ctx, {
+
+    if (myChart) {
+        myChart.destroy();
+    }
+     myChart = new Chart(ctx, {
         type: 'line',
         data: {
             labels: labels,
@@ -151,14 +156,9 @@ async function clickInformes(report){
                     'rgba(255, 159, 64, 0.2)'
                 ],
                 borderColor: [
-                    'rgba(255, 99, 132, 1)',
-                    'rgba(54, 162, 235, 1)',
-                    'rgba(255, 206, 86, 1)',
-                    'rgba(75, 192, 192, 1)',
-                    'rgba(153, 102, 255, 1)',
-                    'rgba(255, 159, 64, 1)'
+                    'rgb(75, 192, 192)',
                 ],
-                borderWidth: 1
+                tension: 0.1
             }]
         },
         options: {
