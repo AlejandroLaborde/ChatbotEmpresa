@@ -19,6 +19,9 @@ const { Server } = require("socket.io");
 const { emit } = require('process');
 const io = new Server(server);
 const path = require('path');
+const reports = require('./reports.js');
+
+
  
 const tools = require("./tools.js")
 
@@ -448,51 +451,11 @@ app.get('/desconectar', (req, res) => {
         }
     })
     res.redirect("/inicio");
-    
-
-
 })
 
-
 app.get('/getDailyReports',async (req,res)=>{
-        res.send(await getDailyReports(req.query.days))
+        res.send(await reports.getDailyReports(req.query.days))
 });
-
-function getLastDays ( number ) {
-    return [...Array(parseInt(number))].map((_, i) => {
-        return i+1;
-    }).map(function (n) {
-        var d = new Date();
-        d.setDate(d.getDate() - n);
-        return (function (day, month, year, date) {
-            return [day < 10 ? '0' + day : day, month + 1 < 10 ? '0' + month + 1 : month + 1, year, date];
-        })(d.getDate(), d.getMonth(), d.getFullYear(), d);
-    });
-}
-
-function getDailyPathsFiles ( number ) {
-    return getLastDays(number).map( date =>{
-        return `./metrics/${date[2]}/${date[1]}/${date[0]}/${date[2]}${date[1]}${date[0]}-daylySummarized.json`
-    }).reverse()
-}
-
-
-async function getDailyReports(countDays) {
-    let datos = [];
-    try{
-            getDailyPathsFiles(countDays).forEach(curretnPath => {
-            const data = fs.readFileSync(`${curretnPath}`)
-            datos.push(JSON.parse(data))
-        });
-        
-    }catch(err){
-        console.log(err);
-    }finally{
-       return datos;
-    }
-}
-
-
 
 app.post('/send', sendMessagePost);
 /**
