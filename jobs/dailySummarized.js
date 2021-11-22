@@ -5,6 +5,7 @@ const path = require('path');
 
 let dailySummarized={};
 let chatsNumbers=[];
+let timesMessage=[];
 try{
     const jsonsInDir = fs.readdirSync(getFullPath()).filter(file =>path.extname(file) === '.json');
     dailySummarized.countMessages= jsonsInDir.length;
@@ -37,6 +38,7 @@ try{
 
     jsonsInDir.forEach(file => {
         const data = JSON.parse(fs.readFileSync(path.join(getFullPath(), file)).toString());
+        timesMessage.push( new Date(data.timestamp));
         chatsNumbers.push(data.number);
         if(flow.STEP_0.includes(data.option))  dailySummarized.option0++;
         if(flow.STEP_1.includes(data.option))  dailySummarized.option1++;
@@ -77,7 +79,6 @@ try{
     fs.writeFile(`${getFullPath()}/${getConcatDate()}-daylySummarized.json`,JSON.stringify(dailySummarized), function (err) {
         if (err) { console.log(err); }
     });
-   
 }
 
 function getdateFile(){

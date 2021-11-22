@@ -457,6 +457,10 @@ app.get('/getDailyReports',async (req,res)=>{
         res.send(await reports.getDailyReports(req.query.days))
 });
 
+app.get('/getResumeToday',async (req,res)=>{
+        res.send(await reports.getResumeToday())
+});
+
 app.post('/send', sendMessagePost);
 /**
  * Revisamos si existe archivo con credenciales!

@@ -43,11 +43,12 @@ function getYear(){
 }
 
 function getMonth(){
-    return new Date().getMonth()+1;
+    return (new Date().getMonth()+1 < 10) ? '0' + (new Date().getMonth()+1).toString() : new Date().getMonth()+1;
 }
 
 function getDate(){
-    return new Date().getDate()
+    
+    return (new Date().getDate() < 10) ? '0' + new Date().getDate().toString() : new Date().getDate()
 }
 
 function getConcatDate(){

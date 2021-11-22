@@ -58,9 +58,9 @@
               </a>
               <div class="collapse" id="home-collapse">
                 <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
-                  <li onclick="clickInformes('informe1',7)"><a href="#" class="nav-link rounded">informe1</a></li>
-                  <li onclick="clickInformes('informe1',4)"><a href="#" class="nav-link rounded">informe2</a></li>
-                  <li onclick="clickInformes('informe1',3)"><a href="#" class="nav-link rounded">informe3</a></li>
+                  <li onclick="getReportsToday()"><a href="#" class="nav-link rounded">Resumen Hoy</a></li>
+                  <li onclick="clickInformes('informe2',15)"><a href="#" class="nav-link rounded">informe2</a></li>
+                  <li onclick="clickInformes('informe3',3)"><a href="#" class="nav-link rounded">informe3</a></li>
                 </ul>
               </div>
             </li>
@@ -147,28 +147,45 @@
         </div>
       </main>
 
-      <main id="informe1" class="col-md-9 ms-sm-auto col-lg-10 px-md-4" style="height: 100%; display: none;">
+      <main id="resumeTodayView" class="col-md-9 ms-sm-auto col-lg-10 px-md-4" style="height: 100%; display: none;">
         <div
           class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-          <h1 class="h2">Informe 1</h1>
+          <h1 class="h2">Resumen Hoy</h1>
         </div>
         <div class="container-fluid">
 
-          <canvas id="myChart" height="80vh"></canvas>
-
-
+          <div class="row">
+            <div class="col-xl col-md-6 col-12"><div class="card"><div class="card-body"><div class="align-items-center row"><div class="col"><h6 class="text-uppercase text-muted mb-2">Pedidos</h6><span id="countWapideloOrder" class="h2 mb-0"></span></div><div class="col-auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-dollar-sign text-muted"><g><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></g></svg></div></div></div></div></div>
+            <div class="col-xl col-md-6 col-12"><div class="card"><div class="card-body"><div class="align-items-center row"><div class="col"><h6 class="text-uppercase text-muted mb-2">Clientes</h6><span id="countClients" class="h2 mb-0"></span></div><div class="col-auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-dollar-sign text-muted"><g><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></g></svg></div></div></div></div></div>
+            <div class="col-xl col-md-6 col-12"><div class="card"><div class="card-body"><div class="align-items-center row"><div class="col"><h6 class="text-uppercase text-muted mb-2">Respondidos</h6><span id="countMessages" class="h2 mb-0"></span></div><div class="col-auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-dollar-sign text-muted"><g><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></g></svg></div></div></div></div></div>
+            <div class="col-xl col-md-6 col-12"><div class="card"><div class="card-body"><div class="align-items-center row"><div class="col"><h6 class="text-uppercase text-muted mb-2">No respondidos</h6><span id="countNoMessages" class="h2 mb-0"></span></div><div class="col-auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-dollar-sign text-muted"><g><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></g></svg></div></div></div></div></div>
+          </div>
+          &nbsp;
+          <div class="row" style="align-items: center;">
+            <div style="width: 70%;">
+              <canvas id="optionChart" width="100%"></canvas>
+            </div>
+            <div style="width: 30%;">
+              <canvas id="deviceChart" width="100%"></canvas>
+            </div>
+          </div>
+          &nbsp;
         </div>
       </main>
-
+      
       <main id="informe2" class="col-md-9 ms-sm-auto col-lg-10 px-md-4" style="height: 100%; display: none;">
         <div
-          class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-          <h1 class="h2">Informe 2</h1>
+        class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+        <h1 class="h2">Informe 2</h1>
+      </div>
+        <div class="container-fluid">
+  
+          <canvas id="myChart" height="80vh"></canvas>
+  
         </div>
-        <div class=" row mt-3">
 
 
-        </div>
+       
       </main>
       <main id="informe3" class="col-md-9 ms-sm-auto col-lg-10 px-md-4" style="height: 100%; display: none;">
         <div
@@ -177,6 +194,7 @@
         </div>
         <div class=" row mt-3">
 
+          <canvas id="myChart" height="80vh"></canvas>
 
         </div>
       </main>
@@ -201,7 +219,7 @@
 
 
   <!-- FOOTER -->
-  <div style="display: flex; justify-content: center; height: 10vh; align-items: center; background-color: whitesmoke;position: absolute;
+  <div style="display: flex; justify-content: center; height: 10vh; align-items: center; background-color: whitesmoke;
           bottom: 0;
           width: 100%; ">
     <span>
