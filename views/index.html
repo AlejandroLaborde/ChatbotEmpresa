@@ -59,8 +59,8 @@
               <div class="collapse" id="home-collapse">
                 <ul class="btn-toggle-nav list-unstyled fw-normal pb-1 small">
                   <li onclick="getReportsToday()"><a href="#" class="nav-link rounded">Resumen Hoy</a></li>
-                  <li onclick="clickInformes('informe2',15)"><a href="#" class="nav-link rounded">informe2</a></li>
-                  <li onclick="clickInformes('informe3',3)"><a href="#" class="nav-link rounded">informe3</a></li>
+                  <li onclick="getReports('informe2',7)"><a href="#" class="nav-link rounded">Informes Diarios</a></li>
+                  <li onclick="getReports('informe3',3)"><a href="#" class="nav-link rounded">informe3</a></li>
                 </ul>
               </div>
             </li>
@@ -153,7 +153,7 @@
           <h1 class="h2">Resumen Hoy</h1>
         </div>
         <div class="container-fluid">
-
+          
           <div class="row">
             <div class="col-xl col-md-6 col-12"><div class="card"><div class="card-body"><div class="align-items-center row"><div class="col"><h6 class="text-uppercase text-muted mb-2">Pedidos</h6><span id="countWapideloOrder" class="h2 mb-0"></span></div><div class="col-auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-dollar-sign text-muted"><g><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></g></svg></div></div></div></div></div>
             <div class="col-xl col-md-6 col-12"><div class="card"><div class="card-body"><div class="align-items-center row"><div class="col"><h6 class="text-uppercase text-muted mb-2">Clientes</h6><span id="countClients" class="h2 mb-0"></span></div><div class="col-auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-dollar-sign text-muted"><g><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></g></svg></div></div></div></div></div>
@@ -176,11 +176,33 @@
       <main id="informe2" class="col-md-9 ms-sm-auto col-lg-10 px-md-4" style="height: 100%; display: none;">
         <div
         class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
-        <h1 class="h2">Informe 2</h1>
+        <h1 class="h2">Informes Diarios</h1>
       </div>
         <div class="container-fluid">
-  
-          <canvas id="myChart" height="80vh"></canvas>
+          <div class="btn-group" role="group" aria-label="Basic radio toggle button group">
+            <input onclick="getReports('informe2',7)" type="radio" class="btn-check" name="btnradio" id="btnradio1" autocomplete="off" checked>
+            <label class="btn btn-outline-primary" for="btnradio1">7D</label>
+          
+            <input onclick="getReports('informe2',30)" type="radio" class="btn-check" name="btnradio" id="btnradio2" autocomplete="off">
+            <label class="btn btn-outline-primary" for="btnradio2">30D</label>
+          
+            <input onclick="getReports('informe2',90)" type="radio" class="btn-check" name="btnradio" id="btnradio3" autocomplete="off">
+            <label class="btn btn-outline-primary" for="btnradio3">90D</label>
+          </div>
+          &nbsp;
+
+          <div class="row">
+            <div class="col-xl col-md-6 col-12"><div class="card"><div class="card-body"><div class="align-items-center row"><div class="col"><h6 class="text-uppercase text-muted mb-2">Pedidos</h6><span id="countWapideloOrderID" class="h2 mb-0"></span></div><div class="col-auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-dollar-sign text-muted"><g><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></g></svg></div></div></div></div></div>
+            <div class="col-xl col-md-6 col-12"><div class="card"><div class="card-body"><div class="align-items-center row"><div class="col"><h6 class="text-uppercase text-muted mb-2">Clientes</h6><span id="countClientsID" class="h2 mb-0"></span></div><div class="col-auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-dollar-sign text-muted"><g><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></g></svg></div></div></div></div></div>
+            <div class="col-xl col-md-6 col-12"><div class="card"><div class="card-body"><div class="align-items-center row"><div class="col"><h6 class="text-uppercase text-muted mb-2">Respondidos</h6><span id="countMessagesID" class="h2 mb-0"></span></div><div class="col-auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-dollar-sign text-muted"><g><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></g></svg></div></div></div></div></div>
+            <div class="col-xl col-md-6 col-12"><div class="card"><div class="card-body"><div class="align-items-center row"><div class="col"><h6 class="text-uppercase text-muted mb-2">No respondidos</h6><span id="countNoMessagesID" class="h2 mb-0"></span></div><div class="col-auto"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-dollar-sign text-muted"><g><line x1="12" y1="1" x2="12" y2="23"></line><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path></g></svg></div></div></div></div></div>
+          </div>
+          &nbsp;
+          
+          <canvas id="optionChartID" height="80vh"></canvas>
+          &nbsp;
+          <canvas id="clientsID" height="80vh"></canvas>
+
   
         </div>
 

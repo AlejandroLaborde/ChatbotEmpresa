@@ -41,7 +41,6 @@ async function getDailyReports(countDays) {
                     console.log("Error al leer archivo", curretnPath)
                 }
             });
-        
     }catch(err){
         console.log(err);
     }finally{
@@ -133,7 +132,7 @@ async function getResumeToday() {
 
 function getFullPathToday() {
     const d = new Date();
-    const day = d.getDate();
+    const day = d.getDate()-4;
     const month = d.getMonth()+1;
     const year = d.getFullYear();
     return `./metrics/${year}/${month < 10 ? '0' + month : month}/${day < 10 ? '0' + day : day}` 

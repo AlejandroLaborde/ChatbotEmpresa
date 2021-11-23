@@ -461,6 +461,10 @@ app.get('/getResumeToday',async (req,res)=>{
         res.send(await reports.getResumeToday())
 });
 
+app.get('/getSteps',async (req,res)=>{
+    res.send(flow)
+});
+
 app.post('/send', sendMessagePost);
 /**
  * Revisamos si existe archivo con credenciales!
