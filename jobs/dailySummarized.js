@@ -140,7 +140,9 @@ function getPreviousMonth(){
 }
 
 function getPreviousDate(){
-    return new Date().getDate() - 1;
+    var date = new Date();
+    date.setDate(date.getDate() - 1);
+    return  date.getDate();
 }
 
 

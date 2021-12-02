@@ -16,6 +16,7 @@ const optionChartIDCtx = document.getElementById('optionChartID').getContext('2d
 
 
 
+
 var socket = io();
 let clientsID;
 let deviceChart;
@@ -143,6 +144,19 @@ async function getReportsToday() {
     countNoMessages.appendChild( document.createTextNode(data.nonResponse) );
     if(countWapideloOrder.firstChild){ countWapideloOrder.removeChild( countWapideloOrder.firstChild );}
     countWapideloOrder.appendChild( document.createTextNode(data.countWapideloOrder) );
+    
+    let listNonResponseMessages = document.getElementById('listNonResponseMessages');
+    for (let index = 0; index < data.nonResponseMessages.length; index++) {
+        const li = document.createElement("li");
+        li.textContent= data.nonResponseMessages[index];
+        listNonResponseMessages.appendChild(li);
+    }
+    console.log(data.nonResponseMessages)
+    // data.nonResponseMessages.forEach(element => {
+    //     const li = document.createElement("li");
+    //     li.textContent= element;
+    //     listNonResponseMessages.appendChild(li);
+    // });
 
     if (deviceChart) { deviceChart.destroy(); }
     deviceChart = await returnChart(deviceChartCtx,

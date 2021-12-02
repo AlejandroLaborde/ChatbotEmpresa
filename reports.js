@@ -25,7 +25,7 @@ function getLastDays ( number ) {
         var d = new Date();
         d.setDate(d.getDate() - n);
         return (function (day, month, year, date) {
-            return [day < 10 ? '0' + day : day, month + 1 < 10 ? '0' + month + 1 : month + 1, year, date];
+            return [day < 10 ? '0' + day : day, (month + 1) < 10 ? '0' + (month + 1) : (month + 1), year, date];
         })(d.getDate(), d.getMonth(), d.getFullYear(), d);
     });
 }
@@ -132,7 +132,7 @@ async function getResumeToday() {
 
 function getFullPathToday() {
     const d = new Date();
-    const day = d.getDate()-4;
+    const day = d.getDate();
     const month = d.getMonth()+1;
     const year = d.getFullYear();
     return `./metrics/${year}/${month < 10 ? '0' + month : month}/${day < 10 ? '0' + day : day}` 
