@@ -36,22 +36,23 @@ module.exports = {
 
 
 
-function getFullPath(){
-    return `./metrics/${getYear()}/${getMonth()}/${getDate()}` 
+function getFullPath() {
+    return `./metrics/${getYear()}/${getMonth()}/${getDate()}`
 }
 
-function getYear(){
+function getYear() {
     return new Date().getFullYear();
 }
 
-function getMonth(){
-    return new Date().getMonth()+1;
+function getMonth() {
+    return (new Date().getMonth() + 1 < 10) ? '0' + (new Date().getMonth() + 1).toString() : new Date().getMonth() + 1;
 }
 
-function getDate(){
-    return new Date().getDate()
+function getDate() {
+
+    return (new Date().getDate() < 10) ? '0' + new Date().getDate().toString() : new Date().getDate()
 }
 
-function getConcatDate(){
+function getConcatDate() {
     return getYear().toString() + getMonth().toString() + getDate().toString()
 }
