@@ -148,6 +148,7 @@ async function getReportsToday() {
     let listNonResponseMessages = document.getElementById('listNonResponseMessages');
     for (let index = 0; index < data.nonResponseMessages.length; index++) {
         const li = document.createElement("li");
+        li.classList.add("list-group-item");
         li.textContent= data.nonResponseMessages[index];
         listNonResponseMessages.appendChild(li);
     }

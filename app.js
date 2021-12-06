@@ -465,6 +465,18 @@ app.get('/getSteps',async (req,res)=>{
     res.send(flow)
 });
 
+app.post('/runDailyJobSummarized',async (req,res)=>{
+    
+    
+    let days = tools.getDaysArray(new Date(req.body.dateFrom),new Date(req.body.dateTo))
+    days.forEach(day => {
+        tools.runJobDailySummarized(day);
+    });
+    res.sendStatus(200);
+});
+
+
+
 app.post('/send', sendMessagePost);
 /**
  * Revisamos si existe archivo con credenciales!

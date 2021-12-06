@@ -14,9 +14,12 @@ module.exports = {
 
 function getDailyPathsFiles ( number ) {
     return getLastDays(number).map( date =>{
-        return `./metrics/${date[2]}/${date[1]}/${date[0]}/${date[2]}${date[1]}${date[0]}-daylySummarized.json`
+        return `./metrics/${date[2]}/${date[1]}/${date[0]}/${date[2]}${date[1]}${date[0]}-dailySummarized.json`
     }).reverse()
 }
+
+
+
 
 function getLastDays ( number ) {
     return [...Array(parseInt(number))].map((_, i) => {
@@ -132,7 +135,7 @@ async function getResumeToday() {
 
 function getFullPathToday() {
     const d = new Date();
-    const day = d.getDate();
+    const day = d.getDate()-2;
     const month = d.getMonth()+1;
     const year = d.getFullYear();
     return `./metrics/${year}/${month < 10 ? '0' + month : month}/${day < 10 ? '0' + day : day}` 

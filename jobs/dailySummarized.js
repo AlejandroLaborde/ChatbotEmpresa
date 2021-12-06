@@ -1,12 +1,17 @@
 const flow = require('../flow/steps.json')
 const fs = require('fs');
 const path = require('path');
+const { Worker, isMainThread, workerData } = require('worker_threads');
+const { Console } = require('console');
 
+const date= workerData.date;
 
 let dailySummarized={};
 let chatsNumbers=[];
 let timesMessage=[];
 try{
+    
+
     const jsonsInDir = fs.readdirSync(getFullPath()).filter(file =>path.extname(file) === '.json');
     dailySummarized.countMessages= jsonsInDir.length;
     dailySummarized.option0=0;
@@ -76,14 +81,14 @@ try{
 
 }finally{
     console.log(dailySummarized)
-    fs.writeFile(`${getFullPath()}/${getConcatDate()}-daylySummarized.json`,JSON.stringify(dailySummarized), function (err) {
+    fs.writeFile(`${getFullPath()}/${getConcatDate()}-dailySummarized.json`,JSON.stringify(dailySummarized), function (err) {
         if (err) { console.log(err); }
     });
 }
 
 function getdateFile(){
-    if( new Date().getDate() == 1){
-         if((new Date().getMonth()+1) == 1 ){
+    if( date.getDate() == 1){
+         if((date.getMonth()+1) == 1 ){
              return `${getPreviousYear()}-12-${getPreviousDate()}` 
          }else{
              return `${getYear()}-${getPreviousMonth()}-${getPreviousDate()}` 
@@ -94,9 +99,11 @@ function getdateFile(){
  } 
 
 
+
 function getFullPath(){
-   if( new Date().getDate() == 1){
-        if((new Date().getMonth()+1) == 1 ){
+    
+    if( date.getDate() == 1){
+        if((date.getMonth()+1) == 1 ){
             return `./metrics/${getPreviousYear()}/12/${getPreviousDate()}` 
         }else{
             return `./metrics/${getYear()}/${getPreviousMonth()}/${getPreviousDate()}` 
@@ -107,8 +114,8 @@ function getFullPath(){
 } 
 
 function getConcatDate(){
-    if( new Date().getDate() == 1){
-        if((new Date().getMonth()+1) == 1 ){
+    if( date.getDate() == 1){
+        if((date.getMonth()+1) == 1 ){
             return getPreviousYear().toString() + getPreviousMonth().toString()+ getPreviousDate().toString();
         }else{
             return getYear().toString() + getPreviousMonth().toString()+ getPreviousDate().toString()
@@ -119,30 +126,31 @@ function getConcatDate(){
 }
 
 function getYear(){
-    return new Date().getFullYear();
+    return date.getFullYear();
 }
 
 function getPreviousYear(){
-    return new Date().getFullYear() -1;
+    return date.getFullYear() -1;
 }
 
 function getMonth(){
-    return new Date().getMonth()+1;
+   
+    return  (date.getMonth()+1 < 10) ? '0' + (date.getMonth()+1).toString() : (date.getMonth()+1).toString();
 }
 
 function getPreviousMonth(){
-    if((new Date().getMonth()+1) == 1){
+    if((date.getMonth()+1) == 1){
         return 12;
     }else{
-        return new Date().getMonth();
+        return (date.getMonth() < 10) ? '0' + date.getMonth().toString() : date.getMonth();
     }
     
 }
 
 function getPreviousDate(){
-    var date = new Date();
-    date.setDate(date.getDate() - 1);
-    return  date.getDate();
+    let dateAux = date;
+    dateAux.setDate(date.getDate());
+    return  (dateAux.getDate() < 10) ? '0' + dateAux.getDate().toString() : dateAux.getDate()
 }
 
 
