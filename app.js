@@ -462,11 +462,11 @@ app.get('/getResumeToday',async (req,res)=>{
 });
 
 app.get('/getSteps',async (req,res)=>{
+
     res.send(flow)
 });
 
 app.post('/runDailyJobSummarized',async (req,res)=>{
-    
     
     let days = tools.getDaysArray(new Date(req.body.dateFrom),new Date(req.body.dateTo))
     days.forEach(day => {

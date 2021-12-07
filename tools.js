@@ -2,6 +2,9 @@ const fs = require('fs');
 const Bree = require('bree');
 const moment = require('moment');
 
+let dateBefore = new Date()
+dateBefore.setDate(dateBefore.getDate()-1);
+
 module.exports = {
 
 
@@ -67,8 +70,6 @@ function getConcatDate() {
 }
 
 
-
-
 const bree = new Bree({
     jobs: [
         // Run clean logs job At 00:35 AM (with cron schedule)
@@ -76,7 +77,7 @@ const bree = new Bree({
         // {
         //     name: 'dailySummarized', worker: {
         //         workerData: {
-        //             date: new Date(),
+        //             date: dateBefore,
         //         }
         //     }
         // },

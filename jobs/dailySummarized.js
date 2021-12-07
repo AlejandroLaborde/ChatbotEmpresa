@@ -87,71 +87,47 @@ try{
 }
 
 function getdateFile(){
-    if( date.getDate() == 1){
-         if((date.getMonth()+1) == 1 ){
-             return `${getPreviousYear()}-12-${getPreviousDate()}` 
-         }else{
-             return `${getYear()}-${getPreviousMonth()}-${getPreviousDate()}` 
-         }
-     }else{
-         return `${getYear()}-${getMonth()}-${getPreviousDate()}` 
-     }
- } 
-
-
+    return `${getYear()}-${getMonth()}-${getDate()}` 
+} 
 
 function getFullPath(){
-    
-    if( date.getDate() == 1){
-        if((date.getMonth()+1) == 1 ){
-            return `./metrics/${getPreviousYear()}/12/${getPreviousDate()}` 
-        }else{
-            return `./metrics/${getYear()}/${getPreviousMonth()}/${getPreviousDate()}` 
-        }
-    }else{
-        return `./metrics/${getYear()}/${getMonth()}/${getPreviousDate()}` 
-    }
+    return `./metrics/${getYear()}/${getMonth()}/${getDate()}` 
 } 
 
 function getConcatDate(){
-    if( date.getDate() == 1){
-        if((date.getMonth()+1) == 1 ){
-            return getPreviousYear().toString() + getPreviousMonth().toString()+ getPreviousDate().toString();
-        }else{
-            return getYear().toString() + getPreviousMonth().toString()+ getPreviousDate().toString()
-        }
-    }else{
-        return getYear().toString() + getMonth().toString() + getPreviousDate().toString()
-    }
+    return getYear().toString() + getMonth().toString() + getDate().toString()  
 }
 
 function getYear(){
     return date.getFullYear();
 }
 
-function getPreviousYear(){
-    return date.getFullYear() -1;
-}
+// function getPreviousYear(){
+//     return date.getFullYear() -1;
+// }
 
 function getMonth(){
-   
     return  (date.getMonth()+1 < 10) ? '0' + (date.getMonth()+1).toString() : (date.getMonth()+1).toString();
 }
 
-function getPreviousMonth(){
-    if((date.getMonth()+1) == 1){
-        return 12;
-    }else{
-        return (date.getMonth() < 10) ? '0' + date.getMonth().toString() : date.getMonth();
-    }
-    
+function getDate(){
+    return (date.getDate() < 10) ? '0' + date.getDate().toString() : date.getDate().toString();
 }
 
-function getPreviousDate(){
-    let dateAux = date;
-    dateAux.setDate(date.getDate());
-    return  (dateAux.getDate() < 10) ? '0' + dateAux.getDate().toString() : dateAux.getDate()
-}
+// function getPreviousMonth(){
+//     if((date.getMonth()+1) == 1){
+//         return 12;
+//     }else{
+//         return (date.getMonth() < 10) ? '0' + date.getMonth().toString() : date.getMonth();
+//     }
+    
+// }
+
+// function getPreviousDate(){
+//     let dateAux = date;
+//     dateAux.setDate(date.getDate());
+//     return  (dateAux.getDate() < 10) ? '0' + dateAux.getDate().toString() : dateAux.getDate()
+// }
 
 
 
