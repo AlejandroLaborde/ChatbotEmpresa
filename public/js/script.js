@@ -180,10 +180,11 @@ async function getReports(report,days){
     updateViewSections(report)
 
     const response = await fetch("/getDailyReports?days="+days);
+    console.log(response)
     let data = await response.json()
-    console.log(data)
     //aca deberian ir las fechas
     let labels= await data.map(function(obj){
+        console.log(obj)
         return obj.date;
      });
     let datos =  await data.map(function(obj){

@@ -41,7 +41,8 @@ async function getDailyReports(countDays) {
                     const data = fs.readFileSync(`${curretnPath}`)
                     datos.push(JSON.parse(data))
                 }catch(err){
-                    datos.push(null)
+                    //aca en vez de null deberiamos inicializar todo vacio
+                    datos.push(getDailySumarizedEmpty(curretnPath))
                     console.log("Error al leer archivo", curretnPath)
                 }
             });
@@ -141,3 +142,42 @@ function getFullPathToday() {
     const year = d.getFullYear();
     return `./metrics/${year}/${month < 10 ? '0' + month : month}/${day < 10 ? '0' + day : day}` 
 }
+
+function getDailySumarizedEmpty(curretnPath){
+    let dailySummarized = {};
+    dailySummarized.countMessages=0;
+    dailySummarized.countClients=0;
+    dailySummarized.option0=0;
+    dailySummarized.option1=0;
+    dailySummarized.option2=0;
+    dailySummarized.option3=0;
+    dailySummarized.option4=0;
+    dailySummarized.option5=0;
+    dailySummarized.option6=0;
+    dailySummarized.option7=0;
+    dailySummarized.option8=0;
+    dailySummarized.option9=0;
+    dailySummarized.option10=0;
+    dailySummarized.iosDevice=0;
+    dailySummarized.androidDevice=0;
+    dailySummarized.webDevice=0;
+    dailySummarized.chatType=0;
+    dailySummarized.imageType=0;
+    dailySummarized.otherType=0;
+    dailySummarized.nonResponse=0;
+    dailySummarized.optionA=0;
+    dailySummarized.optionB=0;
+    dailySummarized.optionC=0;
+    dailySummarized.optionD=0;
+    dailySummarized.optionF=0;
+    dailySummarized.countWapideloOrder=0;
+    dailySummarized.nonResponseMessages=[];
+    dailySummarized.date = `${curretnPath.split('/')[2]}-${curretnPath.split('/')[3]}-${curretnPath.split('/')[4]}`
+    return dailySummarized;
+
+}
+
+
+
+
+
