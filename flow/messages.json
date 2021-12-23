@@ -1,5 +1,10 @@
 {
     "BIENVENIDA": [
+        "Hola! Soy el Bot de Compostame. Asisto a Carla para brindarte información y tomar los pedidos.\n",
+        "*Nos tomamos unos dias de descanso! Retomamos el 3 de enero.*\n",
+        "*Todos los pedidos que sean efectuados hasta esa fecha seran despachados el martes 4 de enero.*"
+    ],
+    "BIENVENIDA2": [
         "Hola! Soy el Bot de Compostame. Asisto a Carla para brindarte información y tomar los pedidos."
     ],
     "BOT_EXPERIENCIA":[
