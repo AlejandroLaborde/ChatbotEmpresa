@@ -7,7 +7,7 @@ let chatbotView = document.getElementById('chatbotView');
 let colossusView = document.getElementById('colossusView');
 let resumeTodayView = document.getElementById('resumeTodayView');
 let informe2 = document.getElementById('informe2');
-let informe3 = document.getElementById('informe3');
+let personalizacionView = document.getElementById('personalizacionView');
 const ctx = document.getElementById('clientsID').getContext('2d');
 const deviceChartCtx = document.getElementById('deviceChart').getContext('2d');
 const optionChartCtx = document.getElementById('optionChart').getContext('2d');
@@ -110,20 +110,20 @@ function updateViewChatbot( showingQRCodeBoolean ,botRunningBoolean ,otherSessio
  * @param {*Boolean: change style to none if false} otherSession 
  */
  function updateViewSections( view ){
-
+    console.log(view);
     chatbotView.style.display = "NONE";
     colossusView.style.display = "NONE";
     resumeTodayView.style.display = "NONE";
     informe2.style.display = "NONE";
-    informe3.style.display = "NONE";
+    personalizacionView.style.display = "NONE";
     
     
-    if(view=='chatbotView')     chatbotView.style.display = "";
-    if(view=='resumeTodayView') resumeTodayView.style.display = "";
-    if(view=='informe2')        informe2.style.display = "";
-    if(view=='informe3')        informe3.style.display = "";
-    if(view=='colossusView')    colossusView.style.display = "";
-   
+    if( view =='chatbotView')     chatbotView.style.display = "";
+    if( view =='resumeTodayView') resumeTodayView.style.display = "";
+    if( view =='informe2')        informe2.style.display = "";
+    if( view =='colossusView')    colossusView.style.display = "";
+    if( view =='personalizacionView')    personalizacionView.style.display = "";
+    
 }
 
 async function getReportsToday() {

@@ -7,7 +7,7 @@ const express = require('express');
 const moment = require('moment');
 const qrcode = require('qrcode-terminal');
 const qr = require('qrcode');
-const { Client, MessageMedia } = require('whatsapp-web.js');
+const { Client, MessageMedia, Buttons, List } = require('whatsapp-web.js');
 const flow = require('./flow/steps.json')
 const messages = require('./flow/messages.json');
 const app = express();
@@ -153,6 +153,13 @@ const replyAsk = (from, answer, clientExist, deviceType, type) => new Promise(()
             tools.saveData(from,flow.STEP_1[0], flow.STEP_1[1], deviceType, type);
             sendMessage(from, messages.CONOCER_COMPOSTAME.join(''));
             sendVolverMenu(from);
+            // sending buttons
+            client.sendMessage(from, new Buttons('Body text/ MessageMedia instance', [{id:'customId',body:'button1'},{body:'button2'},{body:'button3'},{body:'button4'}], 'Title here, doesn\'t work with media', 'Footer here'), {caption: 'if you used a MessageMedia instance, use the caption here'})
+
+            // sending lists
+            client.sendMessage(from, new List('Body text/ MessageMedia instance', 'List message button text', [{title: 'sectionTitle', rows: [{id: 'customId', title: 'ListItem2', description: 'desc'}, {title: 'ListItem2'}]}], "Title here, doesn\'t work with media", 'Footer here'), {caption: 'if you used a MessageMedia instance, use the caption here'})
+
+            
         }else if(flow.STEP_2.includes(answer.toLowerCase())){
             tools.saveData(from,flow.STEP_2[0], flow.STEP_2[1], deviceType, type);
             sendMedia(from, "catalogo.pdf" );
@@ -309,11 +316,12 @@ const withOutSession = () => {
     client.on('authenticated', (session) => {
         // Guardamos credenciales de de session para usar luego
         sessionData = session;
-        fs.writeFile(SESSION_FILE_PATH, JSON.stringify(session), function (err) {
+        console.log("Llego aca?",session)
+        /*fs.writeFile(SESSION_FILE_PATH, JSON.stringify(session), function (err) {
             if (err) {
                 console.log(err);
             }
-        });
+        });*/
     });
     client.initialize();
 }
