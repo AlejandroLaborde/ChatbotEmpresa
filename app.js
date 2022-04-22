@@ -7,7 +7,7 @@ const express = require('express');
 const moment = require('moment');
 const qrcode = require('qrcode-terminal');
 const qr = require('qrcode');
-const { Client, MessageMedia } = require('whatsapp-web.js');
+const { Client, MessageMedia, LocalAuth } = require('whatsapp-web.js');
 const flow = require('./flow/steps.json')
 const messages = require('./flow/messages.json');
 const app = express();
@@ -20,6 +20,8 @@ const { emit } = require('process');
 const io = new Server(server);
 const path = require('path');
 const reports = require('./reports.js');
+var cors = require('cors');
+
 
 
  
@@ -33,6 +35,20 @@ let qrCode;
 let lastStatus;
 let socket;
 
+const corsOpts = {
+    origin: '*',
+  
+    methods: [
+      'GET',
+      'POST',
+    ],
+  
+    allowedHeaders: [
+      'Content-Type',
+    ],
+  };
+  
+app.use(cors(corsOpts));
 /**
  * Seattings
  */
@@ -309,12 +325,14 @@ const withOutSession = () => {
     client.on('authenticated', (session) => {
         // Guardamos credenciales de de session para usar luego
         sessionData = session;
-        fs.writeFile(SESSION_FILE_PATH, JSON.stringify(session), function (err) {
-            if (err) {
-                console.log(err);
-            }
-        });
+        console.log(session)
+        // fs.writeFile(SESSION_FILE_PATH, JSON.stringify(session), function (err) {
+        //     if (err) {
+        //         console.log(err);
+        //     }
+        // });
     });
+    
     client.initialize();
 }
 const connectionReady = () => {
@@ -462,7 +480,9 @@ app.get('/getResumeToday',async (req,res)=>{
 });
 
 app.get('/getSteps',async (req,res)=>{
-
+    req.header("Access-Control-Allow-Origin", "*");
+    req.header("Access-Control-Allow-Headers", "Origin, X-Requested-With, Content-Type, Accept");
+    res.status=200;
     res.send(flow)
 });
 
