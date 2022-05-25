@@ -1,0 +1,84 @@
+[
+    {
+        "keywords":  [
+            "hola",
+            "hola!",
+            "ola",
+            "ole",
+            "inicio",
+            "welcome",
+            "buenos días",
+            "buenas tardes",
+            "buenas noches",
+            "me dieron este número",
+            "quisiera saber si venden",
+            "necesito saber"
+        ],
+        "key": "STEP_1"
+    },
+    {
+        "keywords":  [
+            "1"      ],
+        "key": "STEP_2"
+    },
+    {
+        "keywords":  [
+            "asdasasd"
+        ],
+        "key": "STEP_2_1"
+    },
+    {
+        "keywords":  [
+            "STEP_2_2"
+        ],
+        "key": "STEP_2_2"
+    },
+    {
+        "keywords":  [
+            "STEP_2_3"
+        ],
+        "key": "STEP_2_3"
+    },
+    {
+        "keywords":  [
+            "STEP_2_4"
+        ],
+        "key": "STEP_2_4"
+    },
+    {
+        "keywords":  [
+            "2"
+        ],
+        "key": "STEP_3"
+    },
+    {
+        "keywords":  [
+            "3"
+        ],
+        "key": "STEP_4"
+    },
+    {
+        "keywords":  [
+            "STEP_5"
+        ],
+        "key": "STEP_5"
+    },
+    {
+        "keywords":  [
+            "STEP_6"
+        ],
+        "key": "STEP_6"
+    },
+    {
+        "keywords":  [
+            "STEP_7"
+        ],
+        "key": "STEP_7"
+    },
+    {
+        "keywords":  [
+            "audio"
+        ],
+        "key": "STEP_8"
+    }
+]

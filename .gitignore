@@ -1,6 +1,12 @@
 /node_modules
 /node_modules/*
 session.json
-/chats/*
-*.exe
-/metrics/*
+chats/*
+!chats/.gitkeep
+media/*
+!media/.gitkeep
+mediaSend/*
+!mediaSend/.gitkeep
+!mediaSend/nota-de-voz.mp3
+.env
+.wwebjs_auth

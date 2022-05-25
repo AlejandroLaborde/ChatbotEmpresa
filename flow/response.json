@@ -1,0 +1,119 @@
+{
+    "DEFAULT":{
+        "replyMessage":[
+            "No pude entenderte, pero sigo aprendiendo! \n",
+            "Prueba escribiendo *hola* \n"
+        ],
+        "media":null,
+        "trigger":null
+    },
+    "STEP_1":{
+        "replyMessage":[
+            "Hola! Bienvenido a nuestro CHATBOT de Colossus! 🤖 \n",
+            "Mi nombre es *Roboto* y voy a responder tus consultas 😎 \n",
+            "Por favor, indica la opción que deseas:\n\n",
+            "*1* Informacion Nosotros 💻\n",
+            "*2* Qué es un chatbot? 🤖📲\n",
+            "*3* Beneficios 🏖✈\n",
+            "*4* Que puedo hacer por vos. 😎\n"
+        ],
+        "media":"bot.gif",
+        "trigger":"STEP_1"
+    },
+    "STEP_0":{
+        "replyMessage":[
+            "STEP_0 \n"
+        ],
+        "media":"bot.gif",
+        "trigger":null,
+        "actions":{
+            "title":"¿title?",
+            "message":"message",
+            "footer":"footer",
+            "buttons":[
+                {"body":"BOTON1"},
+                {"body":"BOTON2"},
+                {"body":"BOTON3"}
+            ]
+        }
+    },
+    "STEP_2":{
+        "replyMessage":[
+            "Somos una empresa formada por tres socios con amplios conocimientos sobre automatizaciones de empresas. \n",
+            "Estamos capacitados para brindar distintas soluciónes tecnologicas y ayudarte en el proceso de transformacion digital\n",
+            "#SomosColossus"
+        ],
+        "media":"www.somoscolossus.com",
+        "trigger":"STEP_2"
+    },
+    "STEP_2_1":{
+        "replyMessage":[
+            "😎😎😎"
+        ],
+        "media":"grafico.png",
+        "trigger":null
+    },
+    "STEP_2_2":{
+        "replyMessage":[
+            "🤖"
+        ],
+        "media":null,
+        "trigger":null
+    },
+    "STEP_2_3":{
+        "replyMessage":[
+            "😮"
+        ],
+        "media":null,
+        "trigger":null
+    },
+    "STEP_2_4":{
+        "replyMessage":[
+            "😮😮"
+        ],
+        "media":null,
+        "trigger":null
+    },
+    "STEP_3":{
+        "replyMessage":[
+            "STEP_3"
+        ],
+        "media":"bot.gif",
+        "trigger":"STEP_3"
+    },
+    "STEP_4":{
+        "replyMessage":[
+            "STEP_4"
+        ],
+        "media":"catalogo.pdf",
+        "trigger":"STEP_3"
+    },
+    "STEP_5":{
+        "replyMessage":[
+            "STEP_5"
+        ],
+        "media":null,
+        "trigger":null
+    },
+    "STEP_6":{
+        "replyMessage":[
+            "STEP_6"
+        ],
+        "media":"foto.png",
+        "trigger":null
+    },
+    "STEP_7":{
+        "replyMessage":[
+            "STEP_7"
+        ],
+        "media":null,
+        "trigger":null
+    },
+    "STEP_8":{
+        "replyMessage":[
+            "STEP_8"
+        ],
+        "media":"nota-de-voz.mp3",
+        "trigger":null
+    }
+}
