@@ -77,7 +77,7 @@ const listenMessage = () => client.on('message', async msg => {
         return
     }
     message = body.toLowerCase();
-    console.log('BODY',message)
+
     const number = cleanNumber(from)
     await readChat(number, message)
 

@@ -94,7 +94,7 @@ const lastTrigger = (number) => new Promise((resolve, reject) => {
  * @param {*} number 
  * @param {*} message 
  */
-const readChat = async (number, message, trigger = null) => {
+const readChat = async (number, message, trigger) => {
     number = cleanNumber(number)
     await saveMessage( message, trigger, number )
     console.log('Saved')

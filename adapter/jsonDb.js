@@ -17,4 +17,5 @@ const saveMessageJson = (message, trigger, number) => new Promise( async(resolve
     }
 })
 
+
 module.exports = { saveMessageJson }

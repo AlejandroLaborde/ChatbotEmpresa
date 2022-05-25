@@ -2,29 +2,111 @@
     "DEFAULT":{
         "replyMessage":[
             "No pude entenderte, pero sigo aprendiendo! \n",
-            "Prueba escribiendo *hola* \n"
+            "Prueba escribiendo el numero de cualquiera da las siguientes opciones \n",
+            "*1* Informacion Sobre Colosus 💻\n",
+            "*2* Qué es un chatbot? 🤖📲\n",
+            "*3* Beneficios 🏖✈\n",
+            "*4* Que puedo hacer por vos. 😎\n"
         ],
         "media":null,
         "trigger":null
     },
     "STEP_1":{
         "replyMessage":[
-            "Hola! Bienvenido a nuestro CHATBOT de Colossus! 🤖 \n",
+            "Hola! Bienvenido a nuestro Chatbot de Colossus! 🤖 \n",
             "Mi nombre es *Roboto* y voy a responder tus consultas 😎 \n",
-            "Por favor, indica la opción que deseas:\n\n",
-            "*1* Informacion Nosotros 💻\n",
+            "Por favor, indica el numero de la opción que deseas:\n\n",
+            "*1* Informacion Sobre Colosus 💻\n",
             "*2* Qué es un chatbot? 🤖📲\n",
             "*3* Beneficios 🏖✈\n",
             "*4* Que puedo hacer por vos. 😎\n"
         ],
-        "media":"bot.gif",
+        "media":null,
         "trigger":"STEP_1"
     },
     "STEP_0":{
         "replyMessage":[
-            "STEP_0 \n"
+            "Muchas gracias por contactarte con nosotros! 😎, en breve una persona se pondra en contacto por este medio."
+        ],
+        "media":null,
+        "trigger":"STEP_0"
+    },
+    "STEP_2":{
+        "replyMessage":[
+            "Somos una empresa formada por tres socios con amplios conocimientos sobre automatizaciones de empresas. \n",
+            "Estamos capacitados para brindar distintas soluciónes tecnologicas y ayudarte en el proceso de transformacion digital\n",
+            "#SomosColossus \n",
+            "Para contactarte con un representante ingresa la opcion *0*"
+        ],
+        "media":"www.somoscolossus.com",
+        "trigger":"STEP_2"
+    },
+    "STEP_3":{
+        "replyMessage":[
+            "Soy un sistema o programa que se encarga de simular una conversación humana.🤖📲 ",
+            "Mi intención es ayudar en los distintos departamentos de atencion al cliente de las empresas ",
+            "para ahorrar *dinero* y *tiempo*, garantizando una experiencia mucho mas grata a los clientes\n",
+            "Para conocer mis beneficios envia *beneficios* o la opcion *3*"
+        ],
+        "media":null,
+        "trigger":"STEP_3"
+    },
+    "STEP_4":{
+        "replyMessage":[
+            "*Beneficios*\n",
+            "Puedo responder preguntas frecuentes de forma inmediata! 👌\n",
+            "Obtengo datos del cliente de forma amigable 📝\n",
+            "Respondo 24/7 y no tengo que tomarme vacaciones🏝\n",
+            "Ayudo a liberar tu tiempo, para que te encargues de cosas mas importantes para tu empresa y muchas cosas mas! 🌆\n",
+            "Para ver algunas de las capacidades que tengo 😉, envia la opcion *4* o envia la palabra *capacidades* " 
+
+        ],
+        "media":null,
+        "trigger":"STEP_4"
+    },
+    "STEP_5":{
+        "replyMessage":[
+            "Continuamente sigo mejorando y aprendiendo a realizar nuevas acciones! Tambien juntos podemos crear nuevas!! 🦾\n",
+            "Te voy a demostrar algunas de mis capacidades.Envia cualquiera de las opciones *audio*, *archivo*, *imagen*, *link* \n",
+            "Si deseas hablar con un representante, solo envia la opcion 0! 😊"
+        ],
+        "media":null,
+        "trigger":"STEP_5"
+    },
+    "STEP_5_1":{
+        "replyMessage":[
+            "Te envio un audio!\n"           
+        ],
+        "media":"audio.mp3",
+        "trigger":"STEP_5_1"
+    },
+    "STEP_5_2":{
+        "replyMessage":[
+            "Te envio un archivo con mas informacion!"
+        ],
+        "media":"archivo.pdf",
+        "trigger":"STEP_5_2"
+    },
+    "STEP_5_3":{
+        "replyMessage":[
+            "Sali bien para la foto 😄"
         ],
         "media":"bot.gif",
+        "trigger":"STEP_5_3"
+    },
+    "STEP_5_4":{
+        "replyMessage":[
+            "Te envio la pagina web de Colossus! Ahi tambien podes dejar consultas sobre otros productos\n",
+            "https://somoscolossus.com"
+        ],
+        "media":null,
+        "trigger":"STEP_5_3"
+    },
+    "STEP_buttons":{
+        "replyMessage":[
+           ""
+        ],
+        "media":"nota-de-voz.mp3",
         "trigger":null,
         "actions":{
             "title":"¿title?",
@@ -36,84 +118,5 @@
                 {"body":"BOTON3"}
             ]
         }
-    },
-    "STEP_2":{
-        "replyMessage":[
-            "Somos una empresa formada por tres socios con amplios conocimientos sobre automatizaciones de empresas. \n",
-            "Estamos capacitados para brindar distintas soluciónes tecnologicas y ayudarte en el proceso de transformacion digital\n",
-            "#SomosColossus"
-        ],
-        "media":"www.somoscolossus.com",
-        "trigger":"STEP_2"
-    },
-    "STEP_2_1":{
-        "replyMessage":[
-            "😎😎😎"
-        ],
-        "media":"grafico.png",
-        "trigger":null
-    },
-    "STEP_2_2":{
-        "replyMessage":[
-            "🤖"
-        ],
-        "media":null,
-        "trigger":null
-    },
-    "STEP_2_3":{
-        "replyMessage":[
-            "😮"
-        ],
-        "media":null,
-        "trigger":null
-    },
-    "STEP_2_4":{
-        "replyMessage":[
-            "😮😮"
-        ],
-        "media":null,
-        "trigger":null
-    },
-    "STEP_3":{
-        "replyMessage":[
-            "STEP_3"
-        ],
-        "media":"bot.gif",
-        "trigger":"STEP_3"
-    },
-    "STEP_4":{
-        "replyMessage":[
-            "STEP_4"
-        ],
-        "media":"catalogo.pdf",
-        "trigger":"STEP_3"
-    },
-    "STEP_5":{
-        "replyMessage":[
-            "STEP_5"
-        ],
-        "media":null,
-        "trigger":null
-    },
-    "STEP_6":{
-        "replyMessage":[
-            "STEP_6"
-        ],
-        "media":"foto.png",
-        "trigger":null
-    },
-    "STEP_7":{
-        "replyMessage":[
-            "STEP_7"
-        ],
-        "media":null,
-        "trigger":null
-    },
-    "STEP_8":{
-        "replyMessage":[
-            "STEP_8"
-        ],
-        "media":"nota-de-voz.mp3",
-        "trigger":null
     }
 }

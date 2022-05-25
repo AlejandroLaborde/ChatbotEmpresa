@@ -1,6 +1,11 @@
 [
     {
         "keywords":  [
+            "0"      ],
+        "key": "STEP_0"
+    },
+    {
+        "keywords":  [
             "hola",
             "hola!",
             "ola",
@@ -23,62 +28,47 @@
     },
     {
         "keywords":  [
-            "asdasasd"
-        ],
-        "key": "STEP_2_1"
-    },
-    {
-        "keywords":  [
-            "STEP_2_2"
-        ],
-        "key": "STEP_2_2"
-    },
-    {
-        "keywords":  [
-            "STEP_2_3"
-        ],
-        "key": "STEP_2_3"
-    },
-    {
-        "keywords":  [
-            "STEP_2_4"
-        ],
-        "key": "STEP_2_4"
-    },
-    {
-        "keywords":  [
             "2"
         ],
         "key": "STEP_3"
     },
     {
         "keywords":  [
-            "3"
+            "3",
+            "beneficios"
         ],
         "key": "STEP_4"
     },
     {
         "keywords":  [
-            "STEP_5"
+            "4",
+            "capacidades"
         ],
         "key": "STEP_5"
     },
     {
         "keywords":  [
-            "STEP_6"
-        ],
-        "key": "STEP_6"
-    },
-    {
-        "keywords":  [
-            "STEP_7"
-        ],
-        "key": "STEP_7"
-    },
-    {
-        "keywords":  [
             "audio"
         ],
-        "key": "STEP_8"
+        "key": "STEP_5_1"
+    },
+    {
+        "keywords":  [
+            "archivo"
+        ],
+        "key": "STEP_5_2"
+    },
+    {
+        "keywords":  [
+            "imagen"
+        ],
+        "key": "STEP_5_3"
+    },
+    {
+        "keywords":  [
+            "link"
+        ],
+        "key": "STEP_5_4"
     }
+    
 ]
