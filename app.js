@@ -14,7 +14,7 @@ const { generateImage, cleanNumber, checkEnvFile, createClient, isValidNumber } 
 const { connectionReady, connectionLost } = require('./controllers/connection')
 const { saveMedia } = require('./controllers/save')
 const { getMessages, responseMessages, bothResponse } = require('./controllers/flows')
-const { sendMedia, sendMessage, lastTrigger, sendMessageButton, readChat } = require('./controllers/send')
+const { sendMedia, sendMessage, lastTrigger, sendMessageButton, readChat, dateLastMessage,countMessages } = require('./controllers/send')
 const app = express();
 app.use(cors())
 app.use(express.json())
@@ -63,6 +63,7 @@ const emitEventSocket = async (event, data) => {
       socket.emit(event,data);
     }
  }
+
 /**
  * Escuchamos cuando entre un mensaje
  */
@@ -79,7 +80,9 @@ const listenMessage = () => client.on('message', async msg => {
     message = body.toLowerCase();
 
     const number = cleanNumber(from)
-    await readChat(number, message)
+    
+    //mensaje del cliente
+    await readChat(number, message, null , true)
 
     /**
      * Guardamos el archivo multimedia que envia
@@ -103,6 +106,17 @@ const listenMessage = () => client.on('message', async msg => {
         return
     }
 
+    //cantidad de mensajes
+    const countMessage = await countMessages(from);
+    //fecha ultimo mensaje
+    const lastMessage = await dateLastMessage(from);
+
+    if(countMessage == 0 || (lastMessage/1000/60) > process.env.MINUTS_WELCOME_MESSAGE){
+        const response = await responseMessages('WELCOME')
+        await sendMessage(client, from, response.replyMessage);
+        return
+    }
+
     /**
     * Ver si viene de un paso anterior
     * Aqui podemos ir agregando más pasos
@@ -114,7 +128,7 @@ const listenMessage = () => client.on('message', async msg => {
         const response = await responseMessages(lastStep)
         await sendMessage(client, from, response.replyMessage);
     }
-
+    
     /**
      * Respondemos al primero paso si encuentra palabras clave
      */

@@ -17,7 +17,8 @@
             "buenas noches",
             "me dieron este número",
             "quisiera saber si venden",
-            "necesito saber"
+            "necesito saber",
+            "buenas"
         ],
         "key": "STEP_1"
     },
@@ -69,6 +70,12 @@
             "link"
         ],
         "key": "STEP_5_4"
+    },
+    {
+        "keywords":  [
+            "100"
+        ],
+        "key": "STEP_100"
     }
     
 ]

@@ -1,9 +1,18 @@
 {
-    "DEFAULT":{
+    
+    "STEP_0":{
         "replyMessage":[
-            "No pude entenderte, pero sigo aprendiendo! \n",
-            "Prueba escribiendo el numero de cualquiera da las siguientes opciones \n",
-            "*1* Informacion Sobre Colosus 💻\n",
+            "Muchas gracias por contactarte con nosotros! 😎, en breve una persona se pondra en contacto por este medio."
+        ],
+        "media":null,
+        "trigger":null
+    },
+    "WELCOME":{
+        "replyMessage":[
+            "Hola! Bienvenido a nuestro Chatbot de ChatMe! 🤖 \n",
+            "Mi nombre es *Roboto* y voy a responder tus consultas 😎 \n",
+            "Por favor, indica el numero de la opción que deseas:\n\n",
+            "*1* Informacion Sobre ChatMe 💻\n",
             "*2* Qué es un chatbot? 🤖📲\n",
             "*3* Beneficios 🏖✈\n",
             "*4* Que puedo hacer por vos. 😎\n"
@@ -11,12 +20,19 @@
         "media":null,
         "trigger":null
     },
+    "DEFAULT":{
+        "replyMessage":[
+            "No pude entenderte, pero sigo aprendiendo! Ingresa la opcion nuevamente\n"
+        ],
+        "media":null,
+        "trigger":"DEFAULT"
+    },
     "STEP_1":{
         "replyMessage":[
-            "Hola! Bienvenido a nuestro Chatbot de Colossus! 🤖 \n",
+            "Hola! Bienvenido a nuestro Chatbot de ChatMe! 🤖 \n",
             "Mi nombre es *Roboto* y voy a responder tus consultas 😎 \n",
             "Por favor, indica el numero de la opción que deseas:\n\n",
-            "*1* Informacion Sobre Colosus 💻\n",
+            "*1* Informacion Sobre ChatMe 💻\n",
             "*2* Qué es un chatbot? 🤖📲\n",
             "*3* Beneficios 🏖✈\n",
             "*4* Que puedo hacer por vos. 😎\n"
@@ -24,22 +40,17 @@
         "media":null,
         "trigger":"STEP_1"
     },
-    "STEP_0":{
-        "replyMessage":[
-            "Muchas gracias por contactarte con nosotros! 😎, en breve una persona se pondra en contacto por este medio."
-        ],
-        "media":null,
-        "trigger":"STEP_0"
-    },
     "STEP_2":{
         "replyMessage":[
-            "Somos una empresa formada por tres socios con amplios conocimientos sobre automatizaciones de empresas. \n",
-            "Estamos capacitados para brindar distintas soluciónes tecnologicas y ayudarte en el proceso de transformacion digital\n",
-            "#SomosColossus \n",
-            "Para contactarte con un representante ingresa la opcion *0*"
+            "ChatMe es una plataforma desarrollada por tres socios con amplios conocimientos sobre automatizaciones de empresas. \n",
+            "Ayuda a las diferentes empresas a responder y solucionar, de forma automatica ,las consultas y problemas de sus clientes\n",
+            "Queres conocer si ChatMe aplica para tu empresa?   \n",
+            "*1* Ver Nuestros Planes 😊\n",
+            "*2* Beneficios 🏖✈\n",
+            "*3* Contratar ChatMe  🦾🤖\n"
         ],
         "media":"www.somoscolossus.com",
-        "trigger":"STEP_2"
+        "trigger":null
     },
     "STEP_3":{
         "replyMessage":[
@@ -49,7 +60,7 @@
             "Para conocer mis beneficios envia *beneficios* o la opcion *3*"
         ],
         "media":null,
-        "trigger":"STEP_3"
+        "trigger":null
     },
     "STEP_4":{
         "replyMessage":[
@@ -59,10 +70,9 @@
             "Respondo 24/7 y no tengo que tomarme vacaciones🏝\n",
             "Ayudo a liberar tu tiempo, para que te encargues de cosas mas importantes para tu empresa y muchas cosas mas! 🌆\n",
             "Para ver algunas de las capacidades que tengo 😉, envia la opcion *4* o envia la palabra *capacidades* " 
-
         ],
         "media":null,
-        "trigger":"STEP_4"
+        "trigger":null
     },
     "STEP_5":{
         "replyMessage":[
@@ -70,29 +80,29 @@
             "Te voy a demostrar algunas de mis capacidades.Envia cualquiera de las opciones *audio*, *archivo*, *imagen*, *link* \n",
             "Si deseas hablar con un representante, solo envia la opcion 0! 😊"
         ],
-        "media":null,
-        "trigger":"STEP_5"
+        "media": "sticker.webp",
+        "trigger":null
     },
     "STEP_5_1":{
         "replyMessage":[
             "Te envio un audio!\n"           
         ],
         "media":"audio.mp3",
-        "trigger":"STEP_5_1"
+        "trigger":null
     },
     "STEP_5_2":{
         "replyMessage":[
             "Te envio un archivo con mas informacion!"
         ],
         "media":"archivo.pdf",
-        "trigger":"STEP_5_2"
+        "trigger":null
     },
     "STEP_5_3":{
         "replyMessage":[
             "Sali bien para la foto 😄"
         ],
         "media":"bot.gif",
-        "trigger":"STEP_5_3"
+        "trigger":null
     },
     "STEP_5_4":{
         "replyMessage":[
@@ -100,8 +110,25 @@
             "https://somoscolossus.com"
         ],
         "media":null,
-        "trigger":"STEP_5_3"
+        "trigger":null
     },
+    "STEP_2_1":{
+        "replyMessage":[
+            "*ACA DEVERIAN APARECER LOS PLANES*\n",
+            "*1* Contratar ChatMe*",
+            "*0* Volver al menu Inicial"
+        ],
+        "media":null,
+        "trigger":null
+    },
+    "STEP_100_1":{
+        "replyMessage":[
+            "*'HOLA MUNDO'*"
+        ],
+        "media":null,
+        "trigger":null
+    }
+    ,
     "STEP_buttons":{
         "replyMessage":[
            ""

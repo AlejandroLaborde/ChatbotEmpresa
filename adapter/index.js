@@ -73,13 +73,13 @@ const getIA = (message) => new Promise((resolve, reject) => {
  * @param {*} number 
  * @returns 
  */
-const saveMessage = ( message, trigger, number  ) => new Promise( async (resolve, reject) => {
+const saveMessage = ( message, trigger, number, clientMessage  ) => new Promise( async (resolve, reject) => {
      switch ( process.env.DATABASE ) {
          case 'mysql':
              resolve( await saveMessageMysql( message, trigger, number ) )
              break;
          case 'none':
-             resolve( await saveMessageJson( message, trigger, number ) )
+             resolve( await saveMessageJson( message, trigger, number, clientMessage) )
              break;
          default:
              resolve(true)

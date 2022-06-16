@@ -48,7 +48,8 @@ const sendMessage = async (client, number = null, text = null, trigger = null) =
     number = cleanNumber(number)
     const message = text
     client.sendMessage(number, message);
-    await readChat(number, message, trigger)
+    // mensajes enviados por el bot
+    await readChat(number, message, trigger,false)
     console.log(`⚡⚡⚡ Enviando mensajes....`);
    },DELAY_TIME)
 }
@@ -71,19 +72,68 @@ const sendMessageButton = async (client, number = null, text = null, actionButto
  * Opte
  */
 const lastTrigger = (number) => new Promise((resolve, reject) => {
-    console.log("ENTRO ACA AL RESPONDER")
     number = cleanNumber(number)
-    const pathExcel = `${__dirname}/../chats/${number}.xlsx`;
-    const workbook = new ExcelJS.Workbook();
-    if (fs.existsSync(pathExcel)) {
-        workbook.xlsx.readFile(pathExcel)
-            .then(() => {
-                const worksheet = workbook.getWorksheet(1);
-                const lastRow = worksheet.lastRow;
-                const getRowPrevStep = worksheet.getRow(lastRow.number);
-                const lastStep = getRowPrevStep.getCell('C').value;
-                resolve(lastStep)
+    const pathJson = `${__dirname}/../chats/${number}.json`;
+    if (fs.existsSync(pathJson)) {
+        var lastStep = "";
+        try {
+            fs.readFile(pathJson, (err, data) => {
+                if (err) console.log(err);
+                lastStep = JSON.parse(data);
+                messages = lastStep.messages.filter(data=>!data.clientMessage && data.trigger!='DEFAULT');
+                console.log(messages)
+                resolve(lastStep.messages[lastStep.messages.length-1].trigger)
             });
+        } catch (error) {
+            console.log("Error al leer datos JSON",error)
+        }
+        
+    } else {
+        resolve(null)
+    }
+})
+
+/**
+ * Opte
+ */
+ const dateLastMessage = (number) => new Promise((resolve, reject) => {
+    number = cleanNumber(number)
+    const pathJson = `${__dirname}/../chats/${number}.json`;
+    if (fs.existsSync(pathJson)) {
+        var lastMessage = "";
+        try {
+            fs.readFile(pathJson, (err, data) => {
+                if (err) console.log(err);
+                lastMessage = JSON.parse(data);
+                resolve(lastMessage.messages[lastMessage.messages.length-1].date)
+            });
+        } catch (error) {
+            console.log("Error al leer datos JSON",error)
+        }
+        
+    } else {
+        resolve(null)
+    }
+})
+
+/**
+ * Opte
+ */
+ const countMessages = (number) => new Promise((resolve, reject) => {
+    number = cleanNumber(number)
+    const pathJson = `${__dirname}/../chats/${number}.json`;
+    if (fs.existsSync(pathJson)) {
+        var lastMessage = "";
+        try {
+            fs.readFile(pathJson, (err, data) => {
+                if (err) console.log(err);
+                lastMessage = JSON.parse(data);
+                resolve(lastMessage.messages.length-1)
+            });
+        } catch (error) {
+            console.log("Error al leer datos JSON",error)
+        }
+        
     } else {
         resolve(null)
     }
@@ -94,10 +144,10 @@ const lastTrigger = (number) => new Promise((resolve, reject) => {
  * @param {*} number 
  * @param {*} message 
  */
-const readChat = async (number, message, trigger) => {
+const readChat = async (number, message, trigger, clientMessage) => {
     number = cleanNumber(number)
-    await saveMessage( message, trigger, number )
+    await saveMessage( message, trigger, number, clientMessage )
     console.log('Saved')
 }
 
-module.exports = { sendMessage, sendMedia, lastTrigger, sendMessageButton, readChat, sendMediaVoiceNote }
+module.exports = { sendMessage, sendMedia, lastTrigger, sendMessageButton, readChat, sendMediaVoiceNote , dateLastMessage ,countMessages }
